@@ -85,6 +85,13 @@ textarea{min-height:75px;resize:vertical}
 .slidecap{color:var(--muted);font-size:14px;text-align:center}
 .slidectl{display:flex;gap:10px}
 .signout{font-size:12px;padding:6px 10px;margin-left:8px}
+.rem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12;color:#f8eafa}
+.rem span{flex:1;word-break:break-word}
+.rem.done span{opacity:.5;text-decoration:line-through}
+.rem .small{font-size:11px}
+.tick{width:30px;height:30px;min-width:30px;border-radius:50%;padding:0;background:#ffffff12;border:1.5px solid var(--accent);color:var(--accent);font-size:14px;line-height:1}
+.tick.on{background:var(--accent);color:#241526}
+.xbtn{background:transparent;border:0;color:var(--muted);padding:4px 6px;font-size:16px}
 </style>
 </head>
 <body>
@@ -102,7 +109,13 @@ textarea{min-height:75px;resize:vertical}
     <div class="monthbar"><button id="prev">‹</button><h2 id="month">Ay</h2><button id="next">›</button></div>
     <div class="grid" id="days"></div>
   </div>
-  <div class="small" style="text-align:center">Sade bir takvim. İçinde size ait kocaman bir dünya. ♡</div>
+  <div class="panel hidden" id="reminderPanel">
+    <div class="small">HATIRLATICILAR</div>
+    <h2>Birlikte yapacaklarımız</h2>
+    <input id="remtext" placeholder="Örn. 3 bardak su iç">
+    <button id="remadd">Ekle</button>
+    <div id="remlist" style="margin-top:8px"></div>
+  </div>
 </div>
 
 <div id="world" class="wrap hidden">
@@ -142,6 +155,7 @@ textarea{min-height:75px;resize:vertical}
       <button class="tile" data-s="dates"><span class="emoji">🎂</span><b>Özel Günlerimiz</b><small>Sayaçlar ve takvim</small></button>
       <button class="tile" data-s="songs"><span class="emoji">🎵</span><b>Şarkılarımız</b><small>Ortak şarkı listesi</small></button>
       <button class="tile" data-s="theme"><span class="emoji">🎨</span><b>Renklerimiz</b><small>Temalar ve fotoğraf</small></button>
+      <button class="tile hidden" id="cycleTile" data-s="cycle"><span class="emoji">🌸</span><b>Döngü Takvimi</b><small>Yalnızca sen görürsün</small></button>
       <button class="tile" data-s="letter"><span class="emoji">💗</span><b>Aşk Mektubu</b><small>Sana özel birkaç söz</small></button>
     </div>
   </div>
@@ -257,8 +271,9 @@ function notifyText(name, data) {
   return null;
 }
 const COLS = ["messages", "journal", "dates", "songs", "memories"];
-const state = { messages: [], journal: [], dates: [], songs: [], memories: [], together: "" };
-const cursor = { messages: 0, journal: 0, dates: 0, songs: 0, memories: 0 };
+const state = { messages: [], journal: [], dates: [], songs: [], memories: [], reminders: [], together: "" };
+const cursor = { messages: 0, journal: 0, dates: 0, songs: 0, memories: 0, reminders: 0 };
+const AYSE_UID = "02rwoFQPLeTF9EWFBQfk96mxb2t2";
 let session = null; // {idToken, refreshToken, expiresAt, uid} - yalnızca bellekte
 let pollTimer = null, fullTimer = null;
 const me = () => (session && MEMBERS[session.uid]) || "";
@@ -358,6 +373,8 @@ async function poll(full) {
       const changed = full ? await loadAll(n) : await loadNew(n);
       if (changed || full) onDataChanged(n);
     }
+    await loadAll("reminders");
+    onDataChanged("reminders");
     await loadTogether();
   } catch (e) { /* bir sonraki turda tekrar denenir */ }
 }
@@ -374,6 +391,7 @@ function stopSession() {
   pollTimer = null; fullTimer = null;
   session = null;
   COLS.forEach(k => { state[k] = []; cursor[k] = 0; });
+  state.reminders = [];
   state.together = "";
 }
 
@@ -409,6 +427,7 @@ function onDataChanged(name) {
   if (name === "memories") renderMemories();
   if (name === "dates") renderDates();
   if (name === "songs") renderSongs();
+  if (name === "reminders") renderReminders();
 }
 function renderList(box, name, fmtItem) {
   box.innerHTML = "";
@@ -474,6 +493,8 @@ $("closeSection").onclick = closeSection;
 function applyAuthUI() {
   const ok = !!session;
   $("memberOnly").classList.toggle("hidden", !ok);
+  $("reminderPanel").classList.toggle("hidden", !ok);
+  $("cycleTile").classList.toggle("hidden", !(ok && session.uid === AYSE_UID));
   $("tilesPanel").classList.toggle("hidden", !ok);
   $("loginPanel").classList.toggle("hidden", ok);
   $("signout").classList.toggle("hidden", !ok);
@@ -500,6 +521,83 @@ $("loginform").onsubmit = async e => {
   }
 };
 $("signout").onclick = () => { stopSession(); applyAuthUI(); renderCalendar(); renderHero(); };
+
+/* ---------- Hatırlatıcılar (ortak, tik ile tamamlanır) ---------- */
+function renderReminders() {
+  const box = $("remlist");
+  if (!box) return;
+  box.innerHTML = "";
+  const arr = [...state.reminders].reverse();
+  if (!arr.length) { box.append(el("p", { class: "small", text: "Henüz hatırlatıcı yok." })); return; }
+  arr.forEach(o => box.append(el("div", { class: "rem" + (o.done ? " done" : "") },
+    el("button", { class: "tick" + (o.done ? " on" : ""), text: o.done ? "✓" : "", on: { click: () => setDone(o.id, !o.done) } }),
+    el("span", { text: o.text || "" }),
+    el("small", { class: "small", text: o.from || "" }),
+    el("button", { class: "xbtn", text: "×", on: { click: () => removeDoc("reminders", o.id) } })
+  )));
+}
+async function setDone(id, done) {
+  try {
+    await api("PATCH", FS + "/reminders/" + id + "?updateMask.fieldPaths=done", { fields: { done: { booleanValue: done } } });
+    const it = state.reminders.find(x => x.id === id);
+    if (it) it.done = done;
+    renderReminders();
+  } catch (e) { say("Güncellenemedi. Bağlantınızı kontrol edin."); }
+}
+$("remadd").onclick = async () => {
+  const t = $("remtext").value.trim();
+  if (!t) return;
+  try { await add("reminders", { text: t, done: false }); $("remtext").value = ""; }
+  catch (e) { /* sessiz: panel boş kalmaz, tekrar denenebilir */ }
+};
+
+/* ---------- Döngü takvimi (yalnızca Ayşe) ---------- */
+let cycleStarts = [];
+const parseStarts = str => (str || "").split(",").filter(Boolean).sort();
+function addDays(str, n) {
+  const [yy, mm, dd] = str.split("-").map(Number);
+  const t = new Date(Date.UTC(yy, mm - 1, dd + n));
+  return t.getUTCFullYear() + "-" + pad(t.getUTCMonth() + 1) + "-" + pad(t.getUTCDate());
+}
+function dayDiff(a, b) {
+  const [y1, m1, d1] = a.split("-").map(Number), [y2, m2, d2] = b.split("-").map(Number);
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 864e5);
+}
+function fmtDateTR(str) {
+  const [yy, mm, dd] = str.split("-").map(Number);
+  return new Date(yy, mm - 1, dd).toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
+}
+function renderCycle() {
+  const box = $("cycleinfo");
+  if (!box) return;
+  if (!cycleStarts.length) { box.textContent = "Henüz tarih yok. Adetinizin ilk gününü seçip kaydedin."; return; }
+  const last = cycleStarts[cycleStarts.length - 1];
+  const lengths = [];
+  for (let i = 1; i < cycleStarts.length; i++) lengths.push(dayDiff(cycleStarts[i - 1], cycleStarts[i]));
+  const avg = lengths.length ? Math.round(lengths.reduce((a, b) => a + b, 0) / lengths.length) : 28;
+  const next = addDays(last, avg);
+  const today = todayStr();
+  const left = dayDiff(today, next);
+  const status = left > 0 ? left + " gün kaldı" : left === 0 ? "Bugün bekleniyor" : (-left) + " gün gecikmiş";
+  box.innerHTML = "";
+  box.append(
+    el("p", { text: "Son başlangıç: " + fmtDateTR(last) }),
+    el("p", { text: "Tahmini sonraki: " + fmtDateTR(next) + " · " + status }),
+    el("p", { class: "small", text: "Ortalama döngü: " + avg + " gün" + (lengths.length ? "" : " (varsayılan)") })
+  );
+}
+async function loadCycle() {
+  try {
+    const j = await api("GET", FS + "/cycle/main");
+    cycleStarts = parseStarts(j.fields && j.fields.starts ? dec(j.fields.starts) : "");
+  } catch (e) { cycleStarts = []; }
+  renderCycle();
+}
+async function saveCycle(list) {
+  cycleStarts = list.slice().sort();
+  await api("PATCH", FS + "/cycle/main?updateMask.fieldPaths=starts", { fields: { starts: { stringValue: cycleStarts.join(",") } } });
+  renderCycle();
+}
 
 /* ---------- Ana ekran ---------- */
 const DAILY = [
@@ -905,6 +1003,28 @@ sections.letter = c => {
     el("h2", { text: "💗 Ayşe'me" }),
     el("p", { text: "Ayşem, bu küçük dünya kalbimdeki en güzel yere ait. Mesafeler ne kadar uzarsa uzasın, seni düşünmek içimi güzelleştiriyor. Her takvim gününde seni sevmek için yeni bir sebebim var. İyi ki varsın, iyi ki benim Ayşem'sin. ❤️" })
   );
+};
+
+sections.cycle = c => {
+  c.append(
+    el("h2", { text: "🌸 Döngü Takvimi" }),
+    el("div", { class: "note", text: "Adetinizin ilk gününü kaydedin. Tahmin, geçmiş kayıtlara göre hesaplanır." }),
+    el("input", { id: "cycledate", type: "date" }),
+    el("button", { text: "Bu günü kaydet", on: { click: async () => {
+      const v = $("cycledate").value;
+      if (!v) { say("Bir tarih seçin."); return; }
+      try { await saveCycle(parseStarts(cycleStarts.join(",") + "," + v).filter((x, i, a) => a.indexOf(x) === i)); $("cycledate").value = ""; say("Kaydedildi ♡"); }
+      catch (e) { say("Kaydedilemedi. Bağlantınızı kontrol edin."); }
+    } } }),
+    el("button", { class: "back", style: "margin-top:8px", text: "Son kaydı sil", on: { click: async () => {
+      if (!cycleStarts.length) { say("Silinecek kayıt yok."); return; }
+      try { await saveCycle(cycleStarts.slice(0, -1)); say("Son kayıt silindi."); }
+      catch (e) { say("Silinemedi. Bağlantınızı kontrol edin."); }
+    } } }),
+    el("div", { class: "status" }),
+    el("div", { id: "cycleinfo", class: "note", style: "margin-top:12px" })
+  );
+  loadCycle();
 };
 
 /* Açılış: kayıtlı tema */
