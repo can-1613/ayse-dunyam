@@ -42,7 +42,7 @@ p{color:var(--muted);line-height:1.45}
 .dw{color:var(--text);font-size:17px;font-style:italic;line-height:1.5;margin:6px 0 0}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
 @keyframes reveal{0%{opacity:0;transform:scale(.85);filter:blur(8px)}65%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{transform:scale(1)}}
-#world{animation:reveal .9s ease-out}
+
 .portal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#100b19;animation:fade .95s ease forwards;pointer-events:none}
 .portal .burst{font-size:80px;animation:beat .5s 2}
 .portal:before{content:"";position:absolute;width:30vmin;height:30vmin;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 30px var(--accent),0 0 90px var(--accent2);animation:expand .95s ease-out forwards}
@@ -92,6 +92,48 @@ textarea{min-height:75px;resize:vertical}
 .tick{width:30px;height:30px;min-width:30px;border-radius:50%;padding:0;background:#ffffff12;border:1.5px solid var(--accent);color:var(--accent);font-size:14px;line-height:1}
 .tick.on{background:var(--accent);color:#241526}
 .xbtn{background:transparent;border:0;color:var(--muted);padding:4px 6px;font-size:16px}
+.lily{position:fixed;bottom:-4px;display:none;pointer-events:none;z-index:-1}
+body.member .lily{display:block}
+.lily svg{display:block;width:100%;height:100%;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+.lily.l1{left:-14px;width:150px;height:300px;opacity:.7}
+.lily.l2{left:70px;width:88px;height:190px;opacity:.42}
+.lily.r1{right:-14px;width:150px;height:300px;opacity:.7}
+.lily.r2{right:70px;width:88px;height:190px;opacity:.42}
+.lily.l2 svg,.lily.r2 svg{animation-duration:8s;animation-delay:-3s}
+.lily.r1 svg{animation-delay:-1.8s}
+@keyframes sway{0%{transform:rotate(-3.5deg) translateX(-3px)}100%{transform:rotate(3.5deg) translateX(3px)}}
+#calendar.intro .brand,#calendar.intro .clock{animation:fadeDown .9s ease both}
+#calendar.intro .panel{animation:riseIn 1s cubic-bezier(.2,.8,.2,1) both}
+#calendar.intro .day{animation:dayIn .6s ease both;animation-delay:calc(var(--i,0) * 18ms + 300ms)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dayIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.warp{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#2a1d3d 0%,#0d0a14 75%);opacity:0;transition:opacity .7s ease;pointer-events:none;overflow:hidden}
+.warp .scene{position:relative;width:210px;height:210px;perspective:900px;transform-style:preserve-3d}
+.warp .obj{position:absolute;inset:0;opacity:0;transform:scale(.6);transform-style:preserve-3d;transition:opacity .8s ease,transform 1.6s cubic-bezier(.45,0,.25,1)}
+.warp .obj svg{width:100%;height:100%;display:block;overflow:visible}
+.warp .moon{filter:drop-shadow(0 0 22px rgba(255,236,190,.65))}
+.warp .earth{filter:drop-shadow(0 0 24px rgba(90,170,255,.6))}
+.warp .glow{position:absolute;inset:-50px;border-radius:50%;background:radial-gradient(circle,rgba(241,138,203,.32),transparent 65%);opacity:0;transition:opacity 1.4s ease}
+.daterow{display:flex;gap:8px}
+.daterow select{flex:1;margin:6px 0}
+.callbtns .chip{display:block;width:100%;margin:6px 0}
+#world{transition:opacity 1.2s ease}
+#calendar{transition:opacity 1.1s ease}
+.orbstage{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#2a1d3d 0%,#0d0a14 75%);opacity:0;transition:opacity .7s ease;perspective:1400px;pointer-events:none}
+.orbstage.show{opacity:1}
+.orbstage.fadeout{opacity:0;transition:opacity 1.2s ease}
+.orb{position:relative;width:min(56vmin,300px);height:min(56vmin,300px);transform:scale(.2);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.orbstage.show .orb{transform:scale(1)}
+.orb::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(241,138,203,.35),transparent 65%);filter:blur(6px)}
+.spinner{position:absolute;inset:0;transform-style:preserve-3d}
+.spinner.go{animation:spinY 2.4s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes spinY{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.moon,.earth{position:absolute;inset:0;transition:opacity .9s ease}
+.moon svg,.earth svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(241,138,203,.55))}
+.earth{opacity:0}
+.orb.earthy .moon{opacity:0}
+.orb.earthy .earth{opacity:1}
 </style>
 </head>
 <body>
@@ -109,11 +151,12 @@ textarea{min-height:75px;resize:vertical}
     <div class="monthbar"><button id="prev">‹</button><h2 id="month">Ay</h2><button id="next">›</button></div>
     <div class="grid" id="days"></div>
   </div>
-  <div class="panel hidden" id="reminderPanel">
-    <div class="small">HATIRLATICILAR</div>
+  <div class="panel" id="reminderPanel">
     <h2>Bu Gün Ne Yapıcam?</h2>
-    <input id="remtext" placeholder="Örn. 3 bardak su iç">
-    <button id="remadd">Ekle</button>
+    <div id="remaddrow" class="hidden">
+      <input id="remtext" placeholder="Örn. 3 bardak su iç">
+      <button id="remadd">Ekle</button>
+    </div>
     <div id="remlist" style="margin-top:8px"></div>
   </div>
 </div>
@@ -155,7 +198,8 @@ textarea{min-height:75px;resize:vertical}
       <button class="tile" data-s="dates"><span class="emoji">🎂</span><b>Özel Günlerimiz</b><small>Sayaçlar ve takvim</small></button>
       <button class="tile" data-s="songs"><span class="emoji">🎵</span><b>Şarkılarımız</b><small>Ortak şarkı listesi</small></button>
       <button class="tile" data-s="theme"><span class="emoji">🎨</span><b>Renklerimiz</b><small>Temalar ve fotoğraf</small></button>
-      <button class="tile hidden" id="cycleTile" data-s="cycle"><span class="emoji">🌸</span><b>Döngü Takvimi</b><small>Yalnızca Sen Görüyon Aşkım Ana Vatanın Durumunu</small></button>
+      <button class="tile hidden" id="cycleTile" data-s="cycle"><span class="emoji">🌸</span><b>Döngü Takvimi</b><small>Yalnızca sen görürsün</small></button>
+      <button class="tile hidden" id="channelTile" data-s="channel"><span class="emoji">🔔</span><b>Bildirimler</b><small>Kanal ve kurulum</small></button>
       <button class="tile" data-s="letter"><span class="emoji">💗</span><b>Aşk Mektubu</b><small>Sana özel birkaç söz</small></button>
     </div>
   </div>
@@ -247,11 +291,12 @@ const AUTH_ERR = {
 };
 /* Bildirim kanalları (ntfy): her kişi kendi kanalına abone olur */
 const NTFY = "https://ntfy.sh/";
-const CHANNEL = { "Burak": "dunyamiz-burak-7k2p9q4m1x", "Ayşe": "dunyamiz-ayse-r3t8w5n2z6" };
+const CHANNEL = {};
 function notifyPartner(text) {
-  const other = Object.keys(CHANNEL).find(n => n !== me());
-  if (!other) return;
-  fetch(NTFY + CHANNEL[other], {
+  // Bildirimler yalnızca Burak'a gider. Ayşe'nin yaptığı her şey (mesaj, not, ses, günlük, anı, özel gün, şarkı, döngü butonları) Burak'a bildirim olarak düşer.
+  if (me() !== "Ayşe") return;
+  if (!CHANNEL["Burak"]) return;
+  fetch(NTFY + CHANNEL["Burak"], {
     method: "POST",
     headers: { "Title": "Dunyamiz", "Priority": "high", "Tags": "heart" },
     body: text
@@ -274,6 +319,7 @@ const COLS = ["messages", "journal", "dates", "songs", "memories"];
 const state = { messages: [], journal: [], dates: [], songs: [], memories: [], reminders: [], together: "" };
 const cursor = { messages: 0, journal: 0, dates: 0, songs: 0, memories: 0, reminders: 0 };
 const AYSE_UID = "02rwoFQPLeTF9EWFBQfk96mxb2t2";
+const BURAK_UID = "rqHkKkHUVyUp1kNQ7XqvFq0iNqB2";
 let session = null; // {idToken, refreshToken, expiresAt, uid} - yalnızca bellekte
 let pollTimer = null, fullTimer = null;
 const me = () => (session && MEMBERS[session.uid]) || "";
@@ -373,13 +419,12 @@ async function poll(full) {
       const changed = full ? await loadAll(n) : await loadNew(n);
       if (changed || full) onDataChanged(n);
     }
-    await loadAll("reminders");
-    onDataChanged("reminders");
     await loadTogether();
   } catch (e) { /* bir sonraki turda tekrar denenir */ }
 }
 async function startSession() {
   await poll(true);
+  await loadChannels();
   if (pollTimer) clearInterval(pollTimer);
   if (fullTimer) clearInterval(fullTimer);
   pollTimer = setInterval(() => poll(false), 10000);
@@ -467,19 +512,41 @@ tick(); setInterval(tick, 1000);
 renderCalendar();
 
 /* ---------- Geçiş ---------- */
+const MOON_SVG = '<svg viewBox="0 0 100 100"><defs><radialGradient id="mgrad" cx="40%" cy="40%" r="65%"><stop offset="0" stop-color="#fffaff"/><stop offset="1" stop-color="#b9a2e8"/></radialGradient></defs><path d="M62 8 A46 46 0 1 0 92 70 A38 38 0 1 1 62 8 Z" fill="url(#mgrad)"/></svg>';
+const EARTH_SVG = '<svg viewBox="0 0 100 100"><defs><radialGradient id="fmgrad" cx="38%" cy="36%" r="68%"><stop offset="0" stop-color="#fff7fb"/><stop offset=".6" stop-color="#f5c2e4"/><stop offset="1" stop-color="#c79bd8"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#fmgrad)"/><circle cx="34" cy="40" r="7" fill="#e7a9d4" opacity=".35"/><circle cx="62" cy="58" r="10" fill="#e7a9d4" opacity=".3"/><circle cx="56" cy="30" r="5" fill="#e7a9d4" opacity=".3"/><circle cx="40" cy="68" r="4" fill="#e7a9d4" opacity=".28"/></svg>';
+let orbBusy = false;
 $("open").onclick = () => {
-  const p = document.createElement("div");
-  p.className = "portal";
-  p.innerHTML = '<div class="burst">♥</div>';
-  document.body.appendChild(p);
+  if (orbBusy) return;
+  orbBusy = true;
+  const moon = document.createElement("div"); moon.className = "moon"; moon.innerHTML = MOON_SVG;
+  const earth = document.createElement("div"); earth.className = "earth"; earth.innerHTML = EARTH_SVG;
+  const spinner = el("div", { class: "spinner" }, moon, earth);
+  const orb = el("div", { class: "orb" }, spinner);
+  const stage = el("div", { class: "orbstage" }, orb);
+  document.body.append(stage);
+  setTimeout(() => stage.classList.add("show"), 30);
+  setTimeout(() => spinner.classList.add("go"), 900);
+  setTimeout(() => orb.classList.add("earthy"), 900 + 1200);
   setTimeout(() => {
-    $("calendar").classList.add("hidden");
-    $("world").classList.remove("hidden");
+    const w = $("world"), cal = $("calendar");
+    w.style.opacity = "0";
+    w.classList.remove("hidden");
     applyAuthUI();
     renderHero();
     if (session) poll(true);
-    p.remove();
-  }, 760);
+    requestAnimationFrame(() => {
+      w.style.opacity = "1";
+      cal.style.opacity = "0";
+    });
+    stage.classList.add("fadeout");
+  }, 900 + 2400 + 200);
+  setTimeout(() => {
+    $("calendar").classList.add("hidden");
+    $("calendar").style.opacity = "";
+    $("world").style.opacity = "";
+    stage.remove();
+    orbBusy = false;
+  }, 900 + 2400 + 200 + 1300);
 };
 $("back").onclick = () => {
   $("world").classList.add("hidden");
@@ -493,12 +560,15 @@ $("closeSection").onclick = closeSection;
 function applyAuthUI() {
   const ok = !!session;
   $("memberOnly").classList.toggle("hidden", !ok);
-  $("reminderPanel").classList.toggle("hidden", !ok);
+  $("remaddrow").classList.toggle("hidden", !ok);
   $("cycleTile").classList.toggle("hidden", !(ok && session.uid === AYSE_UID));
+  $("channelTile").classList.toggle("hidden", !(ok && session.uid === BURAK_UID));
   $("tilesPanel").classList.toggle("hidden", !ok);
   $("loginPanel").classList.toggle("hidden", ok);
   $("signout").classList.toggle("hidden", !ok);
+  document.body.classList.toggle("member", ok);
   if (!ok) closeSection();
+  renderReminders();
 }
 $("loginform").onsubmit = async e => {
   e.preventDefault();
@@ -529,12 +599,30 @@ function renderReminders() {
   box.innerHTML = "";
   const arr = [...state.reminders].reverse();
   if (!arr.length) { box.append(el("p", { class: "small", text: "Henüz hatırlatıcı yok." })); return; }
-  arr.forEach(o => box.append(el("div", { class: "rem" + (o.done ? " done" : "") },
-    el("button", { class: "tick" + (o.done ? " on" : ""), text: o.done ? "✓" : "", on: { click: () => setDone(o.id, !o.done) } }),
-    el("span", { text: o.text || "" }),
-    el("small", { class: "small", text: o.from || "" }),
-    el("button", { class: "xbtn", text: "×", on: { click: () => removeDoc("reminders", o.id) } })
-  )));
+  arr.forEach(o => {
+    const tick = el("button", { class: "tick" + (o.done ? " on" : ""), text: o.done ? "✓" : "",
+      on: { click: () => { if (session) setDone(o.id, !o.done); } } });
+    if (!session) tick.setAttribute("disabled", "");
+    box.append(el("div", { class: "rem" + (o.done ? " done" : "") },
+      tick,
+      el("span", { text: o.text || "" }),
+      el("small", { class: "small", text: o.from || "" }),
+      session ? el("button", { class: "xbtn", text: "×", on: { click: () => removeDoc("reminders", o.id) } }) : null
+    ));
+  });
+}
+async function loadPublicReminders() {
+  try {
+    const r = await fetch(FS + ":runQuery", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "reminders" }], orderBy: [{ field: { fieldPath: "at" }, direction: "ASCENDING" }] } })
+    });
+    const rows = await r.json();
+    if (Array.isArray(rows)) {
+      state.reminders = rows.filter(x => x.document).map(x => decodeDoc(x.document));
+      renderReminders();
+    }
+  } catch (e) { /* bir sonraki turda tekrar denenir */ }
 }
 async function setDone(id, done) {
   try {
@@ -1005,15 +1093,40 @@ sections.letter = c => {
   );
 };
 
+const CALLS = [
+  "Seni istiyorum aşkım 💗",
+  "Masaj yapar mısın? Karnım ağrıyor 🤍",
+  "Canım, yanımda olsan iyi olurdu 🫂",
+  "Burağım, çok özledim seni 💕"
+];
+function callBurak(text) {
+  if (!CHANNEL["Burak"]) { say("Bildirim kanalı hazır değil. Birkaç saniye sonra tekrar deneyin."); return; }
+  fetch(NTFY, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ topic: CHANNEL["Burak"], title: "Aşkın seni çağırıyor, sana ihtiyacı var ♥", message: text, priority: 5, tags: ["heart"] })
+  }).then(r => { if (!r.ok) throw new Error(); say("Burak'a bildirim gönderildi ♥"); })
+    .catch(() => say("Bildirim gönderilemedi. İnternet bağlantınızı kontrol edin."));
+}
+const MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 sections.cycle = c => {
+  const yNow = new Date().getFullYear();
   c.append(
     el("h2", { text: "🌸 Döngü Takvimi" }),
-    el("div", { class: "note", text: "Adetinizin ilk gününü kaydedin. Tahmin, geçmiş kayıtlara göre hesaplanır." }),
-    el("input", { id: "cycledate", type: "date" }),
+    el("div", { class: "note", text: "Adetinizin ilk gününü seçip kaydedin. Tahmin, geçmiş kayıtlara göre hesaplanır." }),
+    el("div", { class: "daterow" },
+      el("select", { id: "cyday" }, el("option", { value: "", text: "Gün" }),
+        ...Array.from({ length: 31 }, (_, i) => el("option", { value: String(i + 1), text: String(i + 1) }))),
+      el("select", { id: "cymonth" }, el("option", { value: "", text: "Ay" }),
+        ...MONTHS.map((mn, i) => el("option", { value: String(i + 1), text: mn }))),
+      el("select", { id: "cyyear" }, el("option", { value: "", text: "Yıl" }),
+        ...[yNow - 1, yNow, yNow + 1].map(yv => el("option", { value: String(yv), text: String(yv) })))),
     el("button", { text: "Bu günü kaydet", on: { click: async () => {
-      const v = $("cycledate").value;
-      if (!v) { say("Bir tarih seçin."); return; }
-      try { await saveCycle(parseStarts(cycleStarts.join(",") + "," + v).filter((x, i, a) => a.indexOf(x) === i)); $("cycledate").value = ""; say("Kaydedildi ♡"); }
+      const d = $("cyday").value, mo = $("cymonth").value, yr = $("cyyear").value;
+      if (!d || !mo || !yr) { say("Gün, ay ve yılı seçin."); return; }
+      const check = new Date(Number(yr), Number(mo) - 1, Number(d));
+      if (check.getDate() !== Number(d)) { say("Bu tarih geçerli değil."); return; }
+      const v = yr + "-" + pad(mo) + "-" + pad(d);
+      try { await saveCycle(parseStarts(cycleStarts.join(",") + "," + v).filter((x, i, a) => a.indexOf(x) === i)); say("Kaydedildi ♡"); }
       catch (e) { say("Kaydedilemedi. Bağlantınızı kontrol edin."); }
     } } }),
     el("button", { class: "back", style: "margin-top:8px", text: "Son kaydı sil", on: { click: async () => {
@@ -1021,11 +1134,71 @@ sections.cycle = c => {
       try { await saveCycle(cycleStarts.slice(0, -1)); say("Son kayıt silindi."); }
       catch (e) { say("Silinemedi. Bağlantınızı kontrol edin."); }
     } } }),
-    el("div", { class: "status" }),
-    el("div", { id: "cycleinfo", class: "note", style: "margin-top:12px" })
+    el("div", { id: "cycleinfo", class: "note", style: "margin-top:12px" }),
+    el("h2", { text: "💌 Burak'a hızlı mesaj" }),
+    el("div", { class: "note", text: "Bu düğmelere basınca Burak'a bildirim gider." }),
+    el("div", { class: "callbtns" }, ...CALLS.map(t =>
+      el("button", { class: "chip", text: t, on: { click: () => callBurak(t) } }))),
+    el("div", { class: "status" })
   );
   loadCycle();
 };
+
+async function loadChannels() {
+  try {
+    const j = await api("GET", FS + "/settings/channels");
+    CHANNEL["Burak"] = dec(j.fields.burak);
+    CHANNEL["Ayşe"] = dec(j.fields.ayse);
+  } catch (e) {
+    if (e.status === 404) await createChannels();
+  }
+}
+async function createChannels() {
+  const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(14)))
+    .map(b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+  const b = "dunya-" + rnd(), a = "dunya-" + rnd();
+  await api("PATCH", FS + "/settings/channels", { fields: { burak: { stringValue: b }, ayse: { stringValue: a } } });
+  CHANNEL["Burak"] = b;
+  CHANNEL["Ayşe"] = a;
+}
+sections.channel = c => {
+  const mine = CHANNEL[me()];
+  c.append(
+    el("h2", { text: "🔔 Bildirim Kanalım" }),
+    el("div", { class: "note", text: "Bildirimlerin telefonuna gelmesi için ntfy uygulamasında bu adı ekleyin." }),
+    el("p", { text: mine ? "Kanal adın: " + mine : "Kanal henüz hazır değil. Birkaç saniye sonra tekrar açın." }),
+    el("p", { class: "small", text: "Kurulum: ntfy uygulamasını açın, + düğmesine basın, Topic alanına bu adı yazın ve Subscribe deyin." }),
+    el("p", { class: "small", text: "Bu adı kimseyle paylaşmayın. Bu ad, sana gelen bildirimleri okuyabilir." })
+  );
+};
+
+/* Zambak çiçekleri (giriş yapılınca kenarlarda hafifçe sallanır) */
+function lilySvg(n) {
+  const petal = a => `<path d="M50 96 C36 82 33 52 50 24 C67 52 64 82 50 96 Z" fill="url(#lg${n})" transform="rotate(${a} 50 96)"/>`;
+  const vein = a => `<path d="M50 92 Q48 70 50 52" stroke="#c46aa6" stroke-width=".8" fill="none" opacity=".35" transform="rotate(${a} 50 96)"/>`;
+  const spot = a => `<circle cx="50" cy="66" r="1.2" fill="#b04a8a" opacity=".45" transform="rotate(${a} 50 96)"/>`;
+  const angles = [0, 60, 120, 180, 240, 300];
+  const petals = angles.map(a => petal(a) + vein(a) + spot(a)).join("");
+  const stamens = [-16, -8, 0, 8, 16].map(dx =>
+    `<line x1="50" y1="96" x2="${50 + dx}" y2="76" stroke="#f7e3a1" stroke-width="1.1" stroke-linecap="round"/>` +
+    `<circle cx="${50 + dx}" cy="75" r="1.8" fill="#c8862a"/>`).join("");
+  return `<svg viewBox="0 0 100 240" preserveAspectRatio="xMidYMax meet"><defs><radialGradient id="lg${n}" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff0f8"/><stop offset=".55" stop-color="#f3a6d6"/><stop offset="1" stop-color="#c49bff"/></radialGradient></defs><path d="M50 238 Q45 180 53 124" stroke="#7fb98a" stroke-width="2.6" fill="none"/><path d="M50 224 C28 196 30 164 48 146 C58 172 60 200 50 224 Z" fill="#7fb98a" opacity=".9"/><path d="M52 200 C72 176 72 148 56 132 C48 156 46 178 52 200 Z" fill="#8fc79a" opacity=".85"/>${petals}${stamens}<circle cx="50" cy="96" r="4" fill="#f2c96b"/></svg>`;
+}
+["l1","l2","r1","r2"].forEach((cls, i) => {
+  const d = document.createElement("div");
+  d.className = "lily " + cls;
+  d.innerHTML = lilySvg(i);
+  document.body.append(d);
+});
+
+/* Açılış: takvim animasyonu, hatırlatıcılar, kayıtlı tema */
+(function intro() {
+  document.querySelectorAll("#days .day").forEach((d, i) => d.style.setProperty("--i", i));
+  $("calendar").classList.add("intro");
+  setTimeout(() => $("calendar").classList.remove("intro"), 2600);
+})();
+loadPublicReminders();
+setInterval(loadPublicReminders, 10000);
 
 /* Açılış: kayıtlı tema */
 (function initTheme() {
