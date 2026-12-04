@@ -62,15 +62,12 @@ textarea{min-height:75px;resize:vertical}
 .back{background:#ffffff12;border:1px solid #ffffff22}
 .smallbtn{padding:6px 10px;font-size:12px;margin-top:6px}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
-.done{opacity:.55;text-decoration:line-through}
 .photo{width:100%;max-height:200px;object-fit:cover;border-radius:15px;margin-top:8px;display:block}
 .note{font-size:12px;color:#e3b7d3;background:#ffffff0d;border-radius:12px;padding:8px 10px;margin:8px 0;line-height:1.4}
 .status{font-size:13px;color:var(--muted);min-height:18px;margin:6px 0}
 .count{font-size:20px;font-weight:800;color:var(--accent);margin-top:4px}
 .link{color:var(--accent);font-weight:700;text-decoration:none}
 .seg{display:flex;gap:8px;margin:8px 0}
-.seg button{flex:1;background:#ffffff12;border:1px solid #ffffff22}
-.seg button.on{background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .chat{max-height:42vh;overflow:auto;display:flex;flex-direction:column;padding:4px;margin-bottom:6px}
 .bubble{max-width:80%;padding:10px 12px;border-radius:16px;margin:5px 0;background:#2b2236;align-self:flex-start;word-wrap:break-word}
 .bubble.me{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241526}
@@ -82,12 +79,12 @@ textarea{min-height:75px;resize:vertical}
 .heartcard{border-left:3px solid var(--accent);background:#ffffff08;border-radius:14px;padding:10px 12px;margin:8px 0}
 .hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .hc-heart{color:var(--accent);font-size:16px;filter:drop-shadow(0 0 6px var(--accent))}
-.qopt{display:block;width:100%;margin:6px 0;background:#ffffff12;border:1px solid #ffffff22;text-align:left}
 .slideov{position:fixed;inset:0;z-index:30;background:#0b0812f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
 .slideimg{max-width:94vw;max-height:68vh;border-radius:18px;transition:opacity .3s}
 .slideimg.fade{opacity:0}
 .slidecap{color:var(--muted);font-size:14px;text-align:center}
 .slidectl{display:flex;gap:10px}
+.signout{font-size:12px;padding:6px 10px;margin-left:8px}
 </style>
 </head>
 <body>
@@ -109,7 +106,10 @@ textarea{min-height:75px;resize:vertical}
 </div>
 
 <div id="world" class="wrap hidden">
-  <div class="top"><button class="back" id="back">← Takvime dön</button><div class="small">SADECE SİZİN DÜNYANIZ ♡</div></div>
+  <div class="top">
+    <div><button class="back" id="back">← Takvime dön</button><button class="back signout hidden" id="signout">Çıkış</button></div>
+    <div class="small">SADECE SİZİN DÜNYANIZ ♡</div>
+  </div>
   <div class="hero">
     <div class="heart">♥</div>
     <h1>Ayşe'ye Özel<br>Aşk Dünyamız ❤️</h1>
@@ -120,175 +120,261 @@ textarea{min-height:75px;resize:vertical}
     <div class="small">BUGÜNÜN SÖZÜ</div>
     <p class="dw" id="dailyword"></p>
   </div>
-  <div class="panel">
+
+  <div class="panel hidden" id="loginPanel">
+    <h2>Giriş yap</h2>
+    <div class="note">Bu alan yalnızca sizin ve Ayşe'nin hesaplarınızla açılır.</div>
+    <input id="lemail" type="email" placeholder="E-posta" autocomplete="username">
+    <input id="lpass" type="password" placeholder="Şifre" autocomplete="current-password">
+    <button id="loginbtn">Giriş yap</button>
+    <div class="status" id="loginStatus"></div>
+  </div>
+
+  <div class="panel hidden" id="tilesPanel">
     <div class="tiles">
       <button class="tile" data-s="messages"><span class="emoji">💬</span><b>Mesajlarımız</b><small>Yazı, sesli mesaj, sevgi notları</small></button>
       <button class="tile" data-s="journal"><span class="emoji">📖</span><b>Ortak Günlük</b><small>Kalbe kalbe notlar</small></button>
-      <button class="tile" data-s="memories"><span class="emoji">📸</span><b>Anılarımız</b><small>Fotoğraflı anılar</small></button>
+      <button class="tile" data-s="memories"><span class="emoji">📸</span><b>Anılarımız</b><small>Fotoğraflı anılar ve slayt</small></button>
       <button class="tile" data-s="dates"><span class="emoji">🎂</span><b>Özel Günlerimiz</b><small>Sayaçlar ve takvim</small></button>
-      <button class="tile" data-s="songs"><span class="emoji">🎵</span><b>Şarkılarımız</b><small>Bağlantılı ortak liste</small></button>
+      <button class="tile" data-s="songs"><span class="emoji">🎵</span><b>Şarkılarımız</b><small>Ortak şarkı listesi</small></button>
       <button class="tile" data-s="theme"><span class="emoji">🎨</span><b>Renklerimiz</b><small>Temalar ve fotoğraf</small></button>
       <button class="tile" data-s="letter"><span class="emoji">💗</span><b>Aşk Mektubu</b><small>Sana özel birkaç söz</small></button>
     </div>
   </div>
+
   <div id="section" class="panel hidden">
-    <button class="back" onclick="closeSection()">← Aşk dünyasına dön</button>
+    <button class="back" id="closeSection">← Aşk dünyasına dön</button>
     <div id="sectionContent"></div>
   </div>
   <div class="small" style="text-align:center">Sevgiyle hazırlandı. Burak ♥ Ayşe</div>
 </div>
 
-<script>
-const $ = id => document.getElementById(id);
-const pad = n => String(n).padStart(2, '0');
-const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, deleteDoc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* ---------- Depolama: IndexedDB + önbellek (eski localStorage kayıtlarını taşır) ---------- */
-const LS = (() => {
-  const cache = {};
-  const LEGACY = ['who', 'accent', 'messages', 'memories', 'dates', 'songs'];
-  let db = null;
-  function loadLegacy() {
-    LEGACY.forEach(k => {
-      if (k in cache) return;
-      try { const raw = localStorage.getItem(k); if (raw !== null) cache[k] = JSON.parse(raw); } catch (e) {}
-    });
-  }
-  function persist(k, v) {
-    if (db) {
-      try {
-        const tx = db.transaction('kv', 'readwrite');
-        tx.objectStore('kv').put(v, k);
-        tx.onerror = () => say('Kayıt yapılamadı. Telefonda yer kalmamış olabilir.');
-        return true;
-      } catch (e) { return false; }
-    }
-    try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
-  }
-  const ready = new Promise(resolve => {
-    if (!('indexedDB' in window)) { loadLegacy(); resolve(); return; }
-    const req = indexedDB.open('ayse-dunya', 1);
-    req.onupgradeneeded = () => req.result.createObjectStore('kv');
-    req.onerror = () => { loadLegacy(); resolve(); };
-    req.onsuccess = () => {
-      db = req.result;
-      const cur = db.transaction('kv', 'readonly').objectStore('kv').openCursor();
-      cur.onsuccess = e => {
-        const c = e.target.result;
-        if (c) { cache[c.key] = c.value; c.continue(); return; }
-        loadLegacy();
-        Object.keys(cache).forEach(k => { if (LEGACY.includes(k)) persist(k, cache[k]); });
-        if (Array.isArray(cache.dates)) {
-          cache.dates = cache.dates.map(o => ({ name: o.name || o.title || '', date: o.date || '', yearly: !!o.yearly }));
-          persist('dates', cache.dates);
-        }
-        resolve();
-      };
-      cur.onerror = () => { loadLegacy(); resolve(); };
-    };
-  });
-  return {
-    ready,
-    get(k, d) { return k in cache ? cache[k] : d; },
-    set(k, v) { cache[k] = v; return persist(k, v); }
-  };
-})();
+/* ---------- Firebase ---------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyCv1fMxWf6FyLDhC2IgYDmBcBjkpZokJTY",
+  authDomain: "dunyam-a3015.firebaseapp.com",
+  projectId: "dunyam-a3015",
+  storageBucket: "dunyam-a3015.firebasestorage.app",
+  messagingSenderId: "669295401753",
+  appId: "1:669295401753:web:c105902b82ceff8a254388"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Hesap kimliği -> görünen isim
+const MEMBERS = {
+  "4wpL9f9LvldCrgPAihw4VrQFGmU2": "Burak",
+  "eZO85QskiqXjjljuIEKCWwqpyjj1": "Ayşe"
+};
+const LIMIT = 900000; // Firestore belge sınırı (1 MB) için ses/fotoğraf üst sınırı (karakter)
+const AUTH_ERR = {
+  "auth/invalid-credential": "E-posta veya şifre yanlış.",
+  "auth/invalid-email": "E-posta adresi geçersiz.",
+  "auth/user-not-found": "Bu e-posta ile hesap yok.",
+  "auth/wrong-password": "Şifre yanlış.",
+  "auth/too-many-requests": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+  "auth/network-request-failed": "İnternet bağlantısı yok.",
+  "auth/unauthorized-domain": "Bu adres Firebase'de yetkili değil. Yetkili alan adlarını kontrol edin."
+};
 
 /* ---------- Yardımcılar ---------- */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
 function el(tag, attrs, ...kids) {
   const n = document.createElement(tag);
   attrs = attrs || {};
   for (const k in attrs) {
     const v = attrs[k];
-    if (k === 'class') n.className = v;
-    else if (k === 'text') n.textContent = v;
-    else if (k === 'on') for (const ev in v) n.addEventListener(ev, v[ev]);
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k === "on") for (const ev in v) n.addEventListener(ev, v[ev]);
     else n.setAttribute(k, v);
   }
   kids.forEach(c => { if (c != null) n.append(c); });
   return n;
 }
-const fmt = t => new Date(t).toLocaleString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-const fmtDay = t => new Date(t).toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
-const who = () => LS.get('who', 'Burak');
+const fmt = t => new Date(t).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+const fmtDay = t => new Date(t).toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
 function say(msg) {
-  const s = $('sectionContent').querySelector('.status');
+  const s = $("sectionContent") && $("sectionContent").querySelector(".status");
   if (s) s.textContent = msg;
 }
 function heartBurst() {
   for (let i = 0; i < 7; i++) {
-    const h = document.createElement('div');
-    h.className = 'fheart';
-    h.textContent = '♥';
-    h.style.left = (10 + Math.random() * 80) + '%';
-    h.style.animationDelay = (i * 0.08) + 's';
-    h.style.fontSize = (14 + Math.random() * 16) + 'px';
+    const h = document.createElement("div");
+    h.className = "fheart";
+    h.textContent = "♥";
+    h.style.left = (10 + Math.random() * 80) + "%";
+    h.style.animationDelay = (i * 0.08) + "s";
+    h.style.fontSize = (14 + Math.random() * 16) + "px";
     document.body.appendChild(h);
     setTimeout(() => h.remove(), 2000);
   }
 }
 function daysInfo(dateStr, yearly) {
-  const [yy, mm, dd] = dateStr.split('-').map(Number);
+  const [yy, mm, dd] = dateStr.split("-").map(Number);
   const today = new Date(); today.setHours(0, 0, 0, 0);
   if (yearly) {
     let t = new Date(today.getFullYear(), mm - 1, dd);
     if (t < today) t = new Date(today.getFullYear() + 1, mm - 1, dd);
     const diff = Math.round((t - today) / 864e5);
-    return diff === 0 ? 'Bugün! 💖' : diff + ' gün kaldı';
+    return diff === 0 ? "Bugün! 💖" : diff + " gün kaldı";
   }
   const t = new Date(yy, mm - 1, dd);
   const diff = Math.round((today - t) / 864e5);
-  if (diff === 0) return 'Bugün! 💖';
-  return diff > 0 ? diff + ' gün geçti' : (-diff) + ' gün kaldı';
+  if (diff === 0) return "Bugün! 💖";
+  return diff > 0 ? diff + " gün geçti" : (-diff) + " gün kaldı";
+}
+function daysSince(s) {
+  const [yy, mm, dd] = s.split("-").map(Number);
+  const a = new Date(yy, mm - 1, dd);
+  const b = new Date(); b.setHours(0, 0, 0, 0);
+  const diff = Math.floor((b - a) / 864e5);
+  if (diff < 0) return "";
+  if (diff === 0) return "Bugün birlikte olmaya başladık ♥";
+  return diff + " gündür birlikteyiz ♥";
+}
+function themeGet() { try { return JSON.parse(localStorage.getItem("theme")); } catch (e) { return null; } }
+function themeSet(v) { try { localStorage.setItem("theme", JSON.stringify(v)); } catch (e) {} }
+
+/* ---------- Durum (Firestore'dan gelen veriler) ---------- */
+const state = { messages: [], journal: [], dates: [], songs: [], memories: [], together: "" };
+let user = null;
+let unsubs = [];
+const me = () => (auth.currentUser && MEMBERS[auth.currentUser.uid]) || "";
+
+function startListening() {
+  stopListening();
+  ["messages", "journal", "dates", "songs", "memories"].forEach(name => {
+    unsubs.push(onSnapshot(query(collection(db, name), orderBy("at", "asc")),
+      snap => { state[name] = snap.docs.map(d => ({ id: d.id, ...d.data() })); onDataChanged(name); },
+      () => say("Veriler yüklenemedi. İnternet bağlantınızı kontrol edin.")));
+  });
+  unsubs.push(onSnapshot(doc(db, "settings", "shared"),
+    snap => { state.together = snap.exists() ? (snap.data().together || "") : ""; renderHero(); if ($("togetherdate")) $("togetherdate").value = state.together; }));
+}
+function stopListening() { unsubs.forEach(u => u()); unsubs = []; }
+function clearState() { ["messages", "journal", "dates", "songs", "memories"].forEach(k => state[k] = []); state.together = ""; }
+
+function onDataChanged(name) {
+  if (name === "dates") renderCalendar();
+  if (name === "messages") renderChat();
+  if (name === "journal") renderJournal();
+  if (name === "memories") renderMemories();
+  if (name === "dates") renderDates();
+  if (name === "songs") renderSongs();
 }
 
-/* ---------- Takvim (özel günler kalple işaretlenir) ---------- */
+async function removeDoc(name, id) {
+  try { await deleteDoc(doc(db, name, id)); }
+  catch (e) { say("Silinemedi. Bağlantınızı kontrol edin."); }
+}
+async function add(name, data) {
+  return addDoc(collection(db, name), { ...data, from: me(), at: Date.now() });
+}
+
+/* Liste: en yeni üstte, her öğede Sil */
+function renderList(box, name, fmtItem) {
+  box.innerHTML = "";
+  const arr = state[name];
+  if (!arr.length) { box.append(el("p", { class: "small", text: "Henüz kayıt yok." })); return; }
+  [...arr].reverse().forEach(o => box.append(el("div", { class: "item" },
+    fmtItem(o),
+    el("div", { class: "acts" }, el("button", { class: "back smallbtn", text: "Sil", on: { click: () => removeDoc(name, o.id) } }))
+  )));
+}
+
+/* ---------- Takvim ---------- */
 let date = new Date(), y = date.getFullYear(), m = date.getMonth();
 function isSpecialDay(yy, mm, dd) {
   const key = `${yy}-${pad(mm)}-${pad(dd)}`, md = `${pad(mm)}-${pad(dd)}`;
-  return LS.get('dates', []).some(o => o.yearly ? o.date.slice(5) === md : o.date === key);
+  return state.dates.some(o => o.yearly ? o.date.slice(5) === md : o.date === key);
 }
 function renderCalendar() {
-  const names = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  $('month').textContent = names[m] + ' ' + y;
+  const names = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  $("month").textContent = names[m] + " " + y;
   let first = new Date(y, m, 1).getDay();
   first = (first + 6) % 7;
   const count = new Date(y, m + 1, 0).getDate();
-  let out = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(d => `<div class="day head">${d}</div>`).join('');
+  let out = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(d => `<div class="day head">${d}</div>`).join("");
   for (let i = 0; i < first; i++) out += '<div class="day empty">·</div>';
   for (let d = 1; d <= count; d++) {
     const today = d === date.getDate() && m === date.getMonth() && y === date.getFullYear();
     const sp = isSpecialDay(y, m + 1, d);
-    out += `<div class="day ${today ? 'today' : ''} ${sp ? 'special' : ''}">${d}</div>`;
+    out += `<div class="day ${today ? "today" : ""} ${sp ? "special" : ""}">${d}</div>`;
   }
-  $('days').innerHTML = out;
+  $("days").innerHTML = out;
 }
-$('prev').onclick = () => { m--; if (m < 0) { m = 11; y--; } renderCalendar(); };
-$('next').onclick = () => { m++; if (m > 11) { m = 0; y++; } renderCalendar(); };
-function tick() { $('clock').textContent = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+$("prev").onclick = () => { m--; if (m < 0) { m = 11; y--; } renderCalendar(); };
+$("next").onclick = () => { m++; if (m > 11) { m = 0; y++; } renderCalendar(); };
+function tick() { $("clock").textContent = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
 tick(); setInterval(tick, 1000);
 renderCalendar();
 
 /* ---------- Geçiş ---------- */
-$('open').onclick = () => {
-  const p = document.createElement('div');
-  p.className = 'portal';
+$("open").onclick = () => {
+  const p = document.createElement("div");
+  p.className = "portal";
   p.innerHTML = '<div class="burst">♥</div>';
   document.body.appendChild(p);
   setTimeout(() => {
-    $('calendar').classList.add('hidden');
-    $('world').classList.remove('hidden');
+    $("calendar").classList.add("hidden");
+    $("world").classList.remove("hidden");
+    applyAuthUI();
     renderHero();
     p.remove();
   }, 760);
 };
-$('back').onclick = () => {
-  $('world').classList.add('hidden');
-  $('calendar').classList.remove('hidden');
+$("back").onclick = () => {
+  $("world").classList.add("hidden");
+  $("calendar").classList.remove("hidden");
   closeSection();
 };
+function closeSection() { $("section").classList.add("hidden"); }
+$("closeSection").onclick = closeSection;
 
-/* ---------- Ana ekran: birlikte günü ve günün sözü ---------- */
+/* ---------- Giriş / çıkış ---------- */
+function applyAuthUI() {
+  const ok = !!user;
+  $("tilesPanel").classList.toggle("hidden", !ok);
+  $("loginPanel").classList.toggle("hidden", ok);
+  $("signout").classList.toggle("hidden", !ok);
+  if (!ok) closeSection();
+}
+$("loginbtn").onclick = async () => {
+  const email = $("lemail").value.trim(), pw = $("lpass").value;
+  if (!email || !pw) { $("loginStatus").textContent = "E-posta ve şifre girin."; return; }
+  $("loginStatus").textContent = "Giriş yapılıyor...";
+  try {
+    await signInWithEmailAndPassword(auth, email, pw);
+    $("lpass").value = "";
+    $("loginStatus").textContent = "";
+  } catch (e) {
+    $("loginStatus").textContent = AUTH_ERR[e.code] || "Giriş yapılamadı. Tekrar deneyin.";
+  }
+};
+$("lpass").addEventListener("keydown", e => { if (e.key === "Enter") $("loginbtn").click(); });
+$("signout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, u => {
+  if (u && !MEMBERS[u.uid]) { signOut(auth); return; } // üye olmayan hesabı hemen çıkar
+  user = u || null;
+  if (user) startListening();
+  else { stopListening(); clearState(); }
+  applyAuthUI();
+  renderCalendar();
+  renderHero();
+  onDataChanged("messages"); onDataChanged("journal"); onDataChanged("memories"); onDataChanged("dates"); onDataChanged("songs");
+});
+
+/* ---------- Ana ekran ---------- */
 const DAILY = [
   "Seninle geçen her gün, kalbimin en güzel takvimi.",
   "Bugün sana bir kez daha âşık olmak için yeterli bir sebep.",
@@ -301,52 +387,24 @@ const DAILY = [
   "Her takvim sayfasında seni seveceğim yeni bir sebep var.",
   "Bu dünya küçük, ama içinde sana ayırdığım yer çok büyük."
 ];
-function daysSince(s) {
-  const [yy, mm, dd] = s.split('-').map(Number);
-  const a = new Date(yy, mm - 1, dd);
-  const b = new Date(); b.setHours(0, 0, 0, 0);
-  const diff = Math.floor((b - a) / 864e5);
-  if (diff < 0) return '';
-  if (diff === 0) return 'Bugün birlikte olmaya başladık ♥';
-  return diff + ' gündür birlikteyiz ♥';
-}
 function renderHero() {
-  const t = LS.get('together', '');
-  $('together').textContent = t ? daysSince(t) : '';
+  $("together").textContent = state.together ? daysSince(state.together) : "";
   const idx = Math.floor((Date.now() - new Date(2024, 0, 1)) / 864e5);
-  $('dailyword').textContent = DAILY[((idx % DAILY.length) + DAILY.length) % DAILY.length];
+  $("dailyword").textContent = DAILY[((idx % DAILY.length) + DAILY.length) % DAILY.length];
 }
 
 /* ---------- Bölümler ---------- */
 const sections = {};
 function showSection(which) {
-  const box = $('section'), c = $('sectionContent');
-  box.classList.remove('hidden');
-  c.innerHTML = '';
+  const box = $("section"), c = $("sectionContent");
+  box.classList.remove("hidden");
+  c.innerHTML = "";
   if (sections[which]) sections[which](c);
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-function closeSection() { $('section').classList.add('hidden'); }
-document.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => showSection(b.dataset.s)));
+document.querySelectorAll(".tile").forEach(b => b.addEventListener("click", () => showSection(b.dataset.s)));
 
-/* Ortak liste: en yeni üstte. actions(o,i,refresh) ek düğmeler döndürür; Sil her zaman vardır. */
-function renderList(box, key, fmtItem, actions) {
-  box.innerHTML = '';
-  const arr = LS.get(key, []);
-  if (!arr.length) { box.append(el('p', { class: 'small', text: 'Henüz kayıt yok.' })); return; }
-  const refresh = () => renderList(box, key, fmtItem, actions);
-  arr.map((o, i) => [o, i]).reverse().forEach(([o, i]) => {
-    const acts = actions ? actions(o, i, refresh) : [];
-    acts.push(el('button', { class: 'back smallbtn', text: 'Sil', on: { click: () => {
-      const a = LS.get(key, []); a.splice(i, 1); LS.set(key, a);
-      if (key === 'dates') renderCalendar();
-      refresh();
-    } } }));
-    box.append(el('div', { class: 'item' }, fmtItem(o, i), el('div', { class: 'acts' }, ...acts)));
-  });
-}
-
-/* ---------- Mesajlarımız (yazı, sesli, sevgi notu) ---------- */
+/* Mesajlar: yazı, sesli not, hazır sevgi notları */
 const NOTES = [
   "Aşkım, seni çok özledim ❤️",
   "Aşkım, neredesin?",
@@ -357,202 +415,201 @@ const NOTES = [
   "Bugün aklımdan hiç çıkmadın."
 ];
 sections.messages = c => {
-  const cur = who();
   c.append(
-    el('h2', { text: '💬 Mesajlarımız' }),
-    el('div', { class: 'note', text: 'Mesajlar şu an yalnızca bu telefonda saklanıyor. Karşı telefona henüz gitmiyor; iki telefon bağlantısı Aşama 2 ile eklenecek.' }),
-    el('div', { class: 'seg' }, ...['Burak', 'Ayşe'].map(n =>
-      el('button', { class: n === cur ? 'on' : '', text: 'Ben: ' + n,
-        on: { click: () => { LS.set('who', n); showSection('messages'); } } }))),
-    el('div', { id: 'chat', class: 'chat' }),
-    el('textarea', { id: 'msgtext', placeholder: 'Kalbinden geçenleri yaz...' }),
-    el('button', { text: 'Gönder', on: { click: sendText } }),
-    el('h2', { text: '🎙️ Sesli mesaj' }),
-    el('button', { id: 'recbtn', text: 'Kaydı başlat', on: { click: toggleRec } }),
-    el('h2', { text: '💌 Hızlı sevgi notu' }),
-    el('div', { class: 'chips' }, ...NOTES.map(t =>
-      el('button', { class: 'chip', text: t,
-        on: { click: () => { if (addMsg({ kind: 'note', text: t })) say('Not eklendi 💌'); } } }))),
-    el('div', { class: 'status' })
+    el("h2", { text: "💬 Mesajlarımız" }),
+    el("div", { class: "note", text: "Mesajlar iki telefonda da anında görünür. Uygulama açıkken yeni mesajlar kendiliğinden gelir." }),
+    el("div", { id: "chat", class: "chat" }),
+    el("textarea", { id: "msgtext", placeholder: "Kalbinden geçenleri yaz..." }),
+    el("button", { text: "Gönder", on: { click: sendText } }),
+    el("h2", { text: "🎙️ Sesli mesaj" }),
+    el("button", { id: "recbtn", text: "Kaydı başlat", on: { click: toggleRec } }),
+    el("h2", { text: "💌 Hızlı sevgi notu" }),
+    el("div", { class: "chips" }, ...NOTES.map(t =>
+      el("button", { class: "chip", text: t, on: { click: () => sendNote(t) } }))),
+    el("div", { class: "status" })
   );
   renderChat();
 };
 function renderChat() {
-  const box = $('chat');
+  const box = $("chat");
   if (!box) return;
-  box.innerHTML = '';
-  const list = LS.get('messages', []);
-  const cur = who();
-  if (!list.length) box.append(el('p', { class: 'small', text: 'Henüz mesaj yok. İlk kalbi sen gönder ♡' }));
-  list.forEach((m, i) => {
-    const body = m.kind === 'voice'
-      ? el('audio', { controls: '', src: m.data })
-      : el('div', { text: (m.kind === 'note' ? '💌 ' : '') + (m.text || '') });
-    box.append(el('div', { class: 'bubble' + (m.from === cur ? ' me' : '') },
+  box.innerHTML = "";
+  const cur = me();
+  if (!state.messages.length) box.append(el("p", { class: "small", text: "Henüz mesaj yok. İlk kalbi sen gönder ♡" }));
+  state.messages.forEach(m => {
+    const body = m.kind === "voice"
+      ? el("audio", { controls: "", src: m.data })
+      : el("div", { text: (m.kind === "note" ? "💌 " : "") + (m.text || "") });
+    box.append(el("div", { class: "bubble" + (m.from === cur ? " me" : "") },
       body,
-      el('small', { text: (m.from || '') + (m.at ? ' · ' + fmt(m.at) : '') }),
-      el('button', { class: 'back', style: 'margin-top:6px;padding:4px 8px;font-size:11px', text: 'Sil',
-        on: { click: () => {
-          const a = LS.get('messages', []); a.splice(i, 1); LS.set('messages', a); renderChat();
-        } } })
+      el("small", { text: (m.from || "") + (m.at ? " · " + fmt(m.at) : "") }),
+      el("button", { class: "back", style: "margin-top:6px;padding:4px 8px;font-size:11px", text: "Sil", on: { click: () => removeDoc("messages", m.id) } })
     ));
   });
   box.scrollTop = box.scrollHeight;
 }
-function addMsg(m) {
-  const list = LS.get('messages', []);
-  list.push(Object.assign({ from: who(), at: Date.now() }, m));
-  if (!LS.set('messages', list)) { say('Kayıt alanı dolmuş olabilir. Eski sesli mesajları silmeyi deneyin.'); return false; }
-  renderChat();
-  heartBurst();
-  return true;
+async function sendText() {
+  const t = $("msgtext").value.trim();
+  if (!t) { say("Önce bir mesaj yaz."); return; }
+  try { await add("messages", { kind: "text", text: t }); $("msgtext").value = ""; heartBurst(); say("Gönderildi ♡"); }
+  catch (e) { say("Gönderilemedi. İnternet bağlantınızı kontrol edin."); }
 }
-function sendText() {
-  const t = $('msgtext').value.trim();
-  if (!t) { say('Önce bir mesaj yaz.'); return; }
-  if (addMsg({ kind: 'text', text: t })) { $('msgtext').value = ''; say('Gönderildi ♡'); }
+async function sendNote(t) {
+  try { await add("messages", { kind: "note", text: t }); heartBurst(); say("Not gönderildi 💌"); }
+  catch (e) { say("Gönderilemedi. İnternet bağlantınızı kontrol edin."); }
 }
 let mediaRec = null, chunks = [], micStream = null;
 async function toggleRec() {
-  if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
-  if (!navigator.mediaDevices || !window.MediaRecorder) { say('Bu tarayıcı ses kaydını desteklemiyor.'); return; }
+  if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { say("Bu tarayıcı ses kaydını desteklemiyor."); return; }
   try { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { say('Mikrofon izni verilmedi. Telefon ayarlarından izin verip tekrar deneyin.'); return; }
+  catch (e) { say("Mikrofon izni verilmedi. Telefon ayarlarından izin verip tekrar deneyin."); return; }
   chunks = [];
   mediaRec = new MediaRecorder(micStream);
   mediaRec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mediaRec.onstop = () => {
     micStream.getTracks().forEach(t => t.stop());
-    const blob = new Blob(chunks, { type: mediaRec.mimeType || 'audio/webm' });
+    const blob = new Blob(chunks, { type: mediaRec.mimeType || "audio/webm" });
     const r = new FileReader();
-    r.onload = () => {
-      if (r.result.length > 8000000) { say('Kayıt çok uzun. Daha kısa bir kayıt yapın.'); return; }
-      if (addMsg({ kind: 'voice', data: r.result })) say('Sesli mesaj gönderildi ♡');
+    r.onload = async () => {
+      if (r.result.length > LIMIT) { say("Kayıt çok uzun. Daha kısa bir kayıt yapın."); setRecBtn(false); return; }
+      try { await add("messages", { kind: "voice", data: r.result }); heartBurst(); say("Sesli mesaj gönderildi ♡"); }
+      catch (e) { say("Gönderilemedi. İnternet bağlantınızı kontrol edin."); }
     };
     r.readAsDataURL(blob);
     setRecBtn(false);
   };
   mediaRec.start();
   setRecBtn(true);
-  say('Kayıt yapılıyor... bitirmek için tekrar basın.');
+  say("Kayıt yapılıyor... bitirmek için tekrar basın.");
 }
 function setRecBtn(on) {
-  const b = $('recbtn');
+  const b = $("recbtn");
   if (!b) return;
-  b.textContent = on ? '■ Kaydı bitir' : 'Kaydı başlat';
-  b.style.background = on ? '#c0304f' : '';
+  b.textContent = on ? "■ Kaydı bitir" : "Kaydı başlat";
+  b.style.background = on ? "#c0304f" : "";
 }
 
-/* ---------- Ortak Günlük (kalpli kartlar) ---------- */
+/* Ortak günlük */
 sections.journal = c => {
   c.append(
-    el('h2', { text: '📖 Ortak Günlük' }),
-    el('div', { class: 'note', text: 'Her gün kısa bir not bırakın. Şimdilik yalnızca bu telefonda; iki telefon eşitlemesi Aşama 2 ile eklenecek.' }),
-    el('textarea', { id: 'jtext', placeholder: 'Bugün aklımda...' }),
-    el('button', { text: 'Kalbe ekle', on: { click: saveJournal } }),
-    el('div', { class: 'status' }),
-    el('div', { id: 'jlist' })
+    el("h2", { text: "📖 Ortak Günlük" }),
+    el("div", { class: "note", text: "Her gün kısa bir not bırakın. Notlar iki telefonda da görünür." }),
+    el("textarea", { id: "jtext", placeholder: "Bugün aklımda..." }),
+    el("button", { text: "Kalbe ekle", on: { click: saveJournal } }),
+    el("div", { class: "status" }),
+    el("div", { id: "jlist" })
   );
-  renderList($('jlist'), 'journal', o => el('div', { class: 'heartcard' },
-    el('div', { class: 'hc-top' },
-      el('span', { class: 'hc-heart', text: '♥' }),
-      el('span', { class: 'small', text: (o.from || '') + ' · ' + fmtDay(o.at) })),
-    el('p', { text: o.text || '' })
-  ));
+  renderJournal();
 };
-function saveJournal() {
-  const t = $('jtext').value.trim();
-  if (!t) { say('Önce bir şey yazın.'); return; }
-  const list = LS.get('journal', []);
-  list.push({ from: who(), at: Date.now(), text: t });
-  if (!LS.set('journal', list)) { say('Kayıt alanı dolmuş.'); return; }
-  showSection('journal');
-  heartBurst();
-  say('Kalbe eklendi ♥');
+function renderJournal() {
+  const box = $("jlist");
+  if (!box) return;
+  renderList(box, "journal", o => el("div", { class: "heartcard" },
+    el("div", { class: "hc-top" },
+      el("span", { class: "hc-heart", text: "♥" }),
+      el("span", { class: "small", text: (o.from || "") + " · " + fmtDay(o.at) })),
+    el("p", { text: o.text || "" })
+  ));
+}
+async function saveJournal() {
+  const t = $("jtext").value.trim();
+  if (!t) { say("Önce bir şey yazın."); return; }
+  try { await add("journal", { text: t }); $("jtext").value = ""; heartBurst(); say("Kalbe eklendi ♥"); }
+  catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
 }
 
-/* ---------- Anılarımız ---------- */
+/* Anılarımız (fotoğraflar küçültülüp veritabanında saklanır) */
 sections.memories = c => {
   c.append(
-    el('h2', { text: '📸 Anılarımız' }),
-    el('div', { class: 'note', text: 'Fotoğraflar bu telefonda küçültülerek saklanır. Ayşe\'nin telefonuna henüz gitmiyor.' }),
-    el('input', { id: 'memtitle', placeholder: 'Anının başlığı' }),
-    el('input', { id: 'memdate', type: 'date' }),
-    el('input', { id: 'memphoto', type: 'file', accept: 'image/*' }),
-    el('textarea', { id: 'memtext', placeholder: 'Bu güzel günü anlat...' }),
-    el('button', { text: 'Anıyı kaydet', on: { click: saveMemory } }),
-    el('button', { class: 'back', style: 'margin-top:8px', text: '🎞️ Slayt gösterisi', on: { click: startSlides } }),
-    el('div', { class: 'status' }),
-    el('div', { id: 'memlist' })
+    el("h2", { text: "📸 Anılarımız" }),
+    el("div", { class: "note", text: "Fotoğraflar otomatik küçültülür; iki telefonda da görünür." }),
+    el("input", { id: "memtitle", placeholder: "Anının başlığı" }),
+    el("input", { id: "memdate", type: "date" }),
+    el("input", { id: "memphoto", type: "file", accept: "image/*" }),
+    el("textarea", { id: "memtext", placeholder: "Bu güzel günü anlat..." }),
+    el("button", { text: "Anıyı kaydet", on: { click: saveMemory } }),
+    el("button", { class: "back", style: "margin-top:8px", text: "🎞️ Slayt gösterisi", on: { click: startSlides } }),
+    el("div", { class: "status" }),
+    el("div", { id: "memlist" })
   );
-  renderList($('memlist'), 'memories', o => el('div', {},
-    el('b', { text: o.title || 'Anı' }),
-    el('div', { class: 'small', text: o.date || '' }),
-    o.photo ? el('img', { class: 'photo', src: o.photo, alt: '' }) : null,
-    el('p', { text: o.text || '' })
-  ));
+  renderMemories();
 };
-function toThumb(file, max) {
+function renderMemories() {
+  const box = $("memlist");
+  if (!box) return;
+  renderList(box, "memories", o => el("div", {},
+    el("b", { text: o.title || "Anı" }),
+    el("div", { class: "small", text: (o.from || "") + (o.date ? " · " + o.date : "") }),
+    o.photo ? el("img", { class: "photo", src: o.photo, alt: "" }) : null,
+    el("p", { text: o.text || "" })
+  ));
+}
+function toThumb(file, max, q) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
       const s = Math.min(1, max / Math.max(img.width, img.height));
-      const cv = document.createElement('canvas');
+      const cv = document.createElement("canvas");
       cv.width = Math.round(img.width * s);
       cv.height = Math.round(img.height * s);
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
       URL.revokeObjectURL(url);
-      res(cv.toDataURL('image/jpeg', 0.8));
+      res(cv.toDataURL("image/jpeg", q));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); };
     img.src = url;
   });
 }
 async function saveMemory() {
-  const title = $('memtitle').value.trim(), date = $('memdate').value,
-        text = $('memtext').value.trim(), f = $('memphoto').files[0];
-  if (!title && !text && !f) { say('Bir başlık, not veya fotoğraf ekleyin.'); return; }
-  say('Kaydediliyor...');
+  const title = $("memtitle").value.trim(), dt = $("memdate").value,
+        text = $("memtext").value.trim(), f = $("memphoto").files[0];
+  if (!title && !text && !f) { say("Bir başlık, not veya fotoğraf ekleyin."); return; }
+  say("Kaydediliyor...");
   let photo = null;
-  try { if (f) photo = await toThumb(f, 900); }
-  catch (e) { say('Fotoğraf okunamadı.'); return; }
-  const list = LS.get('memories', []);
-  list.push({ title, date, text, photo, at: Date.now() });
-  if (!LS.set('memories', list)) { say('Kayıt alanı dolmuş. Eski anıları silin veya daha küçük bir fotoğraf seçin.'); return; }
-  showSection('memories');
-  heartBurst();
-  say('Anı kaydedildi ♡');
+  try {
+    if (f) {
+      photo = await toThumb(f, 800, 0.7);
+      if (photo.length > LIMIT) photo = await toThumb(f, 600, 0.6);
+      if (photo.length > LIMIT) { say("Fotoğraf çok büyük. Başka bir fotoğraf deneyin."); return; }
+    }
+  } catch (e) { say("Fotoğraf okunamadı."); return; }
+  try {
+    await add("memories", { title, date: dt, text, photo });
+    $("memtitle").value = ""; $("memtext").value = ""; $("memphoto").value = ""; $("memdate").value = "";
+    heartBurst(); say("Anı kaydedildi ♡");
+  } catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
 }
 
-/* ---------- Slayt gösterisi ---------- */
+/* Slayt gösterisi */
 let slideList = [], slideIdx = 0, slideTimer = null;
 function startSlides() {
-  slideList = LS.get('memories', []).filter(o => o.photo).sort((a, b) => a.at - b.at);
-  if (!slideList.length) return;
+  slideList = state.memories.filter(o => o.photo);
+  if (!slideList.length) { say("Henüz fotoğraflı anı yok."); return; }
   stopSlides();
   slideIdx = 0;
-  const ov = el('div', { id: 'slideov', class: 'slideov' },
-    el('img', { id: 'slideimg', class: 'slideimg', alt: '' }),
-    el('div', { id: 'slidecap', class: 'slidecap' }),
-    el('div', { class: 'slidectl' },
-      el('button', { class: 'back', text: '‹', on: { click: () => step(-1) } }),
-      el('button', { id: 'slidepp', class: 'back', text: '⏸', on: { click: togglePlay } }),
-      el('button', { class: 'back', text: '›', on: { click: () => step(1) } }),
-      el('button', { class: 'back', text: '✕', on: { click: stopSlides } })));
+  const ov = el("div", { id: "slideov", class: "slideov" },
+    el("img", { id: "slideimg", class: "slideimg", alt: "" }),
+    el("div", { id: "slidecap", class: "slidecap" }),
+    el("div", { class: "slidectl" },
+      el("button", { class: "back", text: "‹", on: { click: () => step(-1) } }),
+      el("button", { id: "slidepp", class: "back", text: "⏸", on: { click: togglePlay } }),
+      el("button", { class: "back", text: "›", on: { click: () => step(1) } }),
+      el("button", { class: "back", text: "✕", on: { click: stopSlides } })));
   document.body.append(ov);
   showSlide();
   slideTimer = setInterval(() => step(1), 4500);
 }
 function showSlide() {
   const o = slideList[slideIdx];
-  const img = $('slideimg');
+  const img = $("slideimg");
   if (!img || !o) return;
-  img.classList.add('fade');
+  img.classList.add("fade");
   setTimeout(() => {
     img.src = o.photo;
-    img.classList.remove('fade');
-    $('slidecap').textContent = [o.title, o.date].filter(Boolean).join(' · ') + '  (' + (slideIdx + 1) + '/' + slideList.length + ')';
+    img.classList.remove("fade");
+    $("slidecap").textContent = [o.title, o.date].filter(Boolean).join(" · ") + "  (" + (slideIdx + 1) + "/" + slideList.length + ")";
   }, 300);
 }
 function step(d) {
@@ -561,58 +618,58 @@ function step(d) {
   showSlide();
 }
 function togglePlay() {
-  if (slideTimer) { clearInterval(slideTimer); slideTimer = null; $('slidepp').textContent = '▶'; }
-  else { slideTimer = setInterval(() => step(1), 4500); $('slidepp').textContent = '⏸'; }
+  if (slideTimer) { clearInterval(slideTimer); slideTimer = null; $("slidepp").textContent = "▶"; }
+  else { slideTimer = setInterval(() => step(1), 4500); $("slidepp").textContent = "⏸"; }
 }
 function stopSlides() {
   if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-  const ov = $('slideov');
+  const ov = $("slideov");
   if (ov) ov.remove();
 }
 
-/* ---------- Özel günlerimiz + birlikte olduğumuz gün ---------- */
+/* Özel günler ve birlikte olduğumuz gün */
 sections.dates = c => {
   c.append(
-    el('h2', { text: '🎂 Özel Günlerimiz' }),
-    el('div', { class: 'note', text: 'Seçtiğiniz özel günler takvimde kalp işaretiyle görünür. Romantik hatırlatma bildirimi Aşama 2 ile eklenecek.' }),
-    el('input', { id: 'datename', placeholder: 'Örn. tanıştığımız gün' }),
-    el('input', { id: 'datevalue', type: 'date' }),
-    el('label', { class: 'small' },
-      el('input', { id: 'dateyearly', type: 'checkbox', style: 'width:auto;display:inline;margin-right:6px' }),
-      'Her yıl tekrarlansın'),
-    el('button', { text: 'Günü kaydet', on: { click: saveDate } }),
-    el('div', { class: 'status' }),
-    el('div', { id: 'datelist' }),
-    el('h2', { text: '💞 Birlikte olduğumuz gün' }),
-    el('input', { id: 'togetherdate', type: 'date' }),
-    el('button', { text: 'Bu günü kaydet', on: { click: saveTogether } })
+    el("h2", { text: "🎂 Özel Günlerimiz" }),
+    el("div", { class: "note", text: "Özel günler takvimde kalp işaretiyle görünür." }),
+    el("input", { id: "datename", placeholder: "Örn. tanıştığımız gün" }),
+    el("input", { id: "datevalue", type: "date" }),
+    el("label", { class: "small" },
+      el("input", { id: "dateyearly", type: "checkbox", style: "width:auto;display:inline;margin-right:6px" }),
+      "Her yıl tekrarlansın"),
+    el("button", { text: "Günü kaydet", on: { click: saveDate } }),
+    el("div", { class: "status" }),
+    el("div", { id: "datelist" }),
+    el("h2", { text: "💞 Birlikte olduğumuz gün" }),
+    el("input", { id: "togetherdate", type: "date" }),
+    el("button", { text: "Bu günü kaydet", on: { click: saveTogether } })
   );
-  if (LS.get('together', '')) $('togetherdate').value = LS.get('together', '');
-  renderList($('datelist'), 'dates', o => el('div', {},
-    el('b', { text: o.name }),
-    el('div', { class: 'small', text: (o.yearly ? 'Her yıl · ' : '') + o.date }),
-    el('div', { class: 'count', text: daysInfo(o.date, o.yearly) })
-  ));
+  $("togetherdate").value = state.together || "";
+  renderDates();
 };
-function saveDate() {
-  const name = $('datename').value.trim(), date = $('datevalue').value, yearly = $('dateyearly').checked;
-  if (!name || !date) { say('Bir ad ve tarih girin.'); return; }
-  const list = LS.get('dates', []);
-  list.push({ name, date, yearly });
-  if (!LS.set('dates', list)) { say('Kayıt alanı dolmuş.'); return; }
-  renderCalendar();
-  showSection('dates');
-  say('Özel gün kaydedildi ♡');
+function renderDates() {
+  const box = $("datelist");
+  if (!box) return;
+  renderList(box, "dates", o => el("div", {},
+    el("b", { text: o.name }),
+    el("div", { class: "small", text: (o.yearly ? "Her yıl · " : "") + o.date }),
+    el("div", { class: "count", text: daysInfo(o.date, o.yearly) })
+  ));
 }
-function saveTogether() {
-  const v = $('togetherdate').value;
-  if (!v) { say('Bir tarih seçin.'); return; }
-  LS.set('together', v);
-  renderHero();
-  say('Kaydedildi ♥');
+async function saveDate() {
+  const name = $("datename").value.trim(), dt = $("datevalue").value, yearly = $("dateyearly").checked;
+  if (!name || !dt) { say("Bir ad ve tarih girin."); return; }
+  try { await add("dates", { name, date: dt, yearly }); $("datename").value = ""; $("datevalue").value = ""; heartBurst(); say("Özel gün kaydedildi ♡"); }
+  catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
+}
+async function saveTogether() {
+  const v = $("togetherdate").value;
+  if (!v) { say("Bir tarih seçin."); return; }
+  try { await setDoc(doc(db, "settings", "shared"), { together: v }, { merge: true }); say("Kaydedildi ♥"); }
+  catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
 }
 
-/* ---------- Şarkılarımız (resmi oynatıcı, uygulama içinde) ---------- */
+/* Şarkılarımız (Spotify / YouTube resmi oynatıcısı, uygulama içinde) */
 function embedUrl(link) {
   let m = link.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]+)/);
   if (m) return `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
@@ -622,114 +679,114 @@ function embedUrl(link) {
 }
 function songPlayer(link) {
   const src = embedUrl(link);
-  if (!src) return el('p', { class: 'small', text: 'Bu bağlantı artık çalınamıyor.' });
-  const isTrack = src.includes('/track/');
-  const isSpotify = src.includes('spotify');
-  return el('iframe', { src, width: '100%', height: isSpotify ? (isTrack ? '152' : '352') : '200',
-    frameborder: '0', loading: 'lazy', allow: 'encrypted-media; picture-in-picture; clipboard-write',
-    style: 'border-radius:14px;margin-top:8px;border:0' });
+  if (!src) return el("p", { class: "small", text: "Bu bağlantı artık çalınamıyor." });
+  const isSpotify = src.includes("spotify");
+  const h = isSpotify ? (src.includes("/track/") ? "152" : "352") : "200";
+  return el("iframe", { src, width: "100%", height: h, frameborder: "0", loading: "lazy",
+    allow: "encrypted-media; picture-in-picture; clipboard-write",
+    style: "border-radius:14px;margin-top:8px;border:0" });
 }
 sections.songs = c => {
   c.append(
-    el('h2', { text: '🎵 Şarkılarımız' }),
-    el('div', { class: 'note', text: 'Şarkının Spotify veya YouTube bağlantısını yapıştırın; şarkı burada, uygulamanın içinde çalar.' }),
-    el('input', { id: 'songtitle', placeholder: 'Şarkının adı' }),
-    el('input', { id: 'songartist', placeholder: 'Sanatçı' }),
-    el('input', { id: 'songlink', placeholder: 'Spotify veya YouTube bağlantısı' }),
-    el('button', { text: 'Şarkıyı ekle', on: { click: saveSong } }),
-    el('div', { class: 'status' }),
-    el('div', { id: 'songlist' })
+    el("h2", { text: "🎵 Şarkılarımız" }),
+    el("div", { class: "note", text: "Şarkının Spotify veya YouTube bağlantısını yapıştırın; şarkı burada çalar." }),
+    el("input", { id: "songtitle", placeholder: "Şarkının adı" }),
+    el("input", { id: "songartist", placeholder: "Sanatçı" }),
+    el("input", { id: "songlink", placeholder: "Spotify veya YouTube bağlantısı" }),
+    el("button", { text: "Şarkıyı ekle", on: { click: saveSong } }),
+    el("div", { class: "status" }),
+    el("div", { id: "songlist" })
   );
-  renderList($('songlist'), 'songs', o => el('div', {},
-    el('b', { text: o.title }),
-    el('div', { class: 'small', text: o.artist || '' }),
+  renderSongs();
+};
+function renderSongs() {
+  const box = $("songlist");
+  if (!box) return;
+  renderList(box, "songs", o => el("div", {},
+    el("b", { text: o.title }),
+    el("div", { class: "small", text: o.artist || "" }),
     songPlayer(o.link)
   ));
-};
-function saveSong() {
-  const title = $('songtitle').value.trim(), artist = $('songartist').value.trim(), link = $('songlink').value.trim();
-  if (!title) { say('Şarkının adını yazın.'); return; }
-  if (!embedUrl(link)) { say('Bu bağlantı tanınmadı. Spotify veya YouTube bağlantısının tamamını yapıştırın.'); return; }
-  const list = LS.get('songs', []);
-  list.push({ title, artist, link });
-  if (!LS.set('songs', list)) { say('Kayıt alanı dolmuş.'); return; }
-  showSection('songs');
-  say('Şarkı eklendi ♡');
+}
+async function saveSong() {
+  const title = $("songtitle").value.trim(), artist = $("songartist").value.trim(), link = $("songlink").value.trim();
+  if (!title) { say("Şarkının adını yazın."); return; }
+  if (!embedUrl(link)) { say("Bu bağlantı tanınmadı. Spotify veya YouTube bağlantısının tamamını yapıştırın."); return; }
+  try { await add("songs", { title, artist, link }); $("songtitle").value = ""; $("songartist").value = ""; $("songlink").value = ""; say("Şarkı eklendi ♡"); }
+  catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
 }
 
-/* ---------- Renklerimiz: hazır temalar + fotoğraftan renk ---------- */
+/* Renklerimiz (tema bu telefonda saklanır) */
 const THEMES = [
-  { n: 'Gül', a: '#f18acb', b: '#b58aff' },
-  { n: 'Gece', a: '#8f9bff', b: '#5a4bd1' },
-  { n: 'Lavanta', a: '#c9a7ff', b: '#f0a6d6' },
-  { n: 'Altın', a: '#f0c27b', b: '#e48a6a' },
-  { n: 'Gece mavisi', a: '#6fc3ff', b: '#4a7dd8' }
+  { n: "Gül", a: "#f18acb", b: "#b58aff" },
+  { n: "Gece", a: "#8f9bff", b: "#5a4bd1" },
+  { n: "Lavanta", a: "#c9a7ff", b: "#f0a6d6" },
+  { n: "Altın", a: "#f0c27b", b: "#e48a6a" },
+  { n: "Gece mavisi", a: "#6fc3ff", b: "#4a7dd8" }
 ];
 function applyTheme(a, b, save) {
   const r = document.documentElement.style;
-  r.setProperty('--accent', a);
-  r.setProperty('--accent2', b);
-  if (save) LS.set('theme', { a, b });
+  r.setProperty("--accent", a);
+  r.setProperty("--accent2", b);
+  if (save) themeSet({ a, b });
 }
 sections.theme = c => {
   c.append(
-    el('h2', { text: '🎨 Renklerimiz' }),
-    el('p', { text: 'Hazır bir tema seçin ya da Ayşe\'nin fotoğrafından renk alın.' }),
-    el('div', { class: 'chips' }, ...THEMES.map(t =>
-      el('button', { class: 'chip', text: t.n,
+    el("h2", { text: "🎨 Renklerimiz" }),
+    el("p", { text: "Hazır bir tema seçin ya da Ayşe'nin fotoğrafından renk alın." }),
+    el("div", { class: "chips" }, ...THEMES.map(t =>
+      el("button", { class: "chip", text: t.n,
         style: `background:linear-gradient(135deg,${t.a},${t.b});color:#241526`,
-        on: { click: () => { applyTheme(t.a, t.b, true); say('Tema uygulandı ♥'); } } }))),
-    el('h2', { text: '📷 Fotoğraftan renk' }),
-    el('input', { id: 'themephoto', type: 'file', accept: 'image/*' }),
-    el('img', { id: 'preview', class: 'photo hidden', alt: '' }),
-    el('button', { text: 'Fotoğrafın renklerini uygula', on: { click: applyPhotoTheme } }),
-    el('button', { class: 'back', style: 'margin-top:8px', text: 'Varsayılan renge dön', on: { click: () => {
-      applyTheme('#f18acb', '#b58aff', true); say('Varsayılan renk geri yüklendi.');
+        on: { click: () => { applyTheme(t.a, t.b, true); say("Tema uygulandı ♥"); } } }))),
+    el("h2", { text: "📷 Fotoğraftan renk" }),
+    el("input", { id: "themephoto", type: "file", accept: "image/*" }),
+    el("img", { id: "preview", class: "photo hidden", alt: "" }),
+    el("button", { text: "Fotoğrafın renklerini uygula", on: { click: applyPhotoTheme } }),
+    el("button", { class: "back", style: "margin-top:8px", text: "Varsayılan renge dön", on: { click: () => {
+      applyTheme("#f18acb", "#b58aff", true); say("Varsayılan renk geri yüklendi.");
     } } }),
-    el('div', { class: 'status' })
+    el("div", { class: "status" })
   );
 };
 function applyPhotoTheme() {
-  const file = $('themephoto').files[0];
+  const file = $("themephoto").files[0];
   if (!file) { say("Önce Ayşe'nin fotoğrafını seçin."); return; }
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = () => {
-    const cv = document.createElement('canvas'); cv.width = cv.height = 16;
-    const cx = cv.getContext('2d');
+    const cv = document.createElement("canvas"); cv.width = cv.height = 16;
+    const cx = cv.getContext("2d");
     cx.drawImage(img, 0, 0, 16, 16);
     const d = cx.getImageData(0, 0, 16, 16).data;
     let r = 0, g = 0, b = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) { if (d[i + 3] > 0) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; } }
     if (n) {
       const color = `rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`;
-      const cur = LS.get('theme', null);
-      applyTheme(color, cur ? cur.b : '#b58aff', true);
+      const cur = themeGet();
+      applyTheme(color, cur ? cur.b : "#b58aff", true);
     }
-    const pv = $('preview');
-    pv.src = url; pv.classList.remove('hidden');
-    say('Fotoğraftan alınan renk uygulandı ❤️');
+    const pv = $("preview");
+    pv.src = url; pv.classList.remove("hidden");
+    say("Fotoğraftan alınan renk uygulandı ❤️");
   };
-  img.onerror = () => say('Fotoğraf okunamadı.');
+  img.onerror = () => say("Fotoğraf okunamadı.");
   img.src = url;
 }
 
-/* ---------- Aşk Mektubu ---------- */
+/* Aşk mektubu */
 sections.letter = c => {
   c.append(
-    el('h2', { text: "💗 Ayşe'me" }),
-    el('p', { text: "Ayşem, bu küçük dünya kalbimdeki en güzel yere ait. Mesafeler ne kadar uzarsa uzasın, seni düşünmek içimi güzelleştiriyor. Her takvim gününde seni sevmek için yeni bir sebebim var. İyi ki varsın, iyi ki benim Ayşem'sin. ❤️" })
+    el("h2", { text: "💗 Ayşe'me" }),
+    el("p", { text: "Ayşem, bu küçük dünya kalbimdeki en güzel yere ait. Mesafeler ne kadar uzarsa uzasın, seni düşünmek içimi güzelleştiriyor. Her takvim gününde seni sevmek için yeni bir sebebim var. İyi ki varsın, iyi ki benim Ayşem'sin. ❤️" })
   );
 };
 
-/* ---------- Açılış: veriler yüklendikten sonra kayıtlı tema, takvim ve ana ekran ---------- */
-LS.ready.then(() => {
-  let th = LS.get('theme', null);
-  if (!th) { const acc = LS.get('accent', ''); if (acc) th = { a: acc, b: '#b58aff' }; }
+/* Açılış: kayıtlı tema */
+(function initTheme() {
+  let th = themeGet();
+  if (!th) { const old = localStorage.getItem("accent"); if (old) th = { a: JSON.parse(old), b: "#b58aff" }; }
   if (th) applyTheme(th.a, th.b, false);
-  renderCalendar();
-  renderHero();
-});
+})();
 </script>
 </body>
 </html>
