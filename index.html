@@ -130,6 +130,8 @@ textarea{min-height:75px;resize:vertical}
       <button type="submit" id="loginbtn">Giriş yap</button>
     </form>
     <button class="back" id="nettest" type="button" style="margin-top:8px">Bağlantıyı test et</button>
+    <button class="back" id="rest" type="button" style="margin-top:8px">Sunucuya doğrudan sor</button>
+    <div class="small" style="margin-top:10px">Sürüm 10</div>
     <div class="status" id="loginStatus"></div>
   </div>
 
@@ -154,7 +156,7 @@ textarea{min-height:75px;resize:vertical}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeAuth, inMemoryPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, addDoc, deleteDoc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ---------- Firebase ---------- */
@@ -168,9 +170,8 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 // Yönlendirme iframe'i yüklenmeden başlat (üçüncü taraf çerez engeli girişi kilitlemesin)
-const auth = initializeAuth(app, {
-  persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence]
-});
+// Oturum yalnızca bellekte tutulur: depolama kaynaklı takılmaları önler. Her açılışta bir kez giriş yapılır.
+const auth = initializeAuth(app, { persistence: inMemoryPersistence });
 const db = getFirestore(app);
 
 // Hesap kimliği -> görünen isim
@@ -355,6 +356,9 @@ function applyAuthUI() {
   if (!ok) closeSection();
 }
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), ms))]);
+if (location.protocol !== "https:") {
+  $("loginStatus").textContent = "Uyarı: Bu sayfayı indirdiğiniz dosyadan değil, https://can-1613.github.io/ayse-dunyam/ adresinden açın.";
+}
 $("loginform").onsubmit = async (e) => {
   e.preventDefault();
   const email = $("lemail").value.trim(), pw = $("lpass").value;
@@ -368,6 +372,32 @@ $("loginform").onsubmit = async (e) => {
     $("loginStatus").textContent = e.code === "timeout"
       ? "Sunucudan cevap gelmedi. Wi-Fi'yi kapatıp mobil veriyle deneyin ya da \"Bağlantıyı test et\" düğmesine basın."
       : (AUTH_ERR[e.code] || "Giriş yapılamadı. Tekrar deneyin.");
+  }
+};
+$("rest").onclick = async () => {
+  const email = $("lemail").value.trim(), pw = $("lpass").value;
+  if (!email || !pw) { $("loginStatus").textContent = "Önce e-posta ve şifre yazın."; return; }
+  $("loginStatus").textContent = "Sunucuya soruluyor...";
+  const t0 = Date.now();
+  const ctl = new AbortController();
+  const tm = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + firebaseConfig.apiKey, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password: pw, returnSecureToken: true }),
+      signal: ctl.signal
+    });
+    clearTimeout(tm);
+    const j = await r.json().catch(() => ({}));
+    const sec = ((Date.now() - t0) / 1000).toFixed(1);
+    if (r.ok) $("loginStatus").textContent = "Sunucu girişi KABUL etti (" + sec + " sn). Sorun uygulamanın içinde.";
+    else $("loginStatus").textContent = "Sunucu cevabı: " + ((j.error && j.error.message) || r.status) + " (" + sec + " sn)";
+  } catch (e) {
+    clearTimeout(tm);
+    $("loginStatus").textContent = e.name === "AbortError"
+      ? "Sunucu 15 saniyede cevap vermedi. Ağ engeli var."
+      : "Bağlantı hatası: " + e.message;
   }
 };
 $("nettest").onclick = async () => {
