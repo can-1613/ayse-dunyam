@@ -127,6 +127,7 @@ textarea{min-height:75px;resize:vertical}
     <input id="lemail" type="email" placeholder="E-posta" autocomplete="username">
     <input id="lpass" type="password" placeholder="Şifre" autocomplete="current-password">
     <button id="loginbtn">Giriş yap</button>
+    <button class="back" id="nettest" style="margin-top:8px">Bağlantıyı test et</button>
     <div class="status" id="loginStatus"></div>
   </div>
 
@@ -348,17 +349,32 @@ function applyAuthUI() {
   $("signout").classList.toggle("hidden", !ok);
   if (!ok) closeSection();
 }
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), ms))]);
 $("loginbtn").onclick = async () => {
   const email = $("lemail").value.trim(), pw = $("lpass").value;
   if (!email || !pw) { $("loginStatus").textContent = "E-posta ve şifre girin."; return; }
   $("loginStatus").textContent = "Giriş yapılıyor...";
   try {
-    await signInWithEmailAndPassword(auth, email, pw);
+    await withTimeout(signInWithEmailAndPassword(auth, email, pw), 20000);
     $("lpass").value = "";
     $("loginStatus").textContent = "";
   } catch (e) {
-    $("loginStatus").textContent = AUTH_ERR[e.code] || "Giriş yapılamadı. Tekrar deneyin.";
+    $("loginStatus").textContent = e.code === "timeout"
+      ? "Sunucudan cevap gelmedi. Wi-Fi'yi kapatıp mobil veriyle deneyin ya da \"Bağlantıyı test et\" düğmesine basın."
+      : (AUTH_ERR[e.code] || "Giriş yapılamadı. Tekrar deneyin.");
   }
+};
+$("nettest").onclick = async () => {
+  $("loginStatus").textContent = "Test ediliyor...";
+  const hosts = [
+    "https://identitytoolkit.googleapis.com/",
+    "https://firestore.googleapis.com/",
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"
+  ];
+  const r = await Promise.all(hosts.map(h =>
+    fetch(h, { mode: "no-cors", cache: "no-store" }).then(() => true).catch(() => false)));
+  const t = ok => ok ? "ulaşılıyor" : "ULAŞILAMIYOR";
+  $("loginStatus").textContent = `Giriş sunucusu: ${t(r[0])} · Veritabanı: ${t(r[1])} · Dosyalar: ${t(r[2])}`;
 };
 $("lpass").addEventListener("keydown", e => { if (e.key === "Enter") $("loginbtn").click(); });
 $("signout").onclick = () => signOut(auth);
