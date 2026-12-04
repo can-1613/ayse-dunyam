@@ -124,10 +124,12 @@ textarea{min-height:75px;resize:vertical}
   <div class="panel hidden" id="loginPanel">
     <h2>Giriş yap</h2>
     <div class="note">Bu alan yalnızca sizin ve Ayşe'nin hesaplarınızla açılır.</div>
-    <input id="lemail" type="email" placeholder="E-posta" autocomplete="username">
-    <input id="lpass" type="password" placeholder="Şifre" autocomplete="current-password">
-    <button id="loginbtn">Giriş yap</button>
-    <button class="back" id="nettest" style="margin-top:8px">Bağlantıyı test et</button>
+    <form id="loginform" autocomplete="on">
+      <input id="lemail" type="email" name="email" placeholder="E-posta" autocomplete="username" autocapitalize="off" autocorrect="off">
+      <input id="lpass" type="password" name="password" placeholder="Şifre" autocomplete="current-password">
+      <button type="submit" id="loginbtn">Giriş yap</button>
+    </form>
+    <button class="back" id="nettest" type="button" style="margin-top:8px">Bağlantıyı test et</button>
     <div class="status" id="loginStatus"></div>
   </div>
 
@@ -152,7 +154,7 @@ textarea{min-height:75px;resize:vertical}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, addDoc, deleteDoc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ---------- Firebase ---------- */
@@ -165,7 +167,10 @@ const firebaseConfig = {
   appId: "1:669295401753:web:c105902b82ceff8a254388"
 };
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+// Yönlendirme iframe'i yüklenmeden başlat (üçüncü taraf çerez engeli girişi kilitlemesin)
+const auth = initializeAuth(app, {
+  persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence]
+});
 const db = getFirestore(app);
 
 // Hesap kimliği -> görünen isim
@@ -350,7 +355,8 @@ function applyAuthUI() {
   if (!ok) closeSection();
 }
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), ms))]);
-$("loginbtn").onclick = async () => {
+$("loginform").onsubmit = async (e) => {
+  e.preventDefault();
   const email = $("lemail").value.trim(), pw = $("lpass").value;
   if (!email || !pw) { $("loginStatus").textContent = "E-posta ve şifre girin."; return; }
   $("loginStatus").textContent = "Giriş yapılıyor...";
@@ -376,7 +382,6 @@ $("nettest").onclick = async () => {
   const t = ok => ok ? "ulaşılıyor" : "ULAŞILAMIYOR";
   $("loginStatus").textContent = `Giriş sunucusu: ${t(r[0])} · Veritabanı: ${t(r[1])} · Dosyalar: ${t(r[2])}`;
 };
-$("lpass").addEventListener("keydown", e => { if (e.key === "Enter") $("loginbtn").click(); });
 $("signout").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, u => {
