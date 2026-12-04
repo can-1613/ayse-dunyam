@@ -130,7 +130,7 @@ textarea{min-height:75px;resize:vertical}
       <button type="submit" id="loginbtn">Giriş yap</button>
     </form>
     <div class="status" id="loginStatus"></div>
-    <div class="small" style="margin-top:10px">Sürüm 14</div>
+    <div class="small" style="margin-top:10px">Sürüm 15</div>
   </div>
 
   <div class="panel hidden" id="tilesPanel">
@@ -564,7 +564,7 @@ async function toggleRec() {
   if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
   if (!navigator.mediaDevices || !window.MediaRecorder) { say("Bu tarayıcı ses kaydını desteklemiyor."); return; }
   try { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { say("Mikrofon izni verilmedi. Telefon ayarlarından izin verip tekrar deneyin."); return; }
+  catch (e) { say("Mikrofon kullanılamadı (" + e.name + "). Aşağıdaki kontrolleri yapıp tekrar deneyin."); return; }
   chunks = [];
   mediaRec = new MediaRecorder(micStream);
   mediaRec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
