@@ -107,9 +107,10 @@ textarea{min-height:75px;resize:vertical}
 
 <div id="world" class="wrap hidden">
   <div class="top">
-    <div><button class="back" id="back">← Takvime dön</button><button class="back signout hidden" id="signout">Çıkış</button></div>
-    <div class="small">SADECE SİZİN DÜNYANIZ ♡</div>
+    <div><button class="back" id="back">←</button><button class="back signout hidden" id="signout">Çıkış</button></div>
   </div>
+  <div id="memberOnly" class="hidden">
+    <div class="top"><div></div><div class="small">SADECE SİZİN DÜNYANIZ ♡</div></div>
   <div class="hero">
     <div class="heart">♥</div>
     <h1>Ayşe'ye Özel<br>Aşk Dünyamız ❤️</h1>
@@ -121,16 +122,16 @@ textarea{min-height:75px;resize:vertical}
     <p class="dw" id="dailyword"></p>
   </div>
 
+  </div>
+
   <div class="panel hidden" id="loginPanel">
-    <h2>Giriş yap</h2>
-    <div class="note">Bu alan yalnızca sizin ve Ayşe'nin hesaplarınızla açılır.</div>
+    <h2>Takvim uygulaması için giriş yapın</h2>
     <form id="loginform" autocomplete="on">
       <input id="lemail" type="email" name="email" placeholder="E-posta" autocomplete="username" autocapitalize="off" autocorrect="off">
       <input id="lpass" type="password" name="password" placeholder="Şifre" autocomplete="current-password">
       <button type="submit" id="loginbtn">Giriş yap</button>
     </form>
     <div class="status" id="loginStatus"></div>
-    <div class="small" style="margin-top:10px">Sürüm 15</div>
   </div>
 
   <div class="panel hidden" id="tilesPanel">
@@ -231,6 +232,31 @@ const AUTH_ERR = {
   "USER_DISABLED": "Bu hesap devre dışı.",
   "TOO_MANY_ATTEMPTS_TRY_LATER": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin."
 };
+/* Bildirim kanalları (ntfy): her kişi kendi kanalına abone olur */
+const NTFY = "https://ntfy.sh/";
+const CHANNEL = { "Burak": "dunyamiz-burak-7k2p9q4m1x", "Ayşe": "dunyamiz-ayse-r3t8w5n2z6" };
+function notifyPartner(text) {
+  const other = Object.keys(CHANNEL).find(n => n !== me());
+  if (!other) return;
+  fetch(NTFY + CHANNEL[other], {
+    method: "POST",
+    headers: { "Title": "Dunyamiz", "Priority": "high", "Tags": "heart" },
+    body: text
+  }).catch(() => {});
+}
+function notifyText(name, data) {
+  const f = me();
+  if (name === "messages") {
+    if (data.kind === "voice") return f + " sana sesli mesaj gönderdi 🎙️";
+    if (data.kind === "note") return f + " sana bir sevgi notu gönderdi 💌";
+    return f + " sana yeni bir mesaj gönderdi ♥";
+  }
+  if (name === "journal") return f + " günlüğe yeni bir not yazdı 📖";
+  if (name === "memories") return f + " yeni bir anı ekledi 📸";
+  if (name === "dates") return f + " yeni bir özel gün ekledi 🎂";
+  if (name === "songs") return f + " yeni bir şarkı ekledi 🎵";
+  return null;
+}
 const COLS = ["messages", "journal", "dates", "songs", "memories"];
 const state = { messages: [], journal: [], dates: [], songs: [], memories: [], together: "" };
 const cursor = { messages: 0, journal: 0, dates: 0, songs: 0, memories: 0 };
@@ -359,6 +385,8 @@ async function add(name, data) {
   state[name].push(d);
   cursor[name] = Math.max(cursor[name], d.at || 0);
   onDataChanged(name);
+  const t = notifyText(name, data);
+  if (t) notifyPartner(t);
   return d;
 }
 async function removeDoc(name, id) {
@@ -446,13 +474,11 @@ $("closeSection").onclick = closeSection;
 /* ---------- Giriş / çıkış ---------- */
 function applyAuthUI() {
   const ok = !!session;
+  $("memberOnly").classList.toggle("hidden", !ok);
   $("tilesPanel").classList.toggle("hidden", !ok);
   $("loginPanel").classList.toggle("hidden", ok);
   $("signout").classList.toggle("hidden", !ok);
   if (!ok) closeSection();
-}
-if (location.protocol !== "https:") {
-  $("loginStatus").textContent = "Not: Bu sayfayı https://can-1613.github.io/ayse-dunyam/ adresinden açmanız önerilir.";
 }
 $("loginform").onsubmit = async e => {
   e.preventDefault();
@@ -461,7 +487,7 @@ $("loginform").onsubmit = async e => {
   $("loginStatus").textContent = "Giriş yapılıyor...";
   try {
     const s = await signIn(email, pw);
-    if (!MEMBERS[s.uid]) { $("loginStatus").textContent = "Bu hesap bu uygulamaya tanımlı değil. Hesap kimliği: " + s.uid; return; }
+    if (!MEMBERS[s.uid]) { $("loginStatus").textContent = "Bu hesapla giriş yapılamıyor."; return; }
     session = s;
     $("lpass").value = "";
     $("loginStatus").textContent = "";
