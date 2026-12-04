@@ -130,7 +130,7 @@ textarea{min-height:75px;resize:vertical}
       <button type="submit" id="loginbtn">Giriş yap</button>
     </form>
     <div class="status" id="loginStatus"></div>
-    <div class="small" style="margin-top:10px">Sürüm 11</div>
+    <div class="small" style="margin-top:10px">Sürüm 12</div>
   </div>
 
   <div class="panel hidden" id="tilesPanel">
@@ -461,7 +461,7 @@ $("loginform").onsubmit = async e => {
   $("loginStatus").textContent = "Giriş yapılıyor...";
   try {
     const s = await signIn(email, pw);
-    if (!MEMBERS[s.uid]) { $("loginStatus").textContent = "Bu hesap bu uygulamaya tanımlı değil."; return; }
+    if (!MEMBERS[s.uid]) { $("loginStatus").textContent = "Bu hesap bu uygulamaya tanımlı değil. Hesap kimliği: " + s.uid; return; }
     session = s;
     $("lpass").value = "";
     $("loginStatus").textContent = "";
