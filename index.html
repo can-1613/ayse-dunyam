@@ -159,7 +159,7 @@ body.member .lily{display:block}
 .av.b{border-color:#4aa8ff;box-shadow:0 0 18px #4aa8ff}
 .av.a{border-color:#ff5fb8;box-shadow:0 0 18px #ff5fb8}
 .nm{font-family:"Brush Script MT","Segoe Script",cursive;font-size:20px;margin-top:4px;color:#ffd6ea}
-.mapwrap{position:relative;height:340px;border-radius:24px;overflow:hidden;border:1px solid #ff5fb855;margin:12px 0;background:#0d0a14}
+.mapwrap{position:relative;height:430px;border-radius:24px;overflow:hidden;border:1px solid #ff5fb855;margin:12px 0;background:#0d0a14}
 #homeMap{height:100%;width:100%}
 .pill{position:absolute;z-index:500;top:12px;background:#120d18e6;border:1px solid #ff5fb888;color:#ffd6ea;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;box-shadow:none}
 .pill.l{left:12px}.pill.r{right:12px}
@@ -184,8 +184,9 @@ body.member .lily{display:block}
 .botnav .heart{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb3dd,#ff3fa8 60%,#7a2a66);display:flex;align-items:center;justify-content:center;margin-top:-28px;font-size:24px;color:#fff;box-shadow:0 0 22px #ff3fa8}
 #world{padding-bottom:110px}
 #homeMap{position:relative;background:#0d0a14}
-#homeMap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.75) saturate(1.4) sepia(.25)}
-#homeMap::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,63,168,.14),transparent 70%);pointer-events:none;z-index:400}
+#homeMap .leaflet-container{background:#07050c}
+#homeMap .leaflet-tile-pane{filter:invert(1) grayscale(1) brightness(.62) contrast(1.9) sepia(1) hue-rotate(285deg) saturate(3.2) drop-shadow(0 0 1px #ff3fa8)}
+#homeMap::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,63,168,.12),rgba(7,5,12,.55) 85%);pointer-events:none;z-index:400}
 #homeMap .leaflet-control-zoom a{background:#120d18ee!important;color:#ffb3dd!important;border-color:#ff5fb855!important}
 #homeMap .leaflet-bar{border:1px solid #ff5fb855!important}
 #homeMap .leaflet-control-attribution{background:#120d18cc!important;color:#c7b9cc!important;font-size:9px}
