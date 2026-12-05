@@ -134,12 +134,12 @@ body.member .lily{display:block}
 .earth{opacity:0}
 .orb.earthy .moon{opacity:0}
 .orb.earthy .earth{opacity:1}
-.asst{position:fixed;right:14px;bottom:24px;width:58px;height:58px;border-radius:50%;padding:0;border:0;display:flex;align-items:center;justify-content:center;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.asst{position:fixed;right:14px;bottom:108px;width:58px;height:58px;border-radius:50%;padding:0;border:0;display:flex;align-items:center;justify-content:center;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .asst.blue{background:radial-gradient(circle at 35% 35%,#eef8ff,#9fd2ff 55%,#5fa8ec)}
 .asst.pink{background:radial-gradient(circle at 35% 35%,#fff0f8,#ffb3dd 55%,#f18acb)}
 .asst svg{width:26px;height:26px}
 .asst.listening{box-shadow:0 0 0 6px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.35)}
-.asstPanel{position:fixed;right:10px;bottom:92px;width:min(92vw,400px);height:min(62vh,520px);z-index:26;background:#17121fF5;border:1px solid #ffffff1a;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.asstPanel{position:fixed;right:10px;bottom:176px;width:min(92vw,400px);height:min(62vh,520px);z-index:26;background:#17121fF5;border:1px solid #ffffff1a;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .asstHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #ffffff12;flex-wrap:wrap}
 .asstHead select{margin:0;padding:6px 8px;font-size:12px;width:auto;max-width:170px}
 .asstLog{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
@@ -150,6 +150,39 @@ body.member .lily{display:block}
 .asstRow input{margin:0;flex:1}
 .asstRow button{padding:10px 12px;border-radius:12px;min-width:44px}
 .asstRow .micbtn.on{background:#c0304f}
+.bizTitle{text-align:center;font-family:"Brush Script MT","Segoe Script",cursive;font-size:44px;color:#ff7cc0;text-shadow:0 0 14px #ff3fa8;margin:6px 0 0}
+.tagline{text-align:center;font-family:"Brush Script MT","Segoe Script",cursive;font-size:18px;color:#ffb3dd;margin-bottom:10px}
+.avatars{display:flex;justify-content:space-around;align-items:flex-end;margin:6px 0 4px}
+.avbox{text-align:center}
+.av{width:96px;height:96px;border-radius:50%;border:3px solid;overflow:hidden;background:#1d1528;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.b{border-color:#4aa8ff;box-shadow:0 0 18px #4aa8ff}
+.av.a{border-color:#ff5fb8;box-shadow:0 0 18px #ff5fb8}
+.nm{font-family:"Brush Script MT","Segoe Script",cursive;font-size:20px;margin-top:4px;color:#ffd6ea}
+.mapwrap{position:relative;height:340px;border-radius:24px;overflow:hidden;border:1px solid #ff5fb855;margin:12px 0;background:#0d0a14}
+#homeMap{height:100%;width:100%}
+.pill{position:absolute;z-index:500;top:12px;background:#120d18e6;border:1px solid #ff5fb888;color:#ffd6ea;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;box-shadow:none}
+.pill.l{left:12px}.pill.r{right:12px}
+.pinwrap{position:relative;width:120px;text-align:left;pointer-events:none}
+.pinlbl{background:#120d18e6;border:1px solid #ff5fb866;border-radius:14px;padding:5px 9px;color:#fff;font-size:12px;line-height:1.25;white-space:nowrap;display:inline-block}
+.pinlbl span{display:block;color:#ffb3dd;font-size:11px}
+.pindot{width:14px;height:14px;border-radius:50%;margin:4px 0 0 4px;border:2px solid #fff}
+.pb .pindot{background:#4aa8ff;box-shadow:0 0 12px #4aa8ff}
+.pb .pinlbl{border-color:#4aa8ff88}
+.pa .pindot{background:#ff5fb8;box-shadow:0 0 12px #ff5fb8}
+.dist{display:flex;justify-content:space-around;background:#1a1224ee;border:1px solid #ff5fb844;border-radius:20px;padding:14px;margin:10px 0;text-align:center}
+.dist b{font-size:20px;color:#ff9fd3}
+.card2{display:flex;align-items:center;gap:12px;background:#1d1528;border:1px solid #ff5fb833;border-radius:18px;padding:14px;margin:8px 0}
+.card2 .t{flex:1;color:#fff4fb}
+.card2 .s{font-size:12px;color:#c7b9cc}
+.card2 .tm{font-size:12px;color:#ffb3dd}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.qgrid button{background:#1d1528;border:1px solid #ff5fb833;border-radius:16px;padding:12px 4px;color:#ffd6ea;font-size:11px;font-weight:700;line-height:1.3}
+.quickmsg{margin:6px 0}
+.botnav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;justify-content:space-around;align-items:center;background:#120d18f5;border-top:1px solid #ff5fb844;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.botnav button{background:transparent;color:#ffd6ea;font-size:11px;padding:4px;border-radius:0;font-weight:600;box-shadow:none;line-height:1.2}
+.botnav .heart{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb3dd,#ff3fa8 60%,#7a2a66);display:flex;align-items:center;justify-content:center;margin-top:-28px;font-size:24px;color:#fff;box-shadow:0 0 22px #ff3fa8}
+#world{padding-bottom:110px}
 </style>
 </head>
 <body>
@@ -182,18 +215,29 @@ body.member .lily{display:block}
     <div><button class="back" id="back">←</button><button class="back signout hidden" id="signout">Çıkış</button></div>
   </div>
   <div id="memberOnly" class="hidden">
-    <div class="top"><div></div><div class="small">SADECE SİZİN DÜNYANIZ ♡</div></div>
-  <div class="hero">
-    <div class="heart">♥</div>
-    <h1>Ayşe'ye Özel<br>Aşk Dünyamız ❤️</h1>
-    <div id="together"></div>
-    <p>Burak ♥ Ayşe</p>
-  </div>
-  <div class="panel dailycard">
-    <div class="small">BUGÜNÜN SÖZÜ</div>
-    <p class="dw" id="dailyword"></p>
-  </div>
-
+    <div class="bizTitle">Biz ♡</div>
+    <div class="tagline">Daima birlikte… ♡</div>
+    <div class="avatars">
+      <div class="avbox"><div class="av b" id="avB">B</div><div class="nm">Burak ♡</div></div>
+      <div class="avbox"><div class="av a" id="avA">A</div><div class="nm">Ayşe ♡</div></div>
+    </div>
+    <div class="mapwrap">
+      <div id="homeMap"></div>
+      <button class="pill l" id="shareBtn">○ Canlı Konum: kapalı</button>
+      <button class="pill r" id="refreshBtn">↻ Şimdi</button>
+    </div>
+    <div class="dist">
+      <div><div class="small">Mesafe</div><b id="distKm">—</b></div>
+      <div><div class="small">Tahmini süre</div><b id="distTime">—</b></div>
+    </div>
+    <div id="homeCards"></div>
+    <div class="qgrid">
+      <button id="qTrack">Birlikte<br>Takip</button>
+      <button id="qRoute">Rota<br>Paylaş</button>
+      <button id="qMsg">Mesaj<br>Bırak</button>
+      <button id="qGame">Oyun<br>Modu</button>
+    </div>
+    <div class="quickmsg" id="quickMsg"></div>
   </div>
 
   <div class="panel hidden" id="loginPanel">
@@ -214,6 +258,7 @@ body.member .lily{display:block}
       <button class="tile" data-s="dates"><span class="emoji">🎂</span><b>Özel Günlerimiz</b><small>Sayaçlar ve takvim</small></button>
       <button class="tile" data-s="songs"><span class="emoji">🎵</span><b>Şarkılarımız</b><small>Ortak şarkı listesi</small></button>
       <button class="tile" data-s="theme"><span class="emoji">🎨</span><b>Renklerimiz</b><small>Temalar ve fotoğraf</small></button>
+      <button class="tile" data-s="settings"><span class="emoji">⚙️</span><b>Ayarlar</b><small>Profil fotoğrafı</small></button>
       <button class="tile hidden" id="cycleTile" data-s="cycle"><span class="emoji">🌸</span><b>Döngü Takvimi</b><small>Yalnızca sen görürsün</small></button>
       <button class="tile hidden" id="channelTile" data-s="channel"><span class="emoji">🔔</span><b>Bildirimler</b><small>Kanal ve kurulum</small></button>
       <button class="tile" data-s="letter"><span class="emoji">💗</span><b>Aşk Mektubu</b><small>Sana özel birkaç söz</small></button>
@@ -226,6 +271,13 @@ body.member .lily{display:block}
   </div>
 </div>
 
+<div class="botnav hidden" id="botnav">
+  <button id="nav-home">🏠<br>Ana Sayfa</button>
+  <button id="nav-cal">📅<br>Takvim</button>
+  <button id="nav-heart" class="heart">♥</button>
+  <button id="nav-mem">🖼️<br>Anılar</button>
+  <button id="nav-set">⚙️<br>Ayarlar</button>
+</div>
 <script>
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
@@ -332,7 +384,7 @@ function notifyText(name, data) {
   return null;
 }
 const COLS = ["messages", "journal", "dates", "songs", "memories"];
-const state = { messages: [], journal: [], dates: [], songs: [], memories: [], reminders: [], together: "" };
+const state = { messages: [], journal: [], dates: [], songs: [], memories: [], reminders: [], together: "", locs: {}, avatars: {} };
 const cursor = { messages: 0, journal: 0, dates: 0, songs: 0, memories: 0, reminders: 0 };
 const AYSE_UID = "02rwoFQPLeTF9EWFBQfk96mxb2t2";
 const BURAK_UID = "rqHkKkHUVyUp1kNQ7XqvFq0iNqB2";
@@ -453,6 +505,8 @@ function stopSession() {
   session = null;
   COLS.forEach(k => { state[k] = []; cursor[k] = 0; });
   state.reminders = [];
+  state.locs = {};
+  state.avatars = {};
   state.together = "";
 }
 
@@ -565,6 +619,8 @@ $("open").onclick = () => {
   }, 900 + 2400 + 200 + 1300);
 };
 $("back").onclick = () => {
+  stopHomeMap();
+  $("botnav").classList.add("hidden");
   if ($("asstBtn")) $("asstBtn").classList.add("hidden");
   if ($("asstPanel")) $("asstPanel").classList.add("hidden");
   $("world").classList.add("hidden");
@@ -585,6 +641,8 @@ function applyAuthUI() {
   $("loginPanel").classList.toggle("hidden", ok);
   $("signout").classList.toggle("hidden", !ok);
   document.body.classList.toggle("member", ok);
+  $("botnav").classList.toggle("hidden", !ok);
+  if (ok) { initHomeMap(); renderHome(); } else { stopHomeMap(); }
   if (ok) { ensureAsst(); applyAsstFor(); $("asstBtn").classList.remove("hidden"); }
   else { if ($("asstBtn")) $("asstBtn").classList.add("hidden"); if ($("asstPanel")) $("asstPanel").classList.add("hidden"); }
   if (!ok) closeSection();
@@ -612,7 +670,7 @@ $("loginform").onsubmit = async e => {
     else $("loginStatus").textContent = AUTH_ERR[err.message] || ("Giriş yapılamadı: " + err.message);
   }
 };
-$("signout").onclick = () => { stopSession(); applyAuthUI(); renderCalendar(); renderHero(); };
+$("signout").onclick = () => { stopShare(); stopHomeMap(); stopSession(); applyAuthUI(); renderCalendar(); renderHero(); };
 
 /* ---------- Hatırlatıcılar (ortak, tik ile tamamlanır) ---------- */
 function renderReminders() {
@@ -677,7 +735,18 @@ function fmtDateTR(str) {
   const [yy, mm, dd] = str.split("-").map(Number);
   return new Date(yy, mm - 1, dd).toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
 }
+function renderCycleList() {
+  const box = $("cyclelist");
+  if (!box) return;
+  box.innerHTML = "";
+  if (!cycleStarts.length) { box.append(el("p", { class: "small", text: "Kayıtlı tarih yok." })); return; }
+  [...cycleStarts].reverse().forEach(d => box.append(el("div", { class: "rem" },
+    el("span", { text: fmtDateTR(d) }),
+    el("button", { class: "xbtn", text: "×", on: { click: () => saveCycle(cycleStarts.filter(x => x !== d)).catch(() => say("Silinemedi.")) } })
+  )));
+}
 function renderCycle() {
+  renderCycleList();
   const box = $("cycleinfo");
   if (!box) return;
   if (!cycleStarts.length) { box.textContent = "Henüz tarih yok. Adetinizin ilk gününü seçip kaydedin."; return; }
@@ -708,6 +777,187 @@ async function saveCycle(list) {
   await api("PATCH", FS + "/cycle/main?updateMask.fieldPaths=starts", { fields: { starts: { stringValue: cycleStarts.join(",") } } });
   renderCycle();
 }
+
+/* ---------- Ana ekran: harita, canlı konum, kartlar ---------- */
+const HOME_CITIES = [["Bursa",40.19,29.06],["Ankara",39.93,32.85],["İstanbul",41.01,28.98],["İzmir",38.42,27.14],["Konya",37.87,32.48],["Antalya",36.9,30.7],["Eskişehir",39.78,30.52],["Kayseri",38.73,35.48],["Samsun",41.29,36.33],["Gaziantep",37.07,37.38],["Trabzon",41.0,39.72]];
+function cityName(lat, lon) {
+  let best = "", bd = Infinity;
+  HOME_CITIES.forEach(c => { const d = (c[1] - lat) * (c[1] - lat) + (c[2] - lon) * (c[2] - lon); if (d < bd) { bd = d; best = c[0]; } });
+  return best;
+}
+function distKm(a, b) {
+  const R = 6371, rad = x => x * Math.PI / 180;
+  const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+let homeMap = null, homeTimer = null, homeMarkers = [], routeLine = null, showRoute = false, shareWatch = null, lastWriteAt = 0, lastAvatarAt = 0;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    document.head.append(css);
+    const js = document.createElement("script");
+    js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.onload = () => res();
+    js.onerror = () => rej(new Error("leaflet"));
+    document.head.append(js);
+  });
+}
+async function initHomeMap() {
+  if (!session) return;
+  try { await loadLeaflet(); } catch (e) { return; }
+  if (!window.L) return;
+  if (!homeMap) {
+    homeMap = L.map("homeMap", { zoomControl: true }).setView([39.5, 32.5], 6);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 19, attribution: "© OpenStreetMap © CARTO" }).addTo(homeMap);
+  } else {
+    homeMap.invalidateSize();
+  }
+  if (!homeTimer) homeTimer = setInterval(refreshHome, 15000);
+  refreshHome();
+}
+function stopHomeMap() {
+  if (homeTimer) { clearInterval(homeTimer); homeTimer = null; }
+}
+async function loadLocs() {
+  for (const name of ["Burak", "Ayşe"]) {
+    try {
+      const j = await api("GET", FS + "/locations/" + name);
+      const f = j.fields || {};
+      const g = k => (f[k] ? dec(f[k]) : null);
+      if (g("shared") && g("lat") != null && g("lon") != null) state.locs[name] = { lat: g("lat"), lon: g("lon"), at: g("at") || 0 };
+      else delete state.locs[name];
+    } catch (e) { delete state.locs[name]; }
+  }
+}
+async function loadAvatars() {
+  if (Date.now() - lastAvatarAt < 300000) return;
+  lastAvatarAt = Date.now();
+  for (const name of ["Burak", "Ayşe"]) {
+    try {
+      const j = await api("GET", FS + "/avatars/" + name);
+      const f = j.fields || {};
+      if (f.photo) state.avatars[name] = dec(f.photo);
+    } catch (e) { delete state.avatars[name]; }
+  }
+}
+function drawMarkers() {
+  if (!homeMap || !window.L) return;
+  homeMarkers.forEach(m => m.remove());
+  homeMarkers = [];
+  ["Burak", "Ayşe"].forEach(name => {
+    const loc = state.locs[name];
+    if (!loc) return;
+    const html = '<div class="pinwrap ' + (name === "Burak" ? "pb" : "pa") + '"><div class="pinlbl"><b>' + name + ' ♡</b><span>' + cityName(loc.lat, loc.lon) + '</span></div><div class="pindot"></div></div>';
+    homeMarkers.push(L.marker([loc.lat, loc.lon], { icon: L.divIcon({ className: "", html: html, iconSize: [120, 52], iconAnchor: [7, 52] }) }).addTo(homeMap));
+  });
+  if (routeLine) { routeLine.remove(); routeLine = null; }
+  const b = state.locs["Burak"], a = state.locs["Ayşe"];
+  if (showRoute && b && a) routeLine = L.polyline([[b.lat, b.lon], [a.lat, a.lon]], { color: "#ff5fb8", weight: 3, dashArray: "6 8" }).addTo(homeMap);
+}
+function focusBoth() {
+  if (!homeMap) return;
+  const pts = Object.values(state.locs).map(l => [l.lat, l.lon]);
+  if (!pts.length) { botSay("Gösterilecek konum yok. Canlı Konum'u açın."); return; }
+  if (pts.length === 1) homeMap.setView(pts[0], 13);
+  else homeMap.fitBounds(pts, { padding: [40, 40] });
+}
+function renderHome() {
+  if (!$("avB")) return;
+  ["Burak", "Ayşe"].forEach(name => {
+    const box = name === "Burak" ? $("avB") : $("avA");
+    box.innerHTML = "";
+    if (state.avatars[name]) box.append(el("img", { src: state.avatars[name], alt: "" }));
+    else box.textContent = name[0];
+  });
+  const b = state.locs["Burak"], a = state.locs["Ayşe"];
+  if (b && a) {
+    const km = distKm([b.lat, b.lon], [a.lat, a.lon]);
+    $("distKm").textContent = "~ " + Math.round(km) + " km";
+    const mins = Math.round(km / 80 * 60);
+    $("distTime").textContent = "~ " + Math.floor(mins / 60) + " sa " + (mins % 60) + " dk";
+  } else {
+    $("distKm").textContent = "—";
+    $("distTime").textContent = "—";
+  }
+  const box = $("homeCards");
+  box.innerHTML = "";
+  const last = state.messages.slice(-2).reverse();
+  if (!last.length) box.append(el("p", { class: "small", text: "Henüz mesaj yok." }));
+  last.forEach(m => {
+    const fromLoc = state.locs[m.from];
+    const where = fromLoc ? " · " + cityName(fromLoc.lat, fromLoc.lon) : "";
+    box.append(el("div", { class: "card2" },
+      el("div", { text: m.kind === "voice" ? "🎙️" : (m.kind === "note" ? "💌" : "♡"), style: "font-size:22px" }),
+      el("div", { class: "t" },
+        el("div", { text: m.kind === "voice" ? "Sesli mesaj" : (m.text || "") }),
+        el("div", { class: "s", text: (m.from || "") + where })),
+      el("div", { class: "tm", text: m.at ? fmt(m.at) : "" })
+    ));
+  });
+  const qm = $("quickMsg");
+  qm.innerHTML = "";
+  const quick = me() === "Ayşe" ? "Nerdesin aşkım?" : "Ben de buradayım aşkım";
+  qm.append(el("button", { class: "chip", text: quick, on: { click: () => sendQuick(quick) } }));
+}
+function sendQuick(t) {
+  add("messages", { kind: "text", text: t })
+    .then(() => { heartBurst(); botSay("Gönderildi ♡"); })
+    .catch(() => botSay("Gönderilemedi. İnternet bağlantınızı kontrol edin."));
+}
+async function refreshHome() {
+  if (!session) return;
+  await loadLocs();
+  await loadAvatars();
+  drawMarkers();
+  renderHome();
+}
+function updateShareBtn() {
+  const btn = $("shareBtn");
+  if (btn) btn.textContent = shareWatch !== null ? "● Canlı Konum: açık" : "○ Canlı Konum: kapalı";
+}
+function startShare() {
+  if (!navigator.geolocation) { botSay("Bu telefon konumu desteklemiyor."); return; }
+  shareWatch = navigator.geolocation.watchPosition(p => {
+    const now = Date.now();
+    if (now - lastWriteAt < 10000) return;
+    lastWriteAt = now;
+    writeMine(p.coords.latitude, p.coords.longitude).catch(() => {});
+  }, e => {
+    botSay(e.code === 1 ? "Konum izni verilmedi. Telefon ayarlarından konum izni verin." : "Konum alınamadı. GPS açık mı?");
+    stopShare();
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  updateShareBtn();
+}
+function stopShare() {
+  if (shareWatch !== null) { navigator.geolocation.clearWatch(shareWatch); shareWatch = null; }
+  updateShareBtn();
+  if (session) api("PATCH", FS + "/locations/" + me() + "?updateMask.fieldPaths=shared", { fields: { shared: { booleanValue: false } } }).catch(() => {});
+}
+async function writeMine(lat, lon) {
+  await api("PATCH", FS + "/locations/" + me() + "?updateMask.fieldPaths=lat&updateMask.fieldPaths=lon&updateMask.fieldPaths=at&updateMask.fieldPaths=shared",
+    { fields: { lat: { doubleValue: lat }, lon: { doubleValue: lon }, at: { integerValue: String(Date.now()) }, shared: { booleanValue: true } } });
+  state.locs[me()] = { lat: lat, lon: lon, at: Date.now() };
+  drawMarkers();
+  renderHome();
+}
+function toggleShare() {
+  if (shareWatch !== null) stopShare(); else startShare();
+}
+$("shareBtn").onclick = toggleShare;
+$("refreshBtn").onclick = () => refreshHome();
+$("qTrack").onclick = () => focusBoth();
+$("qRoute").onclick = () => { showRoute = !showRoute; drawMarkers(); };
+$("qMsg").onclick = () => showSection("messages");
+$("qGame").onclick = () => botSay("Oyun modu henüz hazır değil.");
+$("nav-home").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+$("nav-cal").onclick = () => $("back").click();
+$("nav-heart").onclick = () => showSection("messages");
+$("nav-mem").onclick = () => showSection("memories");
+$("nav-set").onclick = () => showSection("settings");
 
 /* ---------- Ana ekran ---------- */
 const DAILY = [
@@ -1141,7 +1391,7 @@ sections.cycle = c => {
       el("select", { id: "cymonth" }, el("option", { value: "", text: "Ay" }),
         ...MONTHS.map((mn, i) => el("option", { value: String(i + 1), text: mn }))),
       el("select", { id: "cyyear" }, el("option", { value: "", text: "Yıl" }),
-        ...[yNow - 1, yNow, yNow + 1].map(yv => el("option", { value: String(yv), text: String(yv) })))),
+        ...Array.from({ length: 7 }, (_, i) => yNow - 5 + i).map(yv => el("option", { value: String(yv), text: String(yv) })))),
     el("button", { text: "Bu günü kaydet", on: { click: async () => {
       const d = $("cyday").value, mo = $("cymonth").value, yr = $("cyyear").value;
       if (!d || !mo || !yr) { say("Gün, ay ve yılı seçin."); return; }
@@ -1157,6 +1407,7 @@ sections.cycle = c => {
       catch (e) { say("Silinemedi. Bağlantınızı kontrol edin."); }
     } } }),
     el("div", { id: "cycleinfo", class: "note", style: "margin-top:12px" }),
+    el("div", { id: "cyclelist", style: "margin-top:8px" }),
     el("h2", { text: "💌 Burak'a hızlı mesaj" }),
     el("div", { class: "note", text: "Bu düğmelere basınca Burak'a bildirim gider." }),
     el("div", { class: "callbtns" }, ...CALLS.map(t =>
@@ -1455,6 +1706,27 @@ function toggleMic() {
   applyAsstFor();
   try { asstRec.start(); } catch (e) { asstListening = false; $("asstMic").classList.remove("on"); }
 }
+
+sections.settings = c => {
+  c.append(
+    el("h2", { text: "⚙️ Ayarlar" }),
+    el("div", { class: "note", text: "Profil fotoğrafınızı buradan değiştirebilirsiniz. Fotoğraf sadece sizin ve Ayşe'nin hesaplarınızla görülür." }),
+    el("input", { id: "avfile", type: "file", accept: "image/*" }),
+    el("button", { text: "Fotoğrafı kaydet", on: { click: async () => {
+      const f = $("avfile").files[0];
+      if (!f) { say("Bir fotoğraf seçin."); return; }
+      try {
+        const photo = await toThumb(f, 240, 0.8);
+        await api("PATCH", FS + "/avatars/" + me(), { fields: { photo: { stringValue: photo } } });
+        state.avatars[me()] = photo;
+        renderHome();
+        say("Profil fotoğrafı kaydedildi ♡");
+      } catch (e) { say("Fotoğraf kaydedilemedi. Bağlantınızı kontrol edin."); }
+    } } }),
+    el("button", { class: "back", style: "margin-top:8px", text: "Çıkış yap", on: { click: () => $("signout").click() } }),
+    el("div", { class: "status" })
+  );
+};
 
 /* Zambak çiçekleri (giriş yapılınca kenarlarda hafifçe sallanır) */
 function lilySvg(n) {
