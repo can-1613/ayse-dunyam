@@ -134,6 +134,22 @@ body.member .lily{display:block}
 .earth{opacity:0}
 .orb.earthy .moon{opacity:0}
 .orb.earthy .earth{opacity:1}
+.asst{position:fixed;right:14px;bottom:24px;width:58px;height:58px;border-radius:50%;padding:0;border:0;display:flex;align-items:center;justify-content:center;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.asst.blue{background:radial-gradient(circle at 35% 35%,#eef8ff,#9fd2ff 55%,#5fa8ec)}
+.asst.pink{background:radial-gradient(circle at 35% 35%,#fff0f8,#ffb3dd 55%,#f18acb)}
+.asst svg{width:26px;height:26px}
+.asst.listening{box-shadow:0 0 0 6px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.35)}
+.asstPanel{position:fixed;right:10px;bottom:92px;width:min(92vw,400px);height:min(62vh,520px);z-index:26;background:#17121fF5;border:1px solid #ffffff1a;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.asstHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #ffffff12;flex-wrap:wrap}
+.asstHead select{margin:0;padding:6px 8px;font-size:12px;width:auto;max-width:170px}
+.asstLog{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.asstMsg{max-width:86%;padding:8px 11px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-line;word-wrap:break-word}
+.asstMsg.me{align-self:flex-end;background:#3b2d4d;color:#fff}
+.asstMsg.bot{align-self:flex-start;background:#ffffff14;color:#fff4fb}
+.asstRow{display:flex;gap:6px;padding:10px;border-top:1px solid #ffffff12}
+.asstRow input{margin:0;flex:1}
+.asstRow button{padding:10px 12px;border-radius:12px;min-width:44px}
+.asstRow .micbtn.on{background:#c0304f}
 </style>
 </head>
 <body>
@@ -549,6 +565,8 @@ $("open").onclick = () => {
   }, 900 + 2400 + 200 + 1300);
 };
 $("back").onclick = () => {
+  if ($("asstBtn")) $("asstBtn").classList.add("hidden");
+  if ($("asstPanel")) $("asstPanel").classList.add("hidden");
   $("world").classList.add("hidden");
   $("calendar").classList.remove("hidden");
   closeSection();
@@ -567,6 +585,8 @@ function applyAuthUI() {
   $("loginPanel").classList.toggle("hidden", ok);
   $("signout").classList.toggle("hidden", !ok);
   document.body.classList.toggle("member", ok);
+  if (ok) { ensureAsst(); applyAsstFor(); $("asstBtn").classList.remove("hidden"); }
+  else { if ($("asstBtn")) $("asstBtn").classList.add("hidden"); if ($("asstPanel")) $("asstPanel").classList.add("hidden"); }
   if (!ok) closeSection();
   renderReminders();
 }
@@ -585,6 +605,7 @@ $("loginform").onsubmit = async e => {
     await startSession();
     renderCalendar();
     renderHero();
+    runBriefing();
   } catch (err) {
     if (err.name === "AbortError") $("loginStatus").textContent = "Sunucudan cevap gelmedi. Tekrar deneyin.";
     else $("loginStatus").textContent = AUTH_ERR[err.message] || ("Giriş yapılamadı: " + err.message);
@@ -1171,6 +1192,204 @@ sections.channel = c => {
     el("p", { class: "small", text: "Bu adı kimseyle paylaşmayın. Bu ad, sana gelen bildirimleri okuyabilir." })
   );
 };
+
+/* ---------- Sesli asistan (Burak: Dursun, mavi | Ayşe: Lale, pembe) ---------- */
+const ASST = { "Burak": { name: "J.A.R.V.I.S", color: "blue", title: "efendim", icon: "dog" }, "Ayşe": { name: "F.R.I.D.A.Y.", color: "pink", title: "Ayşe hanım", icon: "cat" } };
+const LOC = { "Burak": { name: "Bursa Kestel", lat: 40.19, lon: 29.23 }, "Ayşe": { name: "Ankara Etimesgut", lat: 39.94, lon: 32.68 } };
+const ICON = {
+  dog: '<svg viewBox="0 0 60 60"><ellipse cx="13" cy="26" rx="8" ry="15" fill="#8a5a3b"/><ellipse cx="47" cy="26" rx="8" ry="15" fill="#8a5a3b"/><circle cx="30" cy="30" r="19" fill="#f6d7b0"/><circle cx="23" cy="26" r="3.2" fill="#2b1d14"/><circle cx="37" cy="26" r="3.2" fill="#2b1d14"/><circle cx="24" cy="25" r="1.1" fill="#fff"/><circle cx="38" cy="25" r="1.1" fill="#fff"/><ellipse cx="30" cy="35" rx="4.5" ry="3.2" fill="#2b1d14"/><path d="M30 38 Q30 43 25 43 M30 38 Q30 43 35 43" stroke="#2b1d14" stroke-width="1.6" fill="none"/><path d="M26 45 Q30 52 34 45 Z" fill="#ff8fb8"/></svg>',
+  cat: '<svg viewBox="0 0 60 60"><polygon points="11,22 17,4 26,18" fill="#f5cfae"/><polygon points="49,22 43,4 34,18" fill="#f5cfae"/><circle cx="30" cy="33" r="19" fill="#f5cfae"/><ellipse cx="23" cy="31" rx="3" ry="4" fill="#2b1d14"/><ellipse cx="37" cy="31" rx="3" ry="4" fill="#2b1d14"/><circle cx="24" cy="29.5" r="1" fill="#fff"/><circle cx="38" cy="29.5" r="1" fill="#fff"/><path d="M30 37 L27 40 L33 40 Z" fill="#ff8fb8"/><path d="M30 40 Q28 43 25 42 M30 40 Q32 43 35 42" stroke="#2b1d14" stroke-width="1.2" fill="none"/><path d="M15 38 L5 36 M15 41 L5 42 M45 38 L55 36 M45 41 L55 42" stroke="#2b1d14" stroke-width=".9"/><circle cx="18" cy="39" r="2.6" fill="#ffb3c7" opacity=".7"/><circle cx="42" cy="39" r="2.6" fill="#ffb3c7" opacity=".7"/></svg>'
+};
+const ASST_HELP = "Şunları yapabilirim:\n• mesaj gönder: metin\n• anı kaydet: başlık\n• günlüğe yaz: metin\n• hatırlatıcı ekle: metin\n• şarkı ekle: başlık | bağlantı\n• son sesli mesajı ona ilet\n• hava durumu\n• günü özetle\n• saat kaç, bugün hangi gün\n• hatırlatıcılar\nYazabilir ya da mikrofona basıp konuşabilirsin.";
+let asstListening = false, asstRec = null;
+function ensureAsst() {
+  if ($("asstBtn")) return;
+  const btn = el("button", { id: "asstBtn", class: "asst blue hidden", "aria-label": "Asistan", on: { click: toggleAsst } });
+  btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="#ffffff"/></svg>';
+  const panel = el("div", { id: "asstPanel", class: "asstPanel hidden" },
+    el("div", { class: "asstHead" },
+      el("b", { id: "asstName", text: "" }),
+      el("label", { class: "small" },
+        el("input", { id: "asstSpeak", type: "checkbox", checked: "", style: "width:auto;display:inline;margin-right:4px" }),
+        "Sesli yanıt")),
+    el("div", { id: "asstLog", class: "asstLog" }),
+    el("div", { class: "asstRow" },
+      el("input", { id: "asstInput", placeholder: "Yaz ya da konuş..." }),
+      el("button", { id: "asstMic", class: "micbtn", text: "🎙️", on: { click: toggleMic } }),
+      el("button", { id: "asstSend", text: "➤", on: { click: sendAsst } })));
+  document.body.append(btn, panel);
+  $("asstInput").addEventListener("keydown", e => { if (e.key === "Enter") sendAsst(); });
+}
+function applyAsstFor() {
+  const cfg = ASST[me()] || { name: "Asistan", color: "blue", icon: "dog" };
+  const btn = $("asstBtn");
+  btn.className = "asst " + cfg.color + (asstListening ? " listening" : "");
+  btn.innerHTML = ICON[cfg.icon] || "";
+  $("asstName").textContent = cfg.name;
+}
+function niceDate() {
+  return new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long", year: "numeric" });
+}
+function upcomingDates(days) {
+  const out = [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  state.dates.forEach(o => {
+    const [yy, mm, dd] = o.date.split("-").map(Number);
+    let t = o.yearly ? new Date(today.getFullYear(), mm - 1, dd) : new Date(yy, mm - 1, dd);
+    if (o.yearly && t < today) t = new Date(today.getFullYear() + 1, mm - 1, dd);
+    const diff = Math.round((t - today) / 864e5);
+    if (diff >= 0 && diff <= days) out.push(o.name + (diff === 0 ? " (bugün)" : " (" + diff + " gün sonra)"));
+  });
+  return out;
+}
+function cycleShort() {
+  if (!cycleStarts.length) return "";
+  const last = cycleStarts[cycleStarts.length - 1];
+  const lengths = [];
+  for (let i = 1; i < cycleStarts.length; i++) lengths.push(dayDiff(cycleStarts[i - 1], cycleStarts[i]));
+  const avg = lengths.length ? Math.round(lengths.reduce((a, b) => a + b, 0) / lengths.length) : 28;
+  const left = dayDiff(todayStr(), addDays(last, avg));
+  if (left > 0) return "Tahmini adet tarihine " + left + " gün var.";
+  if (left === 0) return "Tahmini adet tarihin bugün.";
+  return "Tahmini adet tarihin " + (-left) + " gün önce geçti.";
+}
+async function weatherText(loc) {
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + loc.lat + "&longitude=" + loc.lon +
+    "&hourly=temperature_2m,precipitation_probability,weathercode&timezone=auto&forecast_days=2";
+  const r = await withTimeout(url, {}, 10000);
+  const j = await r.json();
+  const times = j.hourly.time;
+  const nowKey = todayStr() + "T" + pad(new Date().getHours()) + ":00";
+  let idx = times.indexOf(nowKey);
+  if (idx < 0) idx = 0;
+  const cur = Math.round(j.hourly.temperature_2m[idx]);
+  const snow = [71, 73, 75, 77, 85, 86];
+  const rain = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
+  let maxP = 0, isSnow = false, isRain = false;
+  times.forEach((t, i) => {
+    if (!t.startsWith(todayStr())) return;
+    const h = Number(t.slice(11, 13));
+    if (h < 17 || h > 21) return;
+    const p = j.hourly.precipitation_probability[i] || 0;
+    const c = j.hourly.weathercode[i];
+    if (p > maxP) maxP = p;
+    if (snow.includes(c)) isSnow = true;
+    if (rain.includes(c)) isRain = true;
+  });
+  if (maxP >= 50) isRain = true;
+  const desc = isSnow ? "karlı olabilir" : isRain ? "yağışlı olabilir" : "yağış beklenmiyor";
+  return loc.name + " şu an " + cur + " derece. Akşam üzeri " + desc + " (yağış ihtimali en fazla yüzde " + Math.round(maxP) + ").";
+}
+async function runBriefing() {
+  const cfg = ASST[me()];
+  if (!cfg) return;
+  $("asstPanel").classList.remove("hidden");
+  const greet = me() === "Ayşe" ? "Hoş geldiniz Ayşe hanım." : "Hoş geldiniz efendim.";
+  const parts = [greet + " Bugün " + niceDate() + "."];
+  const open = state.reminders.filter(x => !x.done);
+  parts.push(open.length ? "Bugün için " + open.length + " hatırlatıcı var: " + open.slice(0, 3).map(x => x.text).join(", ") + "." : "Bekleyen hatırlatıcı yok.");
+  const soon = upcomingDates(7);
+  if (soon.length) parts.push("Yaklaşan özel günler: " + soon.join(", ") + ".");
+  botSay(parts.join(" "));
+  if (me() === "Ayşe") botSay("Efendim, Burak bey her geçen gün sizi daha çok seviyor.");
+  if (me() === "Ayşe") { await loadCycle(); const c = cycleShort(); if (c) botSay(c); }
+  try { botSay(await weatherText(LOC[me()])); }
+  catch (e) { botSay("Hava durumunu şu an alamıyorum."); }
+}
+
+function toggleAsst() {
+  const p = $("asstPanel");
+  const opening = p.classList.contains("hidden");
+  p.classList.toggle("hidden");
+  if (opening && !$("asstLog").children.length) {
+    botSay("Merhaba " + me() + "! " + ASST_HELP.split("\n")[0]);
+  }
+}
+function speakText(t) {
+  if (!("speechSynthesis" in window) || !$("asstSpeak") || !$("asstSpeak").checked) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = "tr-TR";
+  speechSynthesis.speak(u);
+}
+function addLog(kind, text) {
+  const box = $("asstLog");
+  box.append(el("div", { class: "asstMsg " + kind, text: text }));
+  box.scrollTop = box.scrollHeight;
+}
+function userSay(t) { addLog("me", t); }
+function botSay(t) { addLog("bot", t); speakText(t); }
+async function sendAsst() {
+  const t = $("asstInput").value.trim();
+  if (!t) return;
+  $("asstInput").value = "";
+  userSay(t);
+  try { botSay(await asstHandle(t)); }
+  catch (e) { botSay("Bunu yapamadım. İnternet bağlantınızı kontrol edin."); }
+}
+async function asstHandle(raw) {
+  const t = raw.trim();
+  const low = t.toLocaleLowerCase("tr");
+  let m;
+  if (/^(yardım|neler yapabilirsin|ne yapabilirsin)/.test(low)) return ASST_HELP;
+  if (/^günü özet|^özetle|^günümü özet/.test(low)) { runBriefing(); return "Günü özetliyorum."; }
+  if (/hava durumu|hava nasıl/.test(low)) { try { return await weatherText(LOC[me()]); } catch (e) { return "Hava durumunu şu an alamıyorum."; } }
+  m = t.match(/^(?:şarkı ekle|şarkı)\s*[:\-]?\s*(.+)$/i);
+  if (m) {
+    const link = (m[1].match(/https?:\/\/\S+/) || [])[0];
+    if (!link || !embedUrl(link)) return "Geçerli bir Spotify veya YouTube bağlantısı yazın. Örnek: şarkı ekle: Başlık | https://open.spotify.com/track/...";
+    const title = m[1].includes("|") ? m[1].split("|")[0].trim() : "Şarkı";
+    await add("songs", { title: title || "Şarkı", artist: "", link: link });
+    return "Şarkıyı Şarkılarımız'a ekledim.";
+  }
+  if (/saat kaç/.test(low)) return "Şu an saat " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) + ".";
+  if (/hangi gün|bugün ne gün|tarih/.test(low)) return "Bugün " + new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long", year: "numeric" }) + ".";
+  if (/^(merhaba|selam)/.test(low)) return "Merhaba " + me() + "! Ne yapmamı istersin?";
+  if (/hatırlatıcılar|bugün ne yapacağım/.test(low)) {
+    const open = state.reminders.filter(x => !x.done);
+    return open.length ? "Bekleyenler:\n" + open.map(x => "• " + x.text).join("\n") : "Bekleyen hatırlatıcı yok.";
+  }
+  m = t.match(/^(?:mesaj gönder|mesaj yaz|mesaj at)\s*[:\-]?\s*(.+)$/i);
+  if (m) { await add("messages", { kind: "text", text: m[1] }); return "Mesajı gönderdim."; }
+  m = t.match(/^(?:anı kaydet|anı ekle)\s*[:\-]?\s*(.+)$/i);
+  if (m) { await add("memories", { title: m[1], date: "", text: "", photo: null }); return "Anıyı kaydettim: " + m[1]; }
+  m = t.match(/^(?:günlüğe yaz|günlüğe ekle|günlüğe)\s*[:\-]?\s*(.+)$/i);
+  if (m) { await add("journal", { text: m[1] }); return "Günlüğe yazdım."; }
+  m = t.match(/^(?:hatırlatıcı ekle|hatırlatıcı yaz|hatırlat)\s*[:\-]?\s*(.+)$/i);
+  if (m) { await add("reminders", { text: m[1], done: false }); return "Hatırlatıcıya ekledim: " + m[1]; }
+  if (/sesli mesaj/.test(low) && /(ilet|gönder|ona)/.test(low)) {
+    const last = [...state.messages].reverse().find(x => x.kind === "voice");
+    if (!last) return "Sohbette iletilecek bir sesli mesaj yok.";
+    await add("messages", { kind: "voice", data: last.data });
+    return "Son sesli mesajı ilettim.";
+  }
+  if (/nasılsın|naber|iyi misin|iyimisin|n'aber|nasilsin/.test(low)) return me() === "Ayşe" ? "İyiyim, teşekkür ederim. Siz nasılsınız Ayşe hanım?" : "İyiyim, teşekkür ederim. Siz nasılsınız efendim?";
+  if (/^(iyiyim|ben de iyiyim|iyi)\b/.test(low)) return "Bunu duymak güzel. Size nasıl yardımcı olabilirim?";
+  if (/seni seviyorum|seviyorum seni/.test(low)) return me() === "Ayşe" ? "Bunu duymak çok güzel. Burak bey de sizi çok seviyor." : "Bunu duymak çok güzel efendim. Ayşe hanım da sizi çok seviyor.";
+  if (/teşekkür|sağ ol|eyvallah/.test(low)) return "Rica ederim.";
+  if (/kimsin|adın ne|adın nedir/.test(low)) return "Ben " + ASST[me()].name + ", sizin asistanınızım.";
+  if (/ne yapıyorsun|napıyorsun/.test(low)) return "Sizin için buradayım.";
+  if (/günaydın/.test(low)) return "Günaydın! Bugün nasılsınız?";
+  if (/iyi geceler/.test(low)) return "İyi geceler, tatlı rüyalar.";
+  if (/görüşürüz|hoşça kal/.test(low)) return "Görüşmek üzere.";
+  return "Bunu henüz anlayamadım. “yardım” yazarsan neler yapabileceğimi söylerim.";
+}
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { botSay("Bu telefonda ses tanıma kullanılamıyor. Yazarak devam edebilirsin."); return; }
+  if (asstListening && asstRec) { asstRec.stop(); return; }
+  asstRec = new SR();
+  asstRec.lang = "tr-TR";
+  asstRec.interimResults = false;
+  asstRec.maxAlternatives = 1;
+  asstRec.onresult = e => { $("asstInput").value = e.results[0][0].transcript; sendAsst(); };
+  asstRec.onerror = () => { botSay("Sesi anlayamadım, tekrar dener misin?"); };
+  asstRec.onend = () => { asstListening = false; $("asstMic").classList.remove("on"); applyAsstFor(); };
+  asstListening = true;
+  $("asstMic").classList.add("on");
+  applyAsstFor();
+  try { asstRec.start(); } catch (e) { asstListening = false; $("asstMic").classList.remove("on"); }
+}
 
 /* Zambak çiçekleri (giriş yapılınca kenarlarda hafifçe sallanır) */
 function lilySvg(n) {
