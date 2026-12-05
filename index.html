@@ -1321,12 +1321,50 @@ function toggleAsst() {
     botSay("Merhaba " + me() + "! " + ASST_HELP.split("\n")[0]);
   }
 }
+let speechBroken = false, speechWorking = false, audioQ = [], audioPlaying = false;
+function splitSpeech(t) {
+  const sentences = (t.match(/[^.!?]+[.!?]*/g) || [t]).map(x => x.trim()).filter(Boolean);
+  const out = [];
+  let cur = "";
+  sentences.forEach(x => {
+    if ((cur + " " + x).trim().length > 180) { if (cur) out.push(cur); cur = x; }
+    else cur = (cur + " " + x).trim();
+  });
+  if (cur) out.push(cur);
+  return out;
+}
+function playFallback(t) {
+  splitSpeech(t).forEach(c => audioQ.push(c));
+  if (!audioPlaying) playNextAudio();
+}
+function playNextAudio() {
+  if (!audioQ.length) { audioPlaying = false; return; }
+  audioPlaying = true;
+  const chunk = audioQ.shift();
+  const a = new Audio("https://translate.google.com/translate_tts?ie=UTF-8&tl=tr&client=tw-ob&q=" + encodeURIComponent(chunk));
+  a.onended = playNextAudio;
+  a.onerror = playNextAudio;
+  const p = a.play();
+  if (p && p.catch) p.catch(() => playNextAudio());
+}
 function speakText(t) {
-  if (!("speechSynthesis" in window) || !$("asstSpeak") || !$("asstSpeak").checked) return;
-  try { speechSynthesis.resume(); } catch (e) {}
-  const u = new SpeechSynthesisUtterance(t);
-  u.lang = "tr-TR";
-  speechSynthesis.speak(u);
+  if (!$("asstSpeak") || !$("asstSpeak").checked) return;
+  if (speechBroken || !("speechSynthesis" in window)) { playFallback(t); return; }
+  try {
+    speechSynthesis.resume();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "tr-TR";
+    let started = false;
+    u.onstart = () => { started = true; speechWorking = true; };
+    speechSynthesis.speak(u);
+    setTimeout(() => {
+      if (started) return;
+      if (speechWorking) return; // motor çalışıyor, sıra gelince konuşacak
+      speechBroken = true;
+      try { speechSynthesis.cancel(); } catch (e) {}
+      playFallback(t);
+    }, 1500);
+  } catch (e) { speechBroken = true; playFallback(t); }
 }
 function addLog(kind, text) {
   const box = $("asstLog");
