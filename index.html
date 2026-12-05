@@ -592,6 +592,7 @@ function applyAuthUI() {
 }
 $("loginform").onsubmit = async e => {
   e.preventDefault();
+  unlockSpeech();
   const email = $("lemail").value.trim(), pw = $("lpass").value;
   if (!email || !pw) { $("loginStatus").textContent = "E-posta ve şifre girin."; return; }
   $("loginStatus").textContent = "Giriş yapılıyor...";
@@ -1280,18 +1281,33 @@ async function weatherText(loc) {
   const desc = isSnow ? "karlı olabilir" : isRain ? "yağışlı olabilir" : "yağış beklenmiyor";
   return loc.name + " şu an " + cur + " derece. Akşam üzeri " + desc + " (yağış ihtimali en fazla yüzde " + Math.round(maxP) + ").";
 }
+let asstFlow = null, asstAyseLine = false;
+function unlockSpeech() {
+  try {
+    if ("speechSynthesis" in window) {
+      speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(".");
+      u.volume = 0;
+      u.lang = "tr-TR";
+      speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+}
 async function runBriefing() {
-  const cfg = ASST[me()];
-  if (!cfg) return;
+  if (!ASST[me()]) return;
   $("asstPanel").classList.remove("hidden");
-  const greet = me() === "Ayşe" ? "Hoş geldiniz Ayşe hanım." : "Hoş geldiniz efendim.";
-  const parts = [greet + " Bugün " + niceDate() + "."];
+  asstAyseLine = me() === "Ayşe";
+  botSay("Hoş geldiniz efendim.");
+  botSay("Nasılsınız, iyi misiniz?");
+  asstFlow = "mood";
+}
+async function runSummary() {
+  const parts = ["Bugün " + niceDate() + "."];
   const open = state.reminders.filter(x => !x.done);
   parts.push(open.length ? "Bugün için " + open.length + " hatırlatıcı var: " + open.slice(0, 3).map(x => x.text).join(", ") + "." : "Bekleyen hatırlatıcı yok.");
   const soon = upcomingDates(7);
   if (soon.length) parts.push("Yaklaşan özel günler: " + soon.join(", ") + ".");
   botSay(parts.join(" "));
-  if (me() === "Ayşe") botSay("Efendim, Burak bey her geçen gün sizi daha çok seviyor.");
   if (me() === "Ayşe") { await loadCycle(); const c = cycleShort(); if (c) botSay(c); }
   try { botSay(await weatherText(LOC[me()])); }
   catch (e) { botSay("Hava durumunu şu an alamıyorum."); }
@@ -1307,7 +1323,7 @@ function toggleAsst() {
 }
 function speakText(t) {
   if (!("speechSynthesis" in window) || !$("asstSpeak") || !$("asstSpeak").checked) return;
-  speechSynthesis.cancel();
+  try { speechSynthesis.resume(); } catch (e) {}
   const u = new SpeechSynthesisUtterance(t);
   u.lang = "tr-TR";
   speechSynthesis.speak(u);
@@ -1324,15 +1340,26 @@ async function sendAsst() {
   if (!t) return;
   $("asstInput").value = "";
   userSay(t);
-  try { botSay(await asstHandle(t)); }
+  try { const r = await asstHandle(t); if (r) botSay(r); }
   catch (e) { botSay("Bunu yapamadım. İnternet bağlantınızı kontrol edin."); }
 }
 async function asstHandle(raw) {
   const t = raw.trim();
   const low = t.toLocaleLowerCase("tr");
   let m;
+  if (asstFlow === "mood") {
+    asstFlow = null;
+    if (!/^(mesaj|anı|günlüğe|hatırlatıcı|şarkı|hava|günü|özetle|yardım|saat kaç|hangi gün|bugün hangi|son sesli|merhaba|selam)/i.test(low)) {
+      const neg = /kötü|iyi değil|yorgun|üzgün|hasta|berbat|fena|moralim bozuk/.test(low);
+      botSay(neg ? "Üzüldüm, umarım yakında daha iyi hissedersiniz." : "İyi olmanıza sevindim.");
+      if (asstAyseLine) botSay("Efendim, Burak bey her geçen gün sizi daha çok seviyor.");
+      botSay("Günün özeti ile başlıyorum.");
+      await runSummary();
+      return null;
+    }
+  }
   if (/^(yardım|neler yapabilirsin|ne yapabilirsin)/.test(low)) return ASST_HELP;
-  if (/^günü özet|^özetle|^günümü özet/.test(low)) { runBriefing(); return "Günü özetliyorum."; }
+  if (/^günü özet|^özetle|^günümü özet/.test(low)) { await runSummary(); return null; }
   if (/hava durumu|hava nasıl/.test(low)) { try { return await weatherText(LOC[me()]); } catch (e) { return "Hava durumunu şu an alamıyorum."; } }
   m = t.match(/^(?:şarkı ekle|şarkı)\s*[:\-]?\s*(.+)$/i);
   if (m) {
