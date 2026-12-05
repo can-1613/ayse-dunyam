@@ -183,6 +183,13 @@ body.member .lily{display:block}
 .botnav button{background:transparent;color:#ffd6ea;font-size:11px;padding:4px;border-radius:0;font-weight:600;box-shadow:none;line-height:1.2}
 .botnav .heart{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb3dd,#ff3fa8 60%,#7a2a66);display:flex;align-items:center;justify-content:center;margin-top:-28px;font-size:24px;color:#fff;box-shadow:0 0 22px #ff3fa8}
 #world{padding-bottom:110px}
+#homeMap{position:relative;background:#0d0a14}
+#homeMap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.75) saturate(1.4) sepia(.25)}
+#homeMap::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,63,168,.14),transparent 70%);pointer-events:none;z-index:400}
+#homeMap .leaflet-control-zoom a{background:#120d18ee!important;color:#ffb3dd!important;border-color:#ff5fb855!important}
+#homeMap .leaflet-bar{border:1px solid #ff5fb855!important}
+#homeMap .leaflet-control-attribution{background:#120d18cc!important;color:#c7b9cc!important;font-size:9px}
+#homeMap .leaflet-control-attribution a{color:#ffb3dd!important}
 </style>
 </head>
 <body>
@@ -223,7 +230,7 @@ body.member .lily{display:block}
     </div>
     <div class="mapwrap">
       <div id="homeMap"></div>
-      <button class="pill l" id="shareBtn">○ Canlı Konum: kapalı</button>
+      <button class="pill l" id="shareBtn">○ Canlı Konum</button>
       <button class="pill r" id="refreshBtn">↻ Şimdi</button>
     </div>
     <div class="dist">
@@ -811,8 +818,9 @@ async function initHomeMap() {
   try { await loadLeaflet(); } catch (e) { return; }
   if (!window.L) return;
   if (!homeMap) {
-    homeMap = L.map("homeMap", { zoomControl: true }).setView([39.5, 32.5], 6);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 19, attribution: "© OpenStreetMap © CARTO" }).addTo(homeMap);
+    homeMap = L.map("homeMap", { zoomControl: false }).setView([39.5, 32.5], 6);
+    L.control.zoom({ position: "bottomright" }).addTo(homeMap);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(homeMap);
   } else {
     homeMap.invalidateSize();
   }
@@ -917,7 +925,7 @@ async function refreshHome() {
 }
 function updateShareBtn() {
   const btn = $("shareBtn");
-  if (btn) btn.textContent = shareWatch !== null ? "● Canlı Konum: açık" : "○ Canlı Konum: kapalı";
+  if (btn) btn.textContent = shareWatch !== null ? "● Canlı Konum" : "○ Canlı Konum";
 }
 function startShare() {
   if (!navigator.geolocation) { botSay("Bu telefon konumu desteklemiyor."); return; }
