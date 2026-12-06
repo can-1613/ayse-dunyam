@@ -906,6 +906,11 @@ function addNightLights() {
   const firstSymbol = mbMap.getStyle().layers.find(l => l.type === "symbol");
   mbMap.addLayer({ id: "night-lights", type: "raster", source: "night-lights", paint: { "raster-opacity": 0.95, "raster-resampling": "linear" } }, firstSymbol ? firstSymbol.id : undefined);
 }
+function fitTurkey() {
+  if (!mbMap) return;
+  mbMap.resize();
+  mbMap.fitBounds([[25.6, 35.8], [44.8, 42.2]], { padding: { top: 60, bottom: 120, left: 24, right: 24 }, duration: 0 });
+}
 function renderMapMarkers() {
   if (!mbMap || !mbReady) return;
   Object.values(mbMarkers).forEach(m => m.remove());
@@ -946,12 +951,12 @@ function initHomeMap() {
       });
       mbMap.on("load", () => {
         addNightLights();
-        mbMap.fitBounds([[25.6, 35.8], [44.8, 42.2]], { padding: 16, duration: 0 });
+        fitTurkey();
         mbReady = true;
         renderMapMarkers();
       });
     } else {
-      mbMap.resize();
+      fitTurkey();
       renderMapMarkers();
     }
   }).catch(() => botSay("Harita yüklenemedi. İnternet bağlantınızı kontrol edin."));
@@ -967,7 +972,7 @@ function focusBoth() {
     const ll = state.locs[n] ? [state.locs[n].lat, state.locs[n].lon] : FIX[n];
     return [ll[1], ll[0]];
   });
-  mbMap.fitBounds(pts, { padding: 70, maxZoom: 9, duration: 600 });
+  mbMap.fitBounds(pts, { padding: { top: 70, bottom: 130, left: 60, right: 60 }, maxZoom: 9, duration: 600 });
   if (!state.locs.Burak && !state.locs["Ayşe"]) botSay("Canlı konumu açarsanız gerçek konumlarınız görünür.");
 }
 async function loadLocs() {
