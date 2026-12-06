@@ -186,7 +186,6 @@ body.member .lily{display:block}
 #world{padding-bottom:110px}
 #homeMap{position:relative;background:#0d0a14}
 #homeMap .leaflet-container{background:#07050c}
-#homeMap .leaflet-tile-pane{filter:invert(1) grayscale(1) brightness(.62) contrast(1.9) sepia(1) hue-rotate(285deg) saturate(3.2) drop-shadow(0 0 1px #ff3fa8)}
 #homeMap::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,63,168,.12),rgba(7,5,12,.55) 85%);pointer-events:none;z-index:400}
 #homeMap .leaflet-control-zoom a{background:#120d18ee!important;color:#ffb3dd!important;border-color:#ff5fb855!important}
 #homeMap .leaflet-bar{border:1px solid #ff5fb855!important}
@@ -876,23 +875,26 @@ function loadLeaflet() {
   });
 }
 function addOsmFallback() {
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap" }).addTo(leafMap);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(leafMap);
 }
 function addBaseLayer() {
-  // NASA Black Marble (gece ışıkları) - anahtarsız, açık veri (GIBS)
+  // Doğal renkli uydu görüntüsü (Esri World Imagery, anahtar gerektirmez)
   let loaded = 0, errors = 0;
-  const night = L.tileLayer("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png",
-    { maxNativeZoom: 8, maxZoom: 12, attribution: "NASA Black Marble" });
-  night.on("tileload", () => { loaded++; });
-  night.on("tileerror", () => {
+  const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 18, attribution: "Esri, Maxar, Earthstar Geographics" });
+  sat.on("tileload", () => { loaded++; });
+  sat.on("tileerror", () => {
     errors++;
     if (loaded === 0 && errors >= 6 && !mapFallbackDone) {
       mapFallbackDone = true;
-      leafMap.removeLayer(night);
+      leafMap.removeLayer(sat);
       addOsmFallback();
     }
   });
-  night.addTo(leafMap);
+  sat.addTo(leafMap);
+  // Şehir ve yer isimleri (şeffaf etiket katmanı)
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 18 }).addTo(leafMap);
 }
 function renderMapMarkers() {
   if (!leafMap || !window.L) return;
@@ -914,7 +916,7 @@ function initHomeMap() {
   if (!box) return;
   loadLeaflet().then(() => {
     if (!leafMap) {
-      leafMap = L.map(box, { zoomControl: false, attributionControl: true, minZoom: 5, maxZoom: 12, touchZoom: true, scrollWheelZoom: false, zoomSnap: 0.25 });
+      leafMap = L.map(box, { zoomControl: false, attributionControl: true, minZoom: 5, maxZoom: 18, touchZoom: true, scrollWheelZoom: false, zoomSnap: 0.25 });
       addBaseLayer();
       setTimeout(() => { leafMap.invalidateSize(); leafMap.fitBounds([[35.8, 25.6], [42.2, 44.8]]); }, 50);
     } else {
