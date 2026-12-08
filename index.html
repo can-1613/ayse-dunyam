@@ -2398,7 +2398,7 @@ const ANKARA_LNG_LAT = [32.8597, 39.9334];
 const MAP_FIT_BOUNDS = [[26.0, 37.2], [35.8, 41.4]];
 const MAP_FIT_PADDING = { top: 42, bottom: 38, left: 26, right: 26 };
 const DEFAULT_OPENFREEMAP_TILES = ["https://tiles.openfreemap.org/planet/20261122_124456_pt/{z}/{x}/{y}.pbf"];
-const FEATURED_TR_CITIES = [,"Ankara", "İzmir",];
+const FEATURED_TR_CITIES = ["İstanbul", "Ankara", "İzmir", "Konya", "Antalya", "Eskişehir", "Samsun", "Adana"];
 
 let homeMap = null, canvasMap = null, homeMapReady = false, homeMapInitLock = false, mapToastTm = null;
 let routeCarMarker = null, routeUsingOsrm = false, lastOsrmKm = 0;
@@ -3300,8 +3300,10 @@ function initCanvasVectorMap(box, fallbackCoords, vectorTiles) {
       labelItems.push({ kind: "country", text: "TÜRKİYE", x: tx, y: ty, rank: 0 });
     }
     const coreCities = [
+      { text: "İstanbul", lng: 28.9784, lat: 41.0082 },
       { text: "Ankara", lng: 32.8597, lat: 39.9334 },
       { text: "İzmir", lng: 27.1428, lat: 38.4237 },
+      { text: "Konya", lng: 32.4846, lat: 37.8667 }
     ];
     for (const c of coreCities) {
       if (!labelItems.some(x => x.text === c.text)) {
@@ -3691,7 +3693,7 @@ function renderHome() {
     ));
     frag.appendChild(makeNotifCard(
       PIN_PLANE_SVG,
-      "Eppek almaya gidiyorum aşkım ♡",
+      "Apek almaya gidiyorum aşkım ♡",
       "Ankara'dan bildirildi",
       "22:40",
       () => { ensureWorldScreen(); setNavActive("nav-heart"); toggleSection("messages"); }
@@ -3703,7 +3705,7 @@ function renderHome() {
   const qm = $("quickMsg");
   if (qm) {
     qm.innerHTML = "";
-    const quick = me() === "Ayşe" ? "Eppek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
+    const quick = me() === "Ayşe" ? "Apek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
     qm.append(el("button", { class: "chip", text: "♡ " + quick, on: { click: () => sendQuick(quick) } }));
     if (lastMsg) {
       const previewTxt = lastMsg.kind === "voice" ? "🎙️ Sesli mesaj" : (lastMsg.text || "");
@@ -3964,44 +3966,45 @@ sections.messages = c => {
     el("div", { class: "note", text: "Yeni mesajlar birkaç saniye içinde karşı telefonda görünür." }),
     el("div", { id: "chat", class: "chat" }),
     el("textarea", { id: "msgtext", placeholder: "Kalbinden geçenleri yaz..." }),
-    el("button", { text: "Gönder", on: { click: sendText } }),
+    el("button", { id: "msgSendBtn", type: "button", text: "Gönder", on: { click: sendText } }),
     el("h2", { text: "🎙️ Sesli mesaj" }),
     el("div", { id: "voiceRecBox", class: "voice-rec-box" },
-      el("button", { id: "recbtn", class: "rec-main-btn", text: "🎙️ Kayda başla", on: { click: toggleRec } }),
+      el("button", { id: "recbtn", type: "button", class: "rec-main-btn", text: "🎙️ Kayda başla", on: { click: toggleRec } }),
       el("div", { id: "recLive", class: "rec-live hidden" },
         el("div", { id: "recWave", class: "rec-wave" },
           ...Array.from({ length: 18 }, () => el("span"))
         ),
         el("div", { id: "recTimer", class: "rec-timer", text: "00:00" })
       ),
-      el("div", { id: "recPreview", class: "rec-preview hidden" })
+      el("div", { id: "recPreview", class: "rec-preview hidden" }),
+      el("div", { id: "recStatus", class: "small", text: "" })
     ),
     (() => { renderRecUI(); return el("div", { style: "display:none" }); })(),
     el("h2", { text: "💌 Hızlı sevgi notu" }),
     el("div", { class: "chips" }, ...NOTES.map(t =>
-      el("button", { class: "chip", text: t, on: { click: () => sendNote(t) } }))),
+      el("button", { type: "button", class: "chip", text: t, on: { click: () => sendNote(t) } }))),
     el("div", { class: "status" })
   );
   renderChat();
 };
-let lastChatSig = "";
+let lastChatSig = "", textSending = false;
 function renderChat() {
   const box = $("chat");
   if (!box) return;
   const cur = me();
-  const sig = cur + "|" + state.messages.map(m => m.id + ":" + (m.at || 0)).join("|");
+  const sig = cur + "|" + state.messages.map(m => m.id + ":" + (m.kind || "") + ":" + (m.at || 0)).join("|");
   if (sig === lastChatSig && box.childElementCount > 0) return;
   lastChatSig = sig;
   const frag = document.createDocumentFragment();
   if (!state.messages.length) frag.appendChild(el("p", { class: "small", text: "Henüz mesaj yok. İlk kalbi sen gönder ♡" }));
   state.messages.forEach(mm => {
     const body = mm.kind === "voice"
-      ? el("audio", { controls: "", src: mm.data })
+      ? el("audio", { controls: "", preload: "metadata", src: mm.data || "" })
       : el("div", { text: (mm.kind === "note" ? "💌 " : "") + (mm.text || "") });
     frag.appendChild(el("div", { class: "bubble" + (mm.from === cur ? " me" : "") },
       body,
       el("small", { text: (mm.from || "") + (mm.at ? " · " + fmt(mm.at) : "") }),
-      el("button", { class: "back", style: "margin-top:6px;padding:4px 8px;font-size:11px", text: "Sil", on: { click: () => removeDoc("messages", mm.id) } })
+      el("button", { type: "button", class: "back", style: "margin-top:6px;padding:4px 8px;font-size:11px", text: "Sil", on: { click: () => removeDoc("messages", mm.id) } })
     ));
   });
   box.innerHTML = "";
@@ -4009,10 +4012,16 @@ function renderChat() {
   box.scrollTop = box.scrollHeight;
 }
 async function sendText() {
-  const t = $("msgtext").value.trim();
+  if (textSending) return;
+  const inp = $("msgtext");
+  const btn = $("msgSendBtn");
+  const t = inp ? inp.value.trim() : "";
   if (!t) { say("Önce bir mesaj yaz."); return; }
-  try { await add("messages", { kind: "text", text: t }); $("msgtext").value = ""; heartBurst(); say("Gönderildi ♡"); }
+  textSending = true;
+  if (btn) btn.disabled = true;
+  try { await add("messages", { kind: "text", text: t }); inp.value = ""; heartBurst(); say("Gönderildi ♡"); }
   catch (e) { say("Gönderilemedi. İnternet bağlantınızı kontrol edin."); }
+  finally { textSending = false; if (btn) btn.disabled = false; }
 }
 async function sendNote(t) {
   try { await add("messages", { kind: "note", text: t }); heartBurst(); say("Not gönderildi 💌"); }
@@ -4131,11 +4140,18 @@ async function requestMicAccess(opts) {
 async function ensureMicPermissionState() { return requestMicAccess({ probe: true }); }
 /* Kayıt akışı: idle -> recording (gerçek zamanlı süre + ses dalgası) -> preview
    (dinle / yeniden kaydet / sil / gönder). Tek bir kaydın birden fazla kez
-   gönderilmesini engellemek için recSending bayrağı kullanılır. */
+   gönderilmesini engellemek için recSending ve sentRecDraftIds kullanılır. */
 let recState = "idle"; // idle | recording | preview
-let recBlob = null, recObjectUrl = null, recStartedAt = 0, recTimerIv = null, recSending = false;
+let recBlob = null, recObjectUrl = null, recStartedAt = 0, recTimerIv = null;
+let recSending = false, recStarting = false, recDraftId = "";
+const sentRecDraftIds = new Set();
 const REC_MAX_MS = 120000; // 2 dakika güvenlik sınırı
 
+function setRecStatus(msg) {
+  const rs = $("recStatus");
+  if (rs) rs.textContent = msg || "";
+  if (msg) say(msg);
+}
 function fmtRecTime(ms) {
   const s = Math.max(0, Math.floor(ms / 1000));
   const mm = String(Math.floor(s / 60)).padStart(2, "0");
@@ -4145,34 +4161,38 @@ function fmtRecTime(ms) {
 function revokeRecPreview() {
   if (recObjectUrl) { try { URL.revokeObjectURL(recObjectUrl); } catch (e) {} recObjectUrl = null; }
   recBlob = null;
+  recDraftId = "";
 }
 function renderRecUI() {
   const btn = $("recbtn"), live = $("recLive"), preview = $("recPreview");
   if (!btn || !live || !preview) return;
   btn.classList.toggle("recording", recState === "recording");
-  btn.disabled = recState === "preview";
+  btn.disabled = recState === "preview" || recStarting || recSending;
   btn.textContent = recState === "recording" ? "■ Kaydı durdur" : "🎙️ Kayda başla";
   live.classList.toggle("hidden", recState !== "recording");
   preview.classList.toggle("hidden", recState !== "preview");
   if (recState === "preview" && recBlob) {
     preview.innerHTML = "";
     recObjectUrl = recObjectUrl || URL.createObjectURL(recBlob);
+    const sendBtn = el("button", { type: "button", class: "rec-btn-send", text: recSending ? "Gönderiliyor..." : "Gönder ➤", on: { click: sendRecording } });
+    const retryBtn = el("button", { type: "button", class: "back", text: "🔁 Yeniden kaydet", on: { click: () => { if (recSending) return; discardRecording(); toggleRec(); } } });
+    const delBtn = el("button", { type: "button", class: "rec-btn-danger", text: "🗑️ Sil", on: { click: () => { if (!recSending) discardRecording(); } } });
+    sendBtn.disabled = recSending;
+    retryBtn.disabled = recSending;
+    delBtn.disabled = recSending;
     preview.append(
-      el("audio", { controls: "", src: recObjectUrl }),
-      el("div", { class: "rec-preview-acts" },
-        el("button", { class: "rec-btn-send", text: "Gönder ➤", on: { click: sendRecording } }),
-        el("button", { class: "back", text: "🔁 Yeniden kaydet", on: { click: () => { discardRecording(); toggleRec(); } } }),
-        el("button", { class: "rec-btn-danger", text: "🗑️ Sil", on: { click: discardRecording } })
-      )
+      el("audio", { controls: "", preload: "metadata", src: recObjectUrl }),
+      el("div", { class: "rec-preview-acts" }, sendBtn, retryBtn, delBtn)
     );
   } else {
     preview.innerHTML = "";
   }
 }
-function discardRecording() {
+function discardRecording(keepStatus) {
   revokeRecPreview();
   recState = "idle";
   recSending = false;
+  if (!keepStatus) setRecStatus("");
   renderRecUI();
 }
 function startRecTimer() {
@@ -4183,7 +4203,10 @@ function startRecTimer() {
   recTimerIv = setInterval(() => {
     const elapsed = Date.now() - recStartedAt;
     if (t) t.textContent = fmtRecTime(elapsed);
-    if (elapsed >= REC_MAX_MS && mediaRec && mediaRec.state === "recording") mediaRec.stop();
+    if (elapsed >= REC_MAX_MS && mediaRec && mediaRec.state === "recording") {
+      try { if (typeof mediaRec.requestData === "function") mediaRec.requestData(); } catch (e) {}
+      mediaRec.stop();
+    }
   }, 250);
 }
 function stopRecTimer() { clearInterval(recTimerIv); recTimerIv = null; }
@@ -4201,95 +4224,156 @@ function animateRecWave() {
   recMeterRaf = requestAnimationFrame(animateRecWave);
 }
 async function toggleRec() {
-  if (recState === "recording") { if (mediaRec && mediaRec.state === "recording") mediaRec.stop(); return; }
-  if (recState === "preview") return; // önce gönder/sil/yeniden kaydet seçilmeli
+  if (recSending) return;
+  if (recState === "recording") {
+    if (mediaRec && mediaRec.state === "recording") {
+      setRecStatus("Kayıt hazırlanıyor...");
+      try { if (typeof mediaRec.requestData === "function") mediaRec.requestData(); } catch (e) {}
+      mediaRec.stop();
+    }
+    return;
+  }
+  if (recState === "preview" || recStarting) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-    say(!window.isSecureContext ? describeMicError({ name: "SecurityError" }) : "Bu tarayıcı veya WebView ses kaydını desteklemiyor.");
+    setRecStatus(!window.isSecureContext ? describeMicError({ name: "SecurityError" }) : "Bu tarayıcı veya WebView ses kaydını desteklemiyor.");
     return;
   }
-  stopRecStream();
-  const permCheck = await ensureMicPermissionState();
-  if (!permCheck.ok) { say(permCheck.reason); return; }
+  recStarting = true;
+  setRecStatus("");
+  renderRecUI();
   try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-  } catch (e) {
-    say(describeMicError(e));
-    return;
-  }
-  chunks = [];
-  const mime = pickAudioMime();
-  try {
-    mediaRec = mime ? new MediaRecorder(micStream, { mimeType: mime }) : new MediaRecorder(micStream);
-  } catch (e) {
-    try { mediaRec = new MediaRecorder(micStream); }
-    catch (err) { stopRecStream(); say("Ses kaydedici başlatılamadı."); return; }
-  }
-  const actualMime = mediaRec.mimeType || mime || "audio/webm";
-  mediaRec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-  mediaRec.onerror = () => {
-    stopRecStream(); stopRecTimer();
-    recState = "idle"; renderRecUI();
-    say("Ses kaydı sırasında bir hata oluştu.");
-  };
-  mediaRec.onstop = () => {
     stopRecStream();
-    stopRecTimer();
-    if (!chunks.length) {
-      recState = "idle"; renderRecUI();
-      say("Ses kaydı boş görünüyor. Mikrofonunuzu kontrol edip tekrar deneyin.");
+    const permCheck = await ensureMicPermissionState();
+    if (!permCheck.ok) { setRecStatus(permCheck.reason); return; }
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    } catch (e) {
+      setRecStatus(describeMicError(e));
       return;
     }
-    recBlob = new Blob(chunks, { type: actualMime });
-    recState = "preview";
-    renderRecUI();
-  };
-  try {
-    const ctx = getSharedAudioCtx();
-    if (ctx) {
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
-      recSource = ctx.createMediaStreamSource(micStream);
-      recAnalyser = ctx.createAnalyser();
-      recAnalyser.fftSize = 128;
-      recSource.connect(recAnalyser);
+    chunks = [];
+    const mime = pickAudioMime();
+    try {
+      mediaRec = mime
+        ? new MediaRecorder(micStream, { mimeType: mime, audioBitsPerSecond: 48000 })
+        : new MediaRecorder(micStream, { audioBitsPerSecond: 48000 });
+    } catch (e) {
+      try { mediaRec = mime ? new MediaRecorder(micStream, { mimeType: mime }) : new MediaRecorder(micStream); }
+      catch (e2) {
+        try { mediaRec = new MediaRecorder(micStream); }
+        catch (err) { stopRecStream(); setRecStatus("Ses kaydedici başlatılamadı."); return; }
+      }
     }
-  } catch (e) {}
-  mediaRec.start(250);
-  recState = "recording";
-  renderRecUI();
-  startRecTimer();
-  if (!recMeterRaf) recMeterRaf = requestAnimationFrame(animateRecWave);
+    const rawMime = mediaRec.mimeType || mime || "audio/webm";
+    const actualMime = rawMime.replace(/^video\//i, "audio/") || "audio/webm";
+    mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    mediaRec.onerror = () => {
+      stopRecStream(); stopRecTimer();
+      recState = "idle"; renderRecUI();
+      setRecStatus("Ses kaydı sırasında bir hata oluştu.");
+    };
+    mediaRec.onstop = () => {
+      stopRecStream();
+      stopRecTimer();
+      const validChunks = chunks.filter(c => c && c.size > 0);
+      if (!validChunks.length) {
+        recState = "idle"; renderRecUI();
+        setRecStatus("Ses kaydı boş görünüyor. Mikrofonunuzu kontrol edip tekrar deneyin.");
+        return;
+      }
+      revokeRecPreview();
+      recBlob = new Blob(validChunks, { type: actualMime });
+      if (!recBlob || recBlob.size === 0) {
+        recBlob = null;
+        recState = "idle"; renderRecUI();
+        setRecStatus("Ses kaydı oluşturulamadı. Tekrar deneyin.");
+        return;
+      }
+      recDraftId = "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      recState = "preview";
+      setRecStatus("Kayıt hazır. Dinleyip “Gönder ➤” butonuna basabilirsiniz.");
+      renderRecUI();
+    };
+    try {
+      const ctx = getSharedAudioCtx();
+      if (ctx) {
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        recSource = ctx.createMediaStreamSource(micStream);
+        recAnalyser = ctx.createAnalyser();
+        recAnalyser.fftSize = 128;
+        recSource.connect(recAnalyser);
+      }
+    } catch (e) {}
+    mediaRec.start(250);
+    recState = "recording";
+    startRecTimer();
+    if (!recMeterRaf) recMeterRaf = requestAnimationFrame(animateRecWave);
+  } finally {
+    recStarting = false;
+    renderRecUI();
+  }
+}
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(typeof r.result === "string" ? r.result : "");
+    r.onerror = () => reject(new Error("READ_ERROR"));
+    r.onabort = () => reject(new Error("READ_ABORTED"));
+    r.readAsDataURL(blob);
+  });
 }
 async function sendRecording() {
-  if (recSending || !recBlob) return;
+  if (recSending || !recBlob || recBlob.size === 0) return;
+  const draftId = recDraftId;
+  if (draftId && sentRecDraftIds.has(draftId)) return;
+  if (!session || !me()) {
+    setRecStatus("Sesli mesaj göndermek için önce giriş yapın.");
+    return;
+  }
   recSending = true;
-  const preview = $("recPreview");
-  const sendBtn = preview && preview.querySelector(".rec-btn-send");
-  if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Gönderiliyor..."; }
-  const r = new FileReader();
-  r.onload = async () => {
-    if (r.result.length > LIMIT) {
-      say("Kayıt çok uzun. Daha kısa bir kayıt yapın.");
-      recSending = false;
-      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Gönder ➤"; }
+  setRecStatus("Sesli mesaj hazırlanıyor...");
+  renderRecUI();
+  try {
+    let dataUrl = await blobToDataUrl(recBlob);
+    if (!dataUrl) throw new Error("EMPTY_DATA");
+    const safeMime = (recBlob.type || "audio/webm").replace(/^video\//i, "audio/");
+    dataUrl = dataUrl.replace(/^data:(?:application\/octet-stream|video\/[^;,]+)?(;base64,)/i, "data:" + safeMime + "$1");
+    if (!/^data:audio\/[^;]+;base64,[A-Za-z0-9+/=]{8,}$/i.test(dataUrl)) {
+      const commaIdx = dataUrl.indexOf(",");
+      const b64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1).trim() : "";
+      if (!b64) throw new Error("EMPTY_DATA");
+      dataUrl = "data:" + safeMime + ";base64," + b64;
+    }
+    if (dataUrl.length > LIMIT) {
+      setRecStatus("Kayıt çok uzun (" + Math.round(dataUrl.length / 1024) + " KB). Daha kısa bir kayıt yapın.");
       return;
     }
-    try {
-      await add("messages", { kind: "voice", data: r.result });
-      heartBurst();
-      say("Sesli mesaj gönderildi ♡");
-      discardRecording();
-    } catch (e) {
-      say("Gönderilemedi. İnternet bağlantınızı kontrol edin.");
-      recSending = false;
-      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Gönder ➤"; }
+    setRecStatus("Sesli mesaj gönderiliyor...");
+    const saved = await add("messages", { kind: "voice", data: dataUrl });
+    if (!saved || !saved.id) throw new Error("NO_DOC_RETURNED");
+    if (draftId) sentRecDraftIds.add(draftId);
+    lastChatSig = "";
+    renderChat();
+    heartBurst();
+    discardRecording(true);
+    setRecStatus("Sesli mesaj gönderildi ♡");
+  } catch (e) {
+    const msg = (e && e.message) || "";
+    if (msg === "SESSION_EXPIRED" || msg === "NO_SESSION") {
+      setRecStatus("Oturum süresi doldu. Lütfen tekrar giriş yapın.");
+    } else if (msg === "READ_ERROR" || msg === "READ_ABORTED" || msg === "EMPTY_DATA") {
+      setRecStatus("Ses dosyası okunamadı. Tekrar kaydetmeyi deneyin.");
+    } else if (e && e.status === 400) {
+      setRecStatus("Ses dosyası boyutu sınırı aşıyor. Daha kısa bir kayıt deneyin.");
+    } else if (e && e.status === 403) {
+      setRecStatus("Gönderme izni alınamadı. Oturumu yenileyip tekrar deneyin.");
+    } else {
+      setRecStatus("Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.");
     }
-  };
-  r.onerror = () => {
-    say("Kayıt okunamadı. Tekrar deneyin.");
+  } finally {
     recSending = false;
-    if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Gönder ➤"; }
-  };
-  r.readAsDataURL(recBlob);
+    renderRecUI();
+  }
 }
 
 sections.journal = c => {
@@ -4665,6 +4749,7 @@ const ICON = {
 };
 const ASST_HELP = "Şunları yapabilirim:\n• mesaj gönder: metin\n• anı kaydet: başlık\n• günlüğe yaz: metin\n• hatırlatıcı ekle: metin\n• şarkı ekle: başlık | bağlantı\n• son sesli mesajı ona ilet\n• hava durumu\n• günü özetle\n• saat kaç, bugün hangi gün\n• hatırlatıcılar\nYazabilir ya da mikrofona basıp konuşabilirsin.";
 let asstListening = false, asstRec = null;
+let asstPhase = "idle"; // idle | listening | processing | thinking | speaking
 
 /* Shared WebAudio Analyser + Real Speech Lifecycle State */
 let sharedAudioCtx = null, hudMicStream = null, hudMicSource = null, hudAnalyser = null, hudFreqData = null;
@@ -4681,7 +4766,12 @@ function getSharedAudioCtx() {
 
 window.__onAndroidTts = function (speaking) {
   ttsSpeaking = !!speaking;
-  if (speaking) ttsBoundaryPulse = 0.85;
+  if (speaking) {
+    asstPhase = "speaking";
+    ttsBoundaryPulse = 0.85;
+  } else if (asstPhase === "speaking") {
+    asstPhase = asstListening ? "listening" : "idle";
+  }
   updateHudStateLabel();
 };
 window.__onAndroidRms = function (rmsdB) {
@@ -4693,8 +4783,10 @@ function updateHudStateLabel() {
   const st = $("vhStateText"), mb = $("vhMicBtn");
   if (mb) mb.classList.toggle("on", asstListening);
   if (!st) return;
-  if (asstListening) st.textContent = "Dinliyorum...";
-  else if (ttsSpeaking) st.textContent = "Konuşuyor...";
+  if (asstListening || asstPhase === "listening") st.textContent = "Dinliyorum...";
+  else if (asstPhase === "processing") st.textContent = "Çözümleniyor...";
+  else if (asstPhase === "thinking") st.textContent = "Düşünüyor...";
+  else if (ttsSpeaking || asstPhase === "speaking") st.textContent = "Konuşuyor...";
   else st.textContent = "Hazır";
 }
 
@@ -4989,6 +5081,37 @@ function toggleAsst() {
   }
 }
 let speechBroken = false, speechWorking = false, audioQ = [], audioPlaying = false;
+let cachedTrMaleVoice = null;
+function pickTurkishMaleVoice() {
+  if (!("speechSynthesis" in window) || !speechSynthesis.getVoices) return null;
+  const voices = speechSynthesis.getVoices() || [];
+  const trVoices = voices.filter(v => ((v.lang || "").toLowerCase().startsWith("tr")));
+  if (!trVoices.length) return null;
+  const femaleRe = /tr-tr-x-(?:cfs|efu|mfm|tmf)|(?:standard|wavenet)-[acd]\b|female|kadın|kadin|yelda|filiz|eda|seda|zeynep/i;
+  const maleRe = /tr-tr-x-(?:ama|tmc)|(?:standard|wavenet)-[be]\b|neural2-b|chirp3-hd-(?:charon|fenrir|orus|puck)|male|erkek|cem|tolga|kerem|ahmet|mehmet|emre/i;
+  let best = null, bestScore = -1;
+  for (const v of trVoices) {
+    const label = (v.name || "") + " " + (v.voiceURI || "");
+    if (femaleRe.test(label) || !maleRe.test(label)) continue;
+    let score = 100;
+    if (/google/i.test(label) || /tr-tr-x-/i.test(label)) score += 30;
+    if (v.localService) score += 20;
+    if (/tr[-_]TR/i.test(v.lang || "")) score += 10;
+    if (score > bestScore) { best = v; bestScore = score; }
+  }
+  cachedTrMaleVoice = best;
+  return best;
+}
+if ("speechSynthesis" in window) {
+  try {
+    pickTurkishMaleVoice();
+    if (speechSynthesis.addEventListener) {
+      speechSynthesis.addEventListener("voiceschanged", pickTurkishMaleVoice);
+    } else {
+      speechSynthesis.onvoiceschanged = pickTurkishMaleVoice;
+    }
+  } catch (e) {}
+}
 function splitSpeech(t) {
   const sentences = (t.match(/[^.!?]+[.!?]*/g) || [t]).map(x => x.trim()).filter(Boolean);
   const out = [];
@@ -5004,6 +5127,7 @@ function stopAllAssistantSpeech() {
   audioQ = [];
   audioPlaying = false;
   ttsSpeaking = false;
+  if (asstPhase === "speaking") asstPhase = asstListening ? "listening" : "idle";
   if (window.AndroidBridge && window.AndroidBridge.stopSpeak) {
     try { window.AndroidBridge.stopSpeak(); } catch (e) {}
   }
@@ -5012,7 +5136,7 @@ function stopAllAssistantSpeech() {
 }
 function playFallback(t) {
   if (window.AndroidBridge && window.AndroidBridge.speak) {
-    ttsSpeaking = true; updateHudStateLabel();
+    asstPhase = "speaking"; ttsSpeaking = true; updateHudStateLabel();
     window.AndroidBridge.speak(t);
     return;
   }
@@ -5023,41 +5147,59 @@ function playNextAudio() {
   if (!audioQ.length) {
     audioPlaying = false;
     ttsSpeaking = false;
+    if (asstPhase === "speaking") asstPhase = asstListening ? "listening" : "idle";
     updateHudStateLabel();
     return;
   }
   audioPlaying = true;
   ttsSpeaking = true;
+  asstPhase = "speaking";
   updateHudStateLabel();
   const chunk = audioQ.shift();
   const a = new Audio("https://translate.google.com/translate_tts?ie=UTF-8&tl=tr&client=tw-ob&q=" + encodeURIComponent(chunk));
-  a.onplaying = () => { ttsSpeaking = true; ttsBoundaryPulse = 0.85; updateHudStateLabel(); };
+  a.onplaying = () => { ttsSpeaking = true; asstPhase = "speaking"; ttsBoundaryPulse = 0.85; updateHudStateLabel(); };
   a.onended = playNextAudio;
   a.onerror = playNextAudio;
   const p = a.play();
   if (p && p.catch) p.catch(() => playNextAudio());
 }
 function speakText(t) {
-  if (!$("asstSpeak") || !$("asstSpeak").checked) return;
+  if (!$("asstSpeak") || !$("asstSpeak").checked) {
+    if (asstPhase === "thinking") { asstPhase = "idle"; updateHudStateLabel(); }
+    return;
+  }
+  if (asstListening) cleanupListeningHardware();
   if (window.AndroidBridge && window.AndroidBridge.speak) {
-    ttsSpeaking = true; updateHudStateLabel();
+    asstPhase = "speaking"; ttsSpeaking = true; updateHudStateLabel();
     window.AndroidBridge.speak(t);
     return;
   }
   if (speechBroken || !("speechSynthesis" in window)) { playFallback(t); return; }
   try {
+    speechSynthesis.cancel();
     speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(t);
     u.lang = "tr-TR";
-    let started = false;
-    u.onstart = () => { started = true; speechWorking = true; ttsSpeaking = true; ttsBoundaryPulse = 0.9; updateHudStateLabel(); };
+    const maleVoice = cachedTrMaleVoice || pickTurkishMaleVoice();
+    if (maleVoice) u.voice = maleVoice;
+    let started = false, ended = false;
+    const finishSpeech = () => {
+      if (ended) return;
+      ended = true;
+      ttsSpeaking = false;
+      if (asstPhase === "speaking") asstPhase = asstListening ? "listening" : "idle";
+      updateHudStateLabel();
+    };
+    u.onstart = () => { started = true; speechWorking = true; asstPhase = "speaking"; ttsSpeaking = true; ttsBoundaryPulse = 0.9; updateHudStateLabel(); };
     u.onboundary = () => { ttsBoundaryPulse = 0.95; };
-    u.onend = () => { ttsSpeaking = false; updateHudStateLabel(); };
-    u.onerror = () => { ttsSpeaking = false; updateHudStateLabel(); };
+    u.onend = finishSpeech;
+    u.onerror = finishSpeech;
+    asstPhase = "speaking"; ttsSpeaking = true; updateHudStateLabel();
     speechSynthesis.speak(u);
     setTimeout(() => {
-      if (started || speechWorking) return;
+      if (started || speechWorking || ended) return;
       speechBroken = true;
+      ended = true;
       try { speechSynthesis.cancel(); } catch (e) {}
       playFallback(t);
     }, 1500);
@@ -5065,6 +5207,7 @@ function speakText(t) {
 }
 function addLog(kind, text) {
   const box = $("asstLog");
+  if (!box) return;
   box.append(el("div", { class: "asstMsg " + kind, text: text }));
   box.scrollTop = box.scrollHeight;
 }
@@ -5077,15 +5220,104 @@ function botSay(t) {
   if (hudOpen) setHudReadout((ASST[me()] && ASST[me()].name) || "Asistan", t);
   speakText(t);
 }
+
+const asstHistory = [];
+let asstAiBusy = false;
+const pendingGeminiReqs = new Map();
+window.__onAndroidGemini = function (reqId, ok, payload) {
+  const entry = pendingGeminiReqs.get(reqId);
+  if (!entry) return;
+  pendingGeminiReqs.delete(reqId);
+  clearTimeout(entry.tm);
+  if (ok) entry.resolve(payload);
+  else entry.reject(new Error(payload || "GEMINI_ERROR"));
+};
+
+function pushAsstHistory(role, text) {
+  if (!text) return;
+  asstHistory.push({ role, text: String(text).slice(0, 1200) });
+  while (asstHistory.length > 10) asstHistory.shift();
+}
+
+async function askAssistantGemini(promptText) {
+  const cfg = ASST[me()] || { name: "J.A.R.V.I.S" };
+  const openCount = state.reminders ? state.reminders.filter(x => !x.done).length : 0;
+  const payload = {
+    persona: cfg.name,
+    user: me() || "Kullanıcı",
+    prompt: promptText,
+    history: asstHistory.slice(-8),
+    context: "Tarih: " + niceDate() + ", Saat: " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) +
+      ", Açık hatırlatıcı sayısı: " + openCount + ", Şehirler: Burak Bursa'da, Ayşe Ankara'da."
+  };
+
+  if (window.AndroidBridge && typeof window.AndroidBridge.askGemini === "function") {
+    return await new Promise((resolve, reject) => {
+      const reqId = "g_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      const tm = setTimeout(() => {
+        pendingGeminiReqs.delete(reqId);
+        reject(new Error("Yanıt zaman aşımına uğradı. Tekrar deneyin."));
+      }, 45000);
+      pendingGeminiReqs.set(reqId, { resolve, reject, tm });
+      try {
+        window.AndroidBridge.askGemini(reqId, JSON.stringify(payload));
+      } catch (err) {
+        clearTimeout(tm);
+        pendingGeminiReqs.delete(reqId);
+        reject(err);
+      }
+    });
+  }
+
+  if (typeof window.GEMINI_PROXY_URL === "string" && window.GEMINI_PROXY_URL) {
+    const r = await withTimeout(window.GEMINI_PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }, 30000);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.reply) throw new Error(j.error || "Yapay zekâ sunucusuna ulaşılamadı.");
+    return j.reply;
+  }
+
+  return "Gemini yapay zekâ yanıtları yalnızca güvenli arka uç üzerinden çalışır; API anahtarı HTML dosyasına konulamaz. Lütfen Android uygulamasından açın.";
+}
+
 async function sendAsst(overrideText) {
+  if (asstAiBusy) return;
   const inp = $("asstInput");
   const t = (typeof overrideText === "string" ? overrideText : (inp ? inp.value : "")).trim();
   if (!t) return;
   if (typeof overrideText !== "string" && inp) inp.value = "";
+  asstAiBusy = true;
+  asstPhase = "thinking";
+  updateHudStateLabel();
   userSay(t);
-  try { const r = await asstHandle(t); if (r) botSay(r); }
-  catch (e) { botSay("Bunu yapamadım. İnternet bağlantınızı kontrol edin."); }
+  if (hudOpen) setHudReadout("Düşünüyor...", "“" + t + "” için yanıt hazırlanıyor...");
+  try {
+    const r = await asstHandle(t);
+    if (r) {
+      pushAsstHistory("user", t);
+      pushAsstHistory("model", r);
+      botSay(r);
+    } else if (asstPhase === "thinking") {
+      asstPhase = "idle";
+      updateHudStateLabel();
+    }
+  } catch (e) {
+    const msg = (e && e.message && e.message.length < 180)
+      ? e.message
+      : "Şu anda yanıt alamadım. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+    botSay(msg);
+  } finally {
+    asstAiBusy = false;
+    if (asstPhase === "thinking") {
+      asstPhase = "idle";
+      updateHudStateLabel();
+    }
+  }
 }
+
 async function asstHandle(raw) {
   const t = raw.trim();
   const low = t.toLocaleLowerCase("tr");
@@ -5103,7 +5335,10 @@ async function asstHandle(raw) {
   }
   if (/^(yardım|neler yapabilirsin|ne yapabilirsin)/.test(low)) return ASST_HELP;
   if (/^günü özet|^özetle|^günümü özet/.test(low)) { await runSummary(); return null; }
-  if (/hava durumu|hava nasıl/.test(low)) { try { return await weatherText(WEATHER_LOC[me()]); } catch (e) { return "Hava durumunu şu an alamıyorum."; } }
+  if (/(hava durumu|hava nasıl)/.test(low) && !/(istanbul|izmir|antalya|adana|konya|trabzon|paris|londra|berlin)/i.test(low)) {
+    try { return await weatherText(WEATHER_LOC[me()] || WEATHER_LOC["Burak"]); }
+    catch (e) { return await askAssistantGemini(t); }
+  }
   m = t.match(/^(?:şarkı ekle|şarkı)\s*[:\-]?\s*(.+)$/i);
   if (m) {
     const link = (m[1].match(/https?:\/\/\S+/) || [])[0];
@@ -5112,9 +5347,8 @@ async function asstHandle(raw) {
     await add("songs", { title: title || "Şarkı", artist: "", link: link });
     return "Şarkıyı Şarkılarımız'a ekledim.";
   }
-  if (/saat kaç/.test(low)) return "Şu an saat " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) + ".";
-  if (/hangi gün|bugün ne gün|tarih/.test(low)) return "Bugün " + new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long", year: "numeric" }) + ".";
-  if (/^(merhaba|selam)/.test(low)) return "Merhaba " + me() + "! Ne yapmamı istersin?";
+  if (/^saat kaç/.test(low)) return "Şu an saat " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) + ".";
+  if (/^(?:bugün )?(?:hangi gün|bugün ne gün|tarih ne)/.test(low)) return "Bugün " + new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long", year: "numeric" }) + ".";
   if (/hatırlatıcılar|bugün ne yapacağım/.test(low)) {
     const open = state.reminders.filter(x => !x.done);
     return open.length ? "Bekleyenler:\n" + open.map(x => "• " + x.text).join("\n") : "Bekleyen hatırlatıcı yok.";
@@ -5133,71 +5367,110 @@ async function asstHandle(raw) {
     await add("messages", { kind: "voice", data: last.data });
     return "Son sesli mesajı ilettim.";
   }
-  if (/nasılsın|naber|iyi misin|iyimisin|n'aber|nasilsin/.test(low)) return me() === "Ayşe" ? "İyiyim, teşekkür ederim. Siz nasılsınız Ayşe hanım?" : "İyiyim, teşekkür ederim. Siz nasılsınız efendim?";
-  if (/^(iyiyim|ben de iyiyim|iyi)\b/.test(low)) return "Bunu duymak güzel. Size nasıl yardımcı olabilirim?";
-  if (/seni seviyorum|seviyorum seni/.test(low)) return me() === "Ayşe" ? "Bunu duymak çok güzel. Burak bey de sizi çok seviyor." : "Bunu duymak çok güzel efendim. Ayşe hanım da sizi çok seviyor.";
-  if (/teşekkür|sağ ol|eyvallah/.test(low)) return "Rica ederim.";
-  if (/kimsin|adın ne|adın nedir/.test(low)) return "Ben " + ASST[me()].name + ", sizin asistanınızım.";
-  if (/ne yapıyorsun|napıyorsun/.test(low)) return "Sizin için buradayım.";
-  if (/günaydın/.test(low)) return "Günaydın! Bugün nasılsınız?";
-  if (/iyi geceler/.test(low)) return "İyi geceler, tatlı rüyalar.";
-  if (/görüşürüz|hoşça kal/.test(low)) return "Görüşmek üzere.";
-  return "Bunu henüz anlayamadım. “yardım” yazarsan neler yapabileceğimi söylerim.";
+  return await askAssistantGemini(t);
 }
 
 let asstListenWatchdog = null;
+let activeListenId = 0, handledListenId = 0, lastHeardInterim = "";
+
 function setListeningUI(on) {
   asstListening = on;
+  if (on) asstPhase = "listening";
+  else if (asstPhase === "listening") asstPhase = "idle";
   const mic = $("asstMic");
   if (mic) mic.classList.toggle("on", on);
   applyAsstFor();
   updateHudStateLabel();
-  // Watchdog: whatever path turned listening on (native SpeechRecognition, Android
-  // bridge, or the WebAudio-only fallback), guarantee the UI never gets stuck showing
-  // "Dinliyorum..." forever if no onresult/onend/onerror ever arrives (this was the
-  // reported bug - some WebViews silently never fire those events).
   clearTimeout(asstListenWatchdog);
   if (on) {
+    const sid = activeListenId;
     asstListenWatchdog = setTimeout(() => {
-      if (!asstListening) return;
-      stopAssistantListening();
-      botSay("Seni duyamadım, tekrar dener misin? Alttaki kutudan yazarak da devam edebilirsin.");
+      if (!asstListening || activeListenId !== sid) return;
+      const pending = lastHeardInterim.trim();
+      if (pending && handledListenId !== sid) {
+        commitSpokenUtterance(sid, pending);
+      } else {
+        stopAssistantListening();
+        botSay("Seni duyamadım, tekrar dener misin? Alttaki kutudan yazarak da devam edebilirsin.");
+      }
     }, 16000);
   }
 }
 
-function stopAssistantListening() {
+function cleanupListeningHardware() {
+  clearTimeout(asstListenWatchdog);
   if (asstRec) {
-    try { asstRec.stop(); } catch (e) {}
+    try { asstRec.onresult = null; asstRec.onerror = null; asstRec.onend = null; asstRec.stop(); } catch (e) {}
     asstRec = null;
   }
   if (window.AndroidBridge && window.AndroidBridge.stopListen) {
     try { window.AndroidBridge.stopListen(); } catch (e) {}
   }
   stopHudMicAnalyser();
+  asstListening = false;
+  const mic = $("asstMic");
+  if (mic) mic.classList.remove("on");
+  applyAsstFor();
+}
+
+function commitSpokenUtterance(sid, rawText) {
+  const txt = (rawText || "").trim();
+  if (!txt || handledListenId === sid) return false;
+  handledListenId = sid;
+  lastHeardInterim = "";
+  cleanupListeningHardware();
+  asstPhase = "thinking";
+  updateHudStateLabel();
+  sendAsst(txt);
+  return true;
+}
+
+function stopAssistantListening() {
+  activeListenId++;
+  lastHeardInterim = "";
+  cleanupListeningHardware();
   setListeningUI(false);
 }
 
 window.__onAndroidSpeech = function (ev, payload) {
+  const sid = activeListenId;
   if (ev === "ready") {
+    lastHeardInterim = "";
     setListeningUI(true);
     setHudReadout("Dinliyorum...", "Şimdi konuşabilirsiniz...");
   } else if (ev === "partial") {
-    if (hudOpen) setHudReadout("Algılanıyor...", payload);
-  } else if (ev === "processing") {
-    if (hudOpen) $("vhStateText").textContent = "İşleniyor...";
-  } else if (ev === "result") {
-    setListeningUI(false);
     if (payload && payload.trim()) {
-      sendAsst(payload.trim());
+      lastHeardInterim = payload.trim();
+      if (hudOpen) setHudReadout("Algılanıyor...", lastHeardInterim);
+    }
+  } else if (ev === "processing") {
+    asstListening = false;
+    asstPhase = "processing";
+    updateHudStateLabel();
+    if (hudOpen) setHudReadout("Çözümleniyor...", lastHeardInterim || "Konuşmanız yazıya çevriliyor...");
+  } else if (ev === "result") {
+    const finalTxt = (payload && payload.trim()) ? payload.trim() : lastHeardInterim.trim();
+    if (finalTxt) {
+      commitSpokenUtterance(sid, finalTxt);
     } else {
+      cleanupListeningHardware();
+      asstPhase = "idle";
+      updateHudStateLabel();
       botSay("Sesi duyamadım, tekrar dener misin?");
     }
   } else if (ev === "unavailable") {
-    setListeningUI(false);
+    cleanupListeningHardware();
+    asstPhase = "idle";
+    updateHudStateLabel();
     botSay("Bu cihazda Android konuşma tanıma servisi etkin değil. Alttaki kutudan yazarak devam edebilirsin.");
   } else if (ev === "error") {
-    setListeningUI(false);
+    if ((payload === "no_match" || payload === "timeout") && lastHeardInterim.trim()) {
+      commitSpokenUtterance(sid, lastHeardInterim.trim());
+      return;
+    }
+    cleanupListeningHardware();
+    asstPhase = "idle";
+    updateHudStateLabel();
     if (payload === "denied") {
       showMicModal("denied");
       botSay("Mikrofon izni verilmedi. Uygulama ayarlarından mikrofon iznini açıp tekrar deneyin.");
@@ -5212,22 +5485,30 @@ window.__onAndroidSpeech = function (ev, payload) {
 };
 
 async function startAssistantListening() {
+  if (asstAiBusy || asstPhase === "thinking" || asstPhase === "processing") return;
   stopAllAssistantSpeech();
+  cleanupListeningHardware();
+  const sid = ++activeListenId;
+  handledListenId = 0;
+  lastHeardInterim = "";
+
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  // Mikrofon izni (gerekirse açık uyarı penceresi + gerçek izin isteği) her yoldan önce
-  const bridgeOnly = !SR && window.AndroidBridge && window.AndroidBridge.startListen;
-  const mic = await requestMicAccess({ probe: !bridgeOnly });
-  if (!mic.ok) { if (mic.reason) botSay(mic.reason); return; }
+  const hasNativeSpeech = !!(window.AndroidBridge && window.AndroidBridge.startListen);
+  const mic = await requestMicAccess({ probe: !hasNativeSpeech });
+  if (!mic.ok || activeListenId !== sid) {
+    if (mic && mic.reason && activeListenId === sid) botSay(mic.reason);
+    return;
+  }
 
   // Path 1: Native Android SpeechRecognizer inside Android APK WebView
-  if (!SR && window.AndroidBridge && window.AndroidBridge.startListen) {
+  if (hasNativeSpeech) {
     setListeningUI(true);
     setHudReadout("Başlatılıyor...", "Mikrofon hazırlanıyor...");
     window.AndroidBridge.startListen();
     return;
   }
 
-  // Path 2: Standard browser Web Speech API + real WebAudio AnalyserNode mic visualization
+  // Path 2: Standard browser without SpeechRecognition
   if (!SR) {
     await startHudMicAnalyser();
     if (hudMicStream) {
@@ -5239,33 +5520,67 @@ async function startAssistantListening() {
     return;
   }
 
-  await startHudMicAnalyser();
-  asstRec = new SR();
-  asstRec.lang = "tr-TR";
-  asstRec.interimResults = true;
-  asstRec.maxAlternatives = 1;
-  asstRec.onresult = e => {
-    const res = e.results[e.results.length - 1];
-    const txt = res && res[0] ? res[0].transcript : "";
-    if (res && res.isFinal) {
-      stopAssistantListening();
-      if (txt.trim()) sendAsst(txt.trim());
-    } else if (txt && hudOpen) {
-      setHudReadout("Algılanıyor...", txt);
+  // Path 3: Web Speech API — on Android, do NOT capture parallel getUserMedia stream because it steals AudioRecord hardware from SpeechRecognition
+  if (!/Android/i.test(navigator.userAgent)) {
+    await startHudMicAnalyser();
+  }
+  if (activeListenId !== sid) return;
+
+  const rec = new SR();
+  asstRec = rec;
+  rec.lang = "tr-TR";
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+
+  rec.onresult = e => {
+    if (activeListenId !== sid || handledListenId === sid) return;
+    let finalStr = "", interimStr = "";
+    for (let i = 0; i < e.results.length; i++) {
+      const res = e.results[i];
+      const seg = (res && res[0] && res[0].transcript) ? res[0].transcript : "";
+      if (res && res.isFinal) finalStr += seg + " ";
+      else interimStr += seg + " ";
+    }
+    const combined = (finalStr + interimStr).trim();
+    if (combined) {
+      lastHeardInterim = combined;
+      if (hudOpen) setHudReadout("Algılanıyor...", combined);
+    }
+    if (finalStr.trim()) {
+      commitSpokenUtterance(sid, finalStr.trim());
     }
   };
-  asstRec.onerror = ev => {
-    stopAssistantListening();
-    if (ev && ev.error === "not-allowed") { showMicModal("denied"); botSay("Mikrofon izni verilmedi. Tarayıcı/uygulama ayarlarından izin verin."); }
+  rec.onerror = ev => {
+    if (activeListenId !== sid || handledListenId === sid) return;
+    const err = ev && ev.error;
+    if ((err === "no-speech" || err === "aborted") && lastHeardInterim.trim()) {
+      commitSpokenUtterance(sid, lastHeardInterim.trim());
+      return;
+    }
+    cleanupListeningHardware();
+    asstPhase = "idle";
+    updateHudStateLabel();
+    if (err === "not-allowed") { showMicModal("denied"); botSay("Mikrofon izni verilmedi. Tarayıcı/uygulama ayarlarından izin verin."); }
+    else if (err === "network") botSay("Konuşma tanıma için internet bağlantısı gerekiyor.");
+    else if (err === "no-speech") setHudReadout("Anlaşılamadı", "Ses algılanamadı. Mikrofona dokunup tekrar konuşun.");
     else botSay("Sesi anlayamadım, tekrar dener misin?");
   };
-  asstRec.onend = () => {
-    stopHudMicAnalyser();
-    setListeningUI(false);
+  rec.onend = () => {
+    if (activeListenId !== sid || handledListenId === sid) return;
+    if (lastHeardInterim.trim()) {
+      commitSpokenUtterance(sid, lastHeardInterim.trim());
+      return;
+    }
+    cleanupListeningHardware();
+    asstPhase = "idle";
+    updateHudStateLabel();
+    if (hudOpen) setHudReadout("Hazır", "Konuşmak için mikrofona dokun.");
   };
+
   setListeningUI(true);
   setHudReadout("Dinliyorum...", "Şimdi konuşabilirsiniz...");
-  try { asstRec.start(); } catch (e) { stopAssistantListening(); }
+  try { rec.start(); } catch (e) { stopAssistantListening(); }
 }
 
 function toggleMic(originBtn) {
@@ -5273,8 +5588,16 @@ function toggleMic(originBtn) {
     openVoiceHud(originBtn, true);
     return;
   }
-  if (asstListening) stopAssistantListening();
-  else startAssistantListening();
+  if (asstListening) {
+    const pending = lastHeardInterim.trim();
+    if (pending && handledListenId !== activeListenId) {
+      commitSpokenUtterance(activeListenId, pending);
+    } else {
+      stopAssistantListening();
+    }
+  } else {
+    startAssistantListening();
+  }
 }
 
 $("vhBack").onclick = closeVoiceHud;
