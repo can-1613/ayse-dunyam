@@ -3691,7 +3691,7 @@ function renderHome() {
     ));
     frag.appendChild(makeNotifCard(
       PIN_PLANE_SVG,
-      "Apek almaya gidiyorum aşkım ♡",
+      "Eppek almaya gidiyorum aşkım ♡",
       "Ankara'dan bildirildi",
       "22:40",
       () => { ensureWorldScreen(); setNavActive("nav-heart"); toggleSection("messages"); }
@@ -3703,7 +3703,7 @@ function renderHome() {
   const qm = $("quickMsg");
   if (qm) {
     qm.innerHTML = "";
-    const quick = me() === "Ayşe" ? "Apek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
+    const quick = me() === "Ayşe" ? "Eppek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
     qm.append(el("button", { class: "chip", text: "♡ " + quick, on: { click: () => sendQuick(quick) } }));
     if (lastMsg) {
       const previewTxt = lastMsg.kind === "voice" ? "🎙️ Sesli mesaj" : (lastMsg.text || "");
