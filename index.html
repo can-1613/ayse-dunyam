@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#05030b">
 <title>Takvim ve Saat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1241,6 +1242,270 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 .mic-acts{display:flex;flex-direction:column;gap:8px}
 .mic-acts button{width:100%}
 
+/* ---- Şarkılarımız: Inline Plak Oynatıcı & Katalog Arama ---- */
+.vn-wrap{display:flex;flex-direction:column;gap:12px}
+.vn-subnote{font-size:12px;color:#d6bedc;line-height:1.45;margin:-4px 0 2px}
+.vn-search-row{display:flex;gap:8px;align-items:center}
+.vn-search-box{position:relative;flex:1;min-width:0}
+.vn-search-box input{
+  width:100%;margin:0;padding:11px 36px 11px 14px;border-radius:14px;font-size:13.5px;
+  background:rgba(10,7,18,.9);border:1px solid rgba(255,114,214,.26);color:#fff5fc;
+}
+.vn-search-box input:focus{border-color:var(--accent)}
+.vn-clear-btn{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;min-width:28px;min-height:28px;padding:0;border-radius:50%;
+  background:rgba(255,255,255,.08);color:#ebd4eb;font-size:13px;line-height:1;box-shadow:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.vn-clear-btn.hidden{display:none}
+.vn-search-btn{
+  flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:14px;font-size:13px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+  box-shadow:0 6px 16px rgba(255,72,196,.24);
+}
+.vn-search-res{
+  display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:18px;
+  background:rgba(14,8,26,.88);border:1px solid rgba(168,102,255,.26);
+}
+.vn-search-res.hidden{display:none}
+.vn-res-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:#e5c8e8;padding:0 2px 4px}
+.vn-res-close{
+  padding:4px 9px;border-radius:10px;font-size:11px;min-height:28px;
+  background:rgba(255,255,255,.07);color:#ebd4eb;box-shadow:none;
+}
+
+/* Inline Vinyl Turntable Stage */
+.vn-stage{
+  overflow:hidden;border-radius:22px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,rgba(255,72,196,.13),transparent 62%),
+    radial-gradient(ellipse 75% 55% at 85% 95%,rgba(159,107,255,.12),transparent 65%),
+    linear-gradient(162deg,rgba(26,14,44,.95),rgba(9,5,18,.98));
+  border:1px solid rgba(255,114,214,.34);
+  box-shadow:0 14px 32px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,220,248,.16);
+  padding:14px;display:flex;flex-direction:column;gap:12px;
+  animation:vnReveal .28s cubic-bezier(.22,1,.36,1);
+}
+.vn-stage.hidden{display:none}
+@keyframes vnReveal{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.vn-stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vn-mode-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;color:#ffd7f2;letter-spacing:.2px;
+  background:rgba(255,72,196,.14);border:1px solid rgba(255,114,214,.32);
+  max-width:calc(100% - 42px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vn-mode-dot{width:6px;height:6px;border-radius:50%;background:#ff66d4;flex:0 0 6px}
+.vn-stage.playing .vn-mode-dot{box-shadow:0 0 8px #ff66d4}
+.vn-min-btn{
+  width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:10px;
+  background:rgba(255,255,255,.07);color:#f3dcf2;border:1px solid rgba(255,255,255,.14);
+  font-size:14px;box-shadow:none;display:flex;align-items:center;justify-content:center;
+}
+
+.vn-deck{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding:6px 0 2px;min-height:208px;
+}
+.vn-platter{
+  position:relative;width:196px;height:196px;border-radius:50%;padding:4px;
+  background:radial-gradient(circle,rgba(255,114,214,.16),rgba(18,10,34,.92) 72%);
+  border:1px solid rgba(255,114,214,.28);
+  box-shadow:0 12px 28px rgba(0,0,0,.62),0 0 22px rgba(255,72,196,.14);
+}
+.vn-disc{
+  position:relative;width:100%;height:100%;border-radius:50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      #14121b 0px,
+      #14121b 2px,
+      #09080d 2.5px,
+      #09080d 4.2px
+    );
+  box-shadow:inset 0 0 18px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;
+  will-change:transform;
+  animation:vnSpin 6s linear infinite;
+  animation-play-state:paused;
+}
+.vn-disc.spinning{animation-play-state:running}
+@keyframes vnSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vn-disc{animation:none}}
+.vn-sheen{
+  position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(
+    from 35deg,
+    rgba(255,255,255,.09) 0deg,
+    transparent 34deg,
+    transparent 165deg,
+    rgba(255,130,220,.08) 198deg,
+    transparent 232deg,
+    transparent 360deg
+  );
+}
+.vn-label{
+  position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(255,180,235,.48);
+  background:radial-gradient(circle at 35% 30%,#3d1d5c,#140b24);
+  box-shadow:0 0 0 4px rgba(10,6,18,.88),0 2px 10px rgba(0,0,0,.65);
+  display:flex;align-items:center;justify-content:center;
+}
+.vn-label img{width:100%;height:100%;object-fit:cover;display:block}
+.vn-label-fb{font-size:24px;color:#ff84e0}
+.vn-spindle{
+  position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0fa,#b784b8 55%,#392248);
+  border:1.5px solid rgba(10,6,18,.92);box-shadow:0 1px 4px rgba(0,0,0,.7);z-index:2;
+}
+.vn-arm{
+  position:absolute;top:10px;right:calc(50% - 118px);width:54px;height:112px;
+  pointer-events:none;transform-origin:38px 16px;
+  transform:rotate(-26deg);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.vn-arm.on{transform:rotate(-4deg)}
+@media (max-width:360px){
+  .vn-platter{width:172px;height:172px}
+  .vn-label{width:68px;height:68px}
+  .vn-arm{right:calc(50% - 104px)}
+}
+
+.vn-now-meta{text-align:center;min-width:0}
+.vn-now-title{font-size:16.5px;font-weight:800;color:#fff7fc;line-height:1.25;word-break:break-word}
+.vn-now-artist{font-size:13px;color:#dbb9e2;margin-top:2px}
+.vn-now-note{font-size:11px;color:#b99ec4;margin-top:5px;line-height:1.35}
+
+.vn-controls{display:flex;flex-direction:column;gap:10px}
+.vn-progress-wrap{display:flex;flex-direction:column;gap:4px}
+.vn-range{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;padding:0;margin:4px 0;border:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent) var(--vn-pct,0%),rgba(255,255,255,.16) var(--vn-pct,0%));
+  outline:none;cursor:pointer;
+}
+.vn-range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+  background:#fff4fb;border:2px solid var(--accent);box-shadow:0 0 8px rgba(255,72,196,.55);
+}
+.vn-range::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;
+  background:#fff4fb;border:2px solid var(--accent);box-shadow:0 0 8px rgba(255,72,196,.55);
+}
+.vn-times{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11px;color:#d6bedf}
+
+.vn-transport{display:flex;align-items:center;justify-content:center;gap:14px}
+.vn-ctl-btn{
+  width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;
+  background:rgba(255,255,255,.08);color:#fff2fa;border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;
+}
+.vn-ctl-main{
+  width:58px;height:58px;min-width:58px;min-height:58px;padding:0;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;
+  box-shadow:0 8px 22px rgba(255,72,196,.38),inset 0 1px 0 rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;
+}
+.vn-vol-row{display:flex;align-items:center;gap:10px;padding:2px 4px}
+.vn-vol-btn{
+  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:10px;
+  background:rgba(255,255,255,.07);color:#f3dcf2;border:1px solid rgba(255,255,255,.12);
+  box-shadow:none;display:flex;align-items:center;justify-content:center;
+}
+.vn-vol-slider{flex:1;min-width:0}
+.vn-vol-pct{font-family:"JetBrains Mono",monospace;font-size:11px;color:#d6bedf;min-width:34px;text-align:right}
+.vn-embed-slot{border-radius:14px;overflow:hidden}
+.vn-embed-slot.hidden{display:none}
+.vn-audio-err{
+  padding:8px 10px;border-radius:12px;font-size:12px;color:#ffd2e2;text-align:center;
+  background:rgba(192,48,79,.18);border:1px solid rgba(255,96,136,.32);
+}
+.vn-audio-err.hidden{display:none}
+
+/* Action Bar & Lists */
+.vn-actions{display:flex;flex-wrap:wrap;gap:8px}
+.vn-act-btn{
+  flex:1 1 140px;min-height:44px;padding:10px 12px;border-radius:14px;font-size:12.5px;font-weight:700;
+  background:rgba(255,255,255,.07);color:#f9e9fa;border:1px solid rgba(255,114,214,.28);
+  box-shadow:none;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+}
+.vn-act-btn.primary{
+  background:linear-gradient(135deg,rgba(255,72,196,.24),rgba(159,107,255,.24));
+  border-color:rgba(255,114,214,.46);
+}
+.vn-add-box{
+  padding:12px;border-radius:16px;background:rgba(14,8,26,.82);border:1px solid rgba(255,255,255,.12);
+  display:flex;flex-direction:column;gap:4px;
+}
+.vn-add-box.hidden{display:none}
+
+.vn-group-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12.5px;font-weight:800;letter-spacing:.35px;color:#f5cde8;margin:4px 2px 0;
+}
+.vn-list{display:flex;flex-direction:column;gap:7px}
+.vn-track{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;
+  background:linear-gradient(156deg,rgba(28,16,46,.84),rgba(12,7,22,.94));
+  border:1px solid rgba(255,255,255,.1);
+  transition:border-color .18s ease,background .18s ease;
+}
+.vn-track.active{
+  border-color:rgba(255,72,196,.58);
+  background:linear-gradient(156deg,rgba(48,20,66,.9),rgba(16,8,28,.96));
+  box-shadow:0 6px 18px rgba(255,72,196,.14);
+}
+.vn-thumb{
+  position:relative;width:46px;height:46px;min-width:46px;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 35% 30%,#381b56,#150b24);
+  border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;
+}
+.vn-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vn-thumb-fb{font-size:18px;color:#ff80da}
+.vn-track-main{flex:1;min-width:0;cursor:pointer;padding:2px 0}
+.vn-track-title{font-size:13.5px;font-weight:700;color:#fff6fc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vn-track-artist{font-size:11.5px;color:#cdb4d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.vn-track-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.vn-mini-btn{
+  min-width:38px;height:38px;min-height:38px;padding:0 10px;border-radius:11px;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.08);color:#fff2fa;border:1px solid rgba(255,255,255,.14);
+  box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.vn-mini-btn.play{
+  background:linear-gradient(135deg,rgba(255,72,196,.3),rgba(159,107,255,.32));
+  border-color:rgba(255,114,214,.42);
+}
+.vn-mini-btn.del{color:#ffb3cc;border-color:rgba(255,100,140,.28)}
+.vn-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.vn-eq i{display:block;width:2.5px;background:#ff74d9;border-radius:2px;height:4px}
+.vn-track.active.playing .vn-eq i:nth-child(1){animation:vnEq .7s ease-in-out infinite}
+.vn-track.active.playing .vn-eq i:nth-child(2){animation:vnEq .55s ease-in-out .15s infinite}
+.vn-track.active.playing .vn-eq i:nth-child(3){animation:vnEq .65s ease-in-out .3s infinite}
+@keyframes vnEq{0%,100%{height:4px}50%{height:12px}}
+@media (prefers-reduced-motion:reduce){.vn-track.active.playing .vn-eq i{animation:none;height:10px}}
+
+.vn-yt-frame{
+  width:100%;height:190px;border-radius:14px;overflow:hidden;
+  background:#080410;border:1px solid rgba(255,114,214,.28);
+}
+.vn-yt-frame iframe{width:100%;height:100%;border:0;display:block}
+.vn-lyrics-wrap{
+  border-top:1px solid rgba(255,255,255,.09);padding-top:10px;margin-top:2px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.vn-lyrics-wrap.hidden{display:none}
+.vn-lyrics-toggle{
+  width:100%;min-height:42px;padding:9px 12px;border-radius:13px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,114,214,.24);
+  color:#f8def4;font-size:12.5px;font-weight:700;box-shadow:none;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.vn-lyrics-body{
+  max-height:220px;overflow-y:auto;padding:10px 12px;border-radius:14px;
+  background:rgba(8,4,16,.76);border:1px solid rgba(255,255,255,.09);
+  font-size:12.5px;line-height:1.65;color:#f1ddf3;white-space:pre-wrap;word-break:break-word;
+}
+.vn-lyrics-body.hidden{display:none}
 
 </style>
 </head>
@@ -1995,6 +2260,7 @@ function stopSession() {
   lastHomeMsgSig = "";
   lastChatSig = "";
   lastListSigs = {};
+  if (typeof vnResetOnLogout === "function") vnResetOnLogout();
 }
 
 async function add(name, data) {
@@ -2215,6 +2481,7 @@ function navIdForSection(which) {
   return "nav-home";
 }
 function closeSection(skipNavReset) {
+  if (openSectionKey === "songs" && typeof vnOnLeaveSongs === "function") vnOnLeaveSongs();
   $("section").classList.add("hidden");
   openSectionKey = null;
   document.querySelectorAll(".tile").forEach(t => t.classList.remove("active"));
@@ -3889,6 +4156,7 @@ function renderHero() {
 /* ---------- Bölümler ---------- */
 const sections = {};
 function showSection(which) {
+  if (openSectionKey === "songs" && which !== "songs" && typeof vnOnLeaveSongs === "function") vnOnLeaveSongs();
   const box = $("section"), c = $("sectionContent");
   lastChatSig = "";
   lastListSigs = {};
@@ -4552,6 +4820,7 @@ async function saveTogether() {
 }
 
 function embedUrl(link) {
+  if (!link || typeof link !== "string") return null;
   let m = link.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]+)/);
   if (m) return `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
   m = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|music\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
@@ -4567,34 +4836,1493 @@ function songPlayer(link) {
     allow: "encrypted-media; picture-in-picture; clipboard-write",
     style: "border-radius:14px;margin-top:8px;border:0" });
 }
-sections.songs = c => {
-  c.append(
-    el("h2", { text: "🎵 Şarkılarımız" }),
-    el("div", { class: "note", text: "Şarkının Spotify veya YouTube bağlantısını yapıştırın; şarkı burada çalar." }),
-    el("input", { id: "songtitle", placeholder: "Şarkının adı" }),
-    el("input", { id: "songartist", placeholder: "Sanatçı" }),
-    el("input", { id: "songlink", placeholder: "Spotify veya YouTube bağlantısı" }),
-    el("button", { text: "Şarkıyı ekle", on: { click: saveSong } }),
-    el("div", { class: "status" }),
-    el("div", { id: "songlist" })
-  );
-  renderSongs();
+
+/* ---------- Şarkılarımız: Plak Oynatıcı, Katalog Arama ve Yerel Ses ---------- */
+const CURATED_SONGS = [
+  { uid: "cur-1", title: "Bir Tanem", artist: "Yaşar", source: "curated" },
+  { uid: "cur-2", title: "Âşık", artist: "Ebru Gündeş", source: "curated" },
+  { uid: "cur-3", title: "Sevdik Sevdalandık", artist: "Reyhan Karaca", source: "curated" },
+  { uid: "cur-4", title: "Bir Sana Yandım", artist: "Emre Fel", source: "curated" },
+  { uid: "cur-5", title: "Akşamüstü", artist: "Yalın", source: "curated" },
+  { uid: "cur-6", title: "Diğer Yarım", artist: "ATE", source: "curated" },
+  { uid: "cur-7", title: "Geceyi Anlatmış", artist: "Ozbi", source: "curated" },
+  { uid: "cur-8", title: "Uzaktan", artist: "Göksel", source: "curated" }
+];
+
+const VN_SVG = {
+  prev: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>',
+  next: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zm-1.5 6L6 18V6z"/></svg>',
+  play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>',
+  pause: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  volOn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  volOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+  arm: '<svg viewBox="0 0 54 112" width="54" height="112" aria-hidden="true"><circle cx="38" cy="16" r="10" fill="#2c1942" stroke="#f0a8de" stroke-width="1.6"/><circle cx="38" cy="16" r="4" fill="#ff74d9"/><path d="M38 22 L34 62 L21 90" fill="none" stroke="#e9d2f2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="87" width="11" height="15" rx="3" transform="rotate(24 18 94)" fill="#ff74d9" stroke="#fff4fb" stroke-width="1"/></svg>'
 };
+
+const vnMetaCache = new Map();
+const vnMetaInflight = new Map();
+const vnYtCache = new Map();
+const vnYtInflight = new Map();
+const vnLyricsCache = new Map();
+const vnLyricsInflight = new Map();
+const vnAndroidMusicPending = new Map();
+const vnLocalTracks = [];
+let vnSearchResults = [];
+let vnSearchQuery = "";
+let vnSearchLoading = false;
+let vnSearchErr = "";
+let vnAddOpen = false;
+let vnPrewarmStarted = false;
+let vnLyricsOpen = false;
+let vnYtApiPromise = null;
+let vnYtPlayer = null;
+let vnYtTickTimer = null;
+
+function vnLoadStore(key, targetMap) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    if (obj && typeof obj === "object") {
+      Object.keys(obj).forEach(k => targetMap.set(k, obj[k]));
+    }
+  } catch (e) {}
+}
+function vnSaveStore(key, sourceMap, maxEntries) {
+  try {
+    const entries = Array.from(sourceMap.entries()).slice(-(maxEntries || 80));
+    const obj = {};
+    entries.forEach(([k, v]) => { obj[k] = v; });
+    localStorage.setItem(key, JSON.stringify(obj));
+  } catch (e) {}
+}
+vnLoadStore("vn_meta_v2", vnMetaCache);
+vnLoadStore("vn_yt_v1", vnYtCache);
+vnLoadStore("vn_lyrics_v1", vnLyricsCache);
+
+window.__onAndroidMusicResolve = function(reqId, ok, jsonStr) {
+  const entry = vnAndroidMusicPending.get(reqId);
+  if (!entry) return;
+  vnAndroidMusicPending.delete(reqId);
+  clearTimeout(entry.timer);
+  if (!ok) { entry.resolve([]); return; }
+  try {
+    const parsed = JSON.parse(jsonStr || "[]");
+    entry.resolve(Array.isArray(parsed) ? parsed : []);
+  } catch (e) { entry.resolve([]); }
+};
+
+function vnResolveAndroidYt(title, artist) {
+  if (!window.AndroidBridge || typeof window.AndroidBridge.resolveTrackSources !== "function") {
+    return Promise.resolve([]);
+  }
+  const reqId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  return new Promise(resolve => {
+    const timer = setTimeout(() => {
+      vnAndroidMusicPending.delete(reqId);
+      resolve([]);
+    }, 15000);
+    vnAndroidMusicPending.set(reqId, { resolve: resolve, timer: timer });
+    try {
+      window.AndroidBridge.resolveTrackSources(reqId, String(title || ""), String(artist || ""));
+    } catch (e) {
+      vnAndroidMusicPending.delete(reqId);
+      clearTimeout(timer);
+      resolve([]);
+    }
+  });
+}
+
+function vnExtractYtId(link) {
+  if (!link || typeof link !== "string") return "";
+  const m = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|music\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
+function vnEnsureYtApi() {
+  if (window.YT && typeof window.YT.Player === "function") return Promise.resolve(window.YT);
+  if (vnYtApiPromise) return vnYtApiPromise;
+  vnYtApiPromise = new Promise((resolve, reject) => {
+    const prevReady = window.onYouTubeIframeAPIReady;
+    const tm = setTimeout(() => {
+      vnYtApiPromise = null;
+      reject(new Error("YT_API_TIMEOUT"));
+    }, 14000);
+    window.onYouTubeIframeAPIReady = function() {
+      clearTimeout(tm);
+      if (typeof prevReady === "function") {
+        try { prevReady(); } catch (e) {}
+      }
+      resolve(window.YT);
+    };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      s.async = true;
+      s.onerror = () => {
+        clearTimeout(tm);
+        vnYtApiPromise = null;
+        reject(new Error("YT_API_LOAD_FAILED"));
+      };
+      document.head.appendChild(s);
+    }
+  });
+  return vnYtApiPromise;
+}
+
+const vnAudio = new Audio();
+vnAudio.preload = "metadata";
+vnAudio.playsInline = true;
+try {
+  const savedVol = Number(localStorage.getItem("vn_vol"));
+  if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1) vnAudio.volume = savedVol;
+  else vnAudio.volume = 0.85;
+} catch (e) { vnAudio.volume = 0.85; }
+
+const vnState = {
+  track: null,
+  queue: [],
+  idx: -1,
+  playing: false,
+  loading: false,
+  seeking: false,
+  stageOpen: false,
+  err: "",
+  engine: "none", // "local" | "yt" | "spotify" | "none"
+  embedSrc: null,
+  ytCandidates: [],
+  ytCandIdx: 0,
+  ytVideoId: "",
+  playToken: 0,
+  lyricsText: "",
+  lyricsLoading: false,
+  lyricsErr: ""
+};
+
+function vnNorm(s) {
+  return String(s || "")
+    .replace(/İ/g, "i").replace(/I/g, "i").replace(/ı/g, "i")
+    .replace(/[Ââ]/g, "a").replace(/[Şş]/g, "s").replace(/[Ğğ]/g, "g")
+    .replace(/[Üü]/g, "u").replace(/[Öö]/g, "o").replace(/[Çç]/g, "c")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ").trim();
+}
+function vnUpgradeArt(u) {
+  return u ? u.replace(/\/\d+x\d+bb\./, "/600x600bb.") : "";
+}
+function vnFmtSec(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const s = Math.floor(sec), m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + (r < 10 ? "0" : "") + r;
+}
+function vnTrackKey(track) {
+  return track.uid || (vnNorm(track.title) + "|" + vnNorm(track.artist));
+}
+
+async function vnFetchItunes(term, limit, country) {
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    let url = "https://itunes.apple.com/search?media=music&entity=song&limit=" + (limit || 12) + "&term=" + encodeURIComponent(term);
+    if (country) url += "&country=" + encodeURIComponent(country);
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error("HTTP_" + res.status);
+    const data = await res.json();
+    return Array.isArray(data && data.results) ? data.results : [];
+  } finally {
+    clearTimeout(tm);
+  }
+}
+
+async function vnFetchCoverArtArchive(title, artist) {
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const qParts = [];
+    if (title) qParts.push('recording:"' + title.replace(/"/g, "") + '"');
+    if (artist) qParts.push('artist:"' + artist.replace(/"/g, "") + '"');
+    if (!qParts.length) return null;
+    const url = "https://musicbrainz.org/ws/2/recording/?query=" + encodeURIComponent(qParts.join(" AND ")) + "&fmt=json&limit=3";
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const rec = Array.isArray(j && j.recordings) ? j.recordings[0] : null;
+    if (!rec) return null;
+    const rel = Array.isArray(rec.releases) ? rec.releases[0] : null;
+    let artwork = "";
+    if (rel && rel.id) {
+      const caaUrl = "https://coverartarchive.org/release/" + rel.id + "/front-500";
+      try {
+        const chk = await fetch(caaUrl, { method: "HEAD", redirect: "follow", signal: ctrl.signal });
+        if (chk.ok) artwork = caaUrl;
+      } catch (e) {}
+    }
+    return {
+      artwork: artwork,
+      album: (rel && rel.title) || "",
+      durationMs: rec.length || 0,
+      link: ""
+    };
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(tm);
+  }
+}
+
+function vnPickBestMatch(results, title, artist) {
+  if (!results || !results.length) return null;
+  const nt = vnNorm(title), na = vnNorm(artist);
+  const ntTight = nt.replace(/\s+/g, "");
+  let best = null, bestScore = -1;
+  for (const r of results) {
+    const rt = vnNorm(r.trackName), ra = vnNorm(r.artistName);
+    const rtTight = rt.replace(/\s+/g, "");
+    let sc = r.artworkUrl100 ? 12 : 0;
+    if (na && (ra === na || ra.includes(na) || na.includes(ra))) sc += 30;
+    if (nt && (rt === nt || rtTight === ntTight)) sc += 35;
+    else if (nt && (rt.includes(nt) || rtTight.includes(ntTight))) sc += 18;
+    if (/remix|karaoke|enstrümantal|instrumental/i.test(r.trackName || "") && !/remix|karaoke/i.test(title || "")) sc -= 8;
+    if (sc > bestScore) { bestScore = sc; best = r; }
+  }
+  return best || results[0];
+}
+
+async function vnResolveMeta(track) {
+  const key = vnTrackKey(track);
+  const existing = vnMetaCache.get(key);
+  if (existing && existing.artwork && existing.durationMs) return existing;
+  if (track.artwork && track.album && track.durationMs) {
+    const fixed = { artwork: track.artwork, album: track.album, durationMs: track.durationMs, link: track.link || "" };
+    vnMetaCache.set(key, fixed);
+    return fixed;
+  }
+  if (vnMetaInflight.has(key)) return vnMetaInflight.get(key);
+
+  const p = (async () => {
+    try {
+      const q = [track.title, track.artist].filter(Boolean).join(" ").trim();
+      if (!q) return existing || null;
+      let res = await vnFetchItunes(q, 6, "TR").catch(() => []);
+      if (!res.length) res = await vnFetchItunes(q, 6, null).catch(() => []);
+      const hit = vnPickBestMatch(res, track.title, track.artist);
+      let meta = hit ? {
+        artwork: vnUpgradeArt(hit.artworkUrl100 || ""),
+        album: hit.collectionName || "",
+        durationMs: hit.trackTimeMillis || 0,
+        link: hit.trackViewUrl || ""
+      } : null;
+
+      if (!meta || !meta.artwork) {
+        const mb = await vnFetchCoverArtArchive(track.title, track.artist);
+        if (mb && (mb.artwork || mb.album || mb.durationMs)) {
+          meta = {
+            artwork: (meta && meta.artwork) || mb.artwork || "",
+            album: (meta && meta.album) || mb.album || "",
+            durationMs: (meta && meta.durationMs) || mb.durationMs || 0,
+            link: (meta && meta.link) || ""
+          };
+        }
+      }
+
+      if (meta) {
+        vnMetaCache.set(key, meta);
+        vnSaveStore("vn_meta_v2", vnMetaCache, 120);
+        vnPatchTrackRow(track.uid, meta);
+      }
+      return meta;
+    } catch (e) {
+      return existing || null;
+    } finally {
+      vnMetaInflight.delete(key);
+    }
+  })();
+  vnMetaInflight.set(key, p);
+  return p;
+}
+
+async function vnResolveYtCandidates(track) {
+  const directId = vnExtractYtId(track.link);
+  if (directId) {
+    return [{ id: directId, title: track.title || "", owner: track.artist || "", artwork: "https://i.ytimg.com/vi/" + directId + "/hqdefault.jpg" }];
+  }
+  const key = vnTrackKey(track);
+  if (vnYtCache.has(key)) return vnYtCache.get(key);
+  if (vnYtInflight.has(key)) return vnYtInflight.get(key);
+  const p = (async () => {
+    try {
+      const cands = await vnResolveAndroidYt(track.title, track.artist);
+      if (cands && cands.length) {
+        vnYtCache.set(key, cands);
+        vnSaveStore("vn_yt_v1", vnYtCache, 80);
+        const existingMeta = vnMetaCache.get(key);
+        if (!existingMeta || !existingMeta.artwork) {
+          const fallbackArt = cands[0].artwork || "";
+          if (fallbackArt) {
+            const merged = Object.assign({ album: "", durationMs: 0, link: "" }, existingMeta || {}, { artwork: fallbackArt });
+            vnMetaCache.set(key, merged);
+            vnSaveStore("vn_meta_v2", vnMetaCache, 120);
+            vnPatchTrackRow(track.uid, merged);
+          }
+        }
+      }
+      return cands || [];
+    } catch (e) {
+      return [];
+    } finally {
+      vnYtInflight.delete(key);
+    }
+  })();
+  vnYtInflight.set(key, p);
+  return p;
+}
+
+function vnTrackSubText(item, extra) {
+  const meta = vnMetaCache.get(vnTrackKey(item));
+  const artist = item.artist || (item.source === "local" ? "Cihazdaki Müzik" : "");
+  const album = item.album || (meta && meta.album) || "";
+  const durMs = item.durationMs || (meta && meta.durationMs) || (item.durationSec ? item.durationSec * 1000 : 0);
+  const durStr = durMs > 0 ? vnFmtSec(durMs / 1000) : "";
+  return [artist, album, durStr, extra].filter(Boolean).join(" · ") || "Müzik";
+}
+
+function vnPatchTrackRow(uid, meta) {
+  if (!uid || !meta) return;
+  document.querySelectorAll('.vn-track[data-vn-uid="' + CSS.escape(uid) + '"]').forEach(row => {
+    const box = row.querySelector(".vn-thumb");
+    if (box && meta.artwork && !box.querySelector("img")) {
+      box.innerHTML = "";
+      const img = el("img", { src: meta.artwork, alt: "", loading: "lazy" });
+      img.onerror = () => { box.innerHTML = '<span class="vn-thumb-fb">♪</span>'; };
+      box.appendChild(img);
+    }
+    const sub = row.querySelector(".vn-track-artist");
+    if (sub && row.dataset.vnArtist != null) {
+      const durStr = meta.durationMs ? vnFmtSec(meta.durationMs / 1000) : "";
+      const txt = [row.dataset.vnArtist, meta.album, durStr].filter(Boolean).join(" · ");
+      if (txt) sub.textContent = txt;
+    }
+  });
+  if (vnState.track && vnState.track.uid === uid) {
+    let changed = false;
+    if (meta.artwork && !vnState.track.artwork) { vnState.track.artwork = meta.artwork; changed = true; }
+    if (meta.album && !vnState.track.album) { vnState.track.album = meta.album; changed = true; }
+    if (meta.durationMs && !vnState.track.durationMs) { vnState.track.durationMs = meta.durationMs; changed = true; }
+    if (changed) vnSyncStageHeader();
+  }
+}
+
+function vnPrewarmCurated() {
+  if (vnPrewarmStarted) return;
+  vnPrewarmStarted = true;
+  let idx = 0;
+  async function worker() {
+    while (idx < CURATED_SONGS.length) {
+      const item = CURATED_SONGS[idx++];
+      await vnResolveMeta(item);
+    }
+  }
+  for (let i = 0; i < 3; i++) worker();
+}
+
+function vnSharedTracks() {
+  return (state.songs || []).slice().reverse().map(o => ({
+    uid: "sh-" + o.id,
+    docId: o.id,
+    title: o.title || "İsimsiz Şarkı",
+    artist: o.artist || "",
+    album: o.album || "",
+    durationMs: Number(o.durationMs) || 0,
+    link: o.link || "",
+    artwork: o.artwork || "",
+    source: o.link && embedUrl(o.link) && o.link.includes("spotify") ? "spotify" : "shared"
+  }));
+}
+
+function vnBuildDefaultQueue() {
+  return [...CURATED_SONGS, ...vnSharedTracks(), ...vnLocalTracks];
+}
+
+function vnModeLabel(track) {
+  if (!track) return "Pikap Hazır";
+  if (vnState.engine === "local" || track.source === "local") return "Yerel Ses Dosyası • Tam Sürüm";
+  if (vnState.engine === "spotify") return "Spotify Bağlantısı";
+  return "Tam Sürüm Çalma";
+}
+
+function vnDestroyYtPlayer() {
+  vnStopYtTicker();
+  if (vnYtPlayer) {
+    try { vnYtPlayer.destroy(); } catch (e) {}
+    vnYtPlayer = null;
+  }
+}
+
+function vnStartYtTicker() {
+  vnStopYtTicker();
+  vnYtTickTimer = setInterval(() => {
+    if (openSectionKey === "songs" && vnState.engine === "yt" && vnYtPlayer && !vnState.seeking) {
+      vnSyncProgress();
+    }
+  }, 400);
+}
+function vnStopYtTicker() {
+  if (vnYtTickTimer) {
+    clearInterval(vnYtTickTimer);
+    vnYtTickTimer = null;
+  }
+}
+
+async function vnLoadYtVideo(videoId, token) {
+  const slot = $("vnEmbedSlot");
+  if (!slot) return;
+  slot.classList.remove("hidden");
+  let host = $("vnYtHost");
+  if (!host) {
+    slot.innerHTML = "";
+    const wrap = el("div", { class: "vn-yt-frame" });
+    host = el("div", { id: "vnYtHost" });
+    wrap.appendChild(host);
+    slot.appendChild(wrap);
+  }
+
+  try {
+    const YT = await vnEnsureYtApi();
+    if (token !== vnState.playToken) return;
+    if (vnYtPlayer && $("vnYtHost")) {
+      const iframe = vnYtPlayer.getIframe && vnYtPlayer.getIframe();
+      if (iframe && iframe.isConnected && typeof vnYtPlayer.loadVideoById === "function") {
+        vnState.ytVideoId = videoId;
+        vnYtPlayer.loadVideoById(videoId);
+        return;
+      }
+    }
+    vnDestroyYtPlayer();
+    slot.innerHTML = "";
+    const wrap = el("div", { class: "vn-yt-frame" });
+    host = el("div", { id: "vnYtHost" });
+    wrap.appendChild(host);
+    slot.appendChild(wrap);
+    vnState.ytVideoId = videoId;
+    vnYtPlayer = new YT.Player("vnYtHost", {
+      width: "100%",
+      height: "190",
+      videoId: videoId,
+      host: "https://www.youtube.com",
+      playerVars: {
+        autoplay: 1,
+        controls: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        enablejsapi: 1,
+        origin: window.location.origin
+      },
+      events: {
+        onReady: ev => {
+          if (token !== vnState.playToken) return;
+          try {
+            const iframe = ev.target.getIframe();
+            if (iframe) iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            if (vnAudio.muted) ev.target.mute();
+            else ev.target.setVolume(Math.round((vnAudio.volume || 0.85) * 100));
+            ev.target.playVideo();
+          } catch (e) {}
+        },
+        onStateChange: ev => {
+          if (token !== vnState.playToken) return;
+          const st = ev.data;
+          if (st === YT.PlayerState.PLAYING) {
+            vnState.playing = true;
+            vnState.loading = false;
+            vnState.err = "";
+            vnStartYtTicker();
+            vnSyncProgress();
+            vnSyncPlaybackUI();
+          } else if (st === YT.PlayerState.PAUSED) {
+            vnState.playing = false;
+            vnStopYtTicker();
+            vnSyncPlaybackUI();
+          } else if (st === YT.PlayerState.BUFFERING) {
+            vnState.loading = true;
+            vnSyncPlaybackUI();
+          } else if (st === YT.PlayerState.ENDED) {
+            vnState.playing = false;
+            vnStopYtTicker();
+            vnStepTrack(1, true);
+          }
+        },
+        onError: () => {
+          if (token !== vnState.playToken) return;
+          vnState.ytCandIdx++;
+          if (vnState.ytCandIdx < vnState.ytCandidates.length) {
+            vnLoadYtVideo(vnState.ytCandidates[vnState.ytCandIdx].id, token);
+          } else {
+            vnState.playing = false;
+            vnState.loading = false;
+            vnStopYtTicker();
+            vnState.err = "Bu parça şu an oynatılamadı. İnternet bağlantınızı kontrol edin.";
+            vnSyncPlaybackUI();
+          }
+        }
+      }
+    });
+  } catch (e) {
+    if (token !== vnState.playToken) return;
+    vnState.playing = false;
+    vnState.loading = false;
+    vnState.err = "Oynatıcı yüklenemedi. İnternet bağlantınızı kontrol edin.";
+    vnSyncPlaybackUI();
+  }
+}
+
+function vnCleanLrc(txt) {
+  return String(txt || "").replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g, "").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+async function vnLoadLyrics(track) {
+  if (!track) return;
+  const key = vnTrackKey(track);
+  vnState.lyricsErr = "";
+  if (vnLyricsCache.has(key)) {
+    vnState.lyricsText = vnLyricsCache.get(key) || "";
+    vnState.lyricsLoading = false;
+    vnSyncLyricsUI();
+    return;
+  }
+  if (vnLyricsInflight.has(key)) return;
+  vnState.lyricsLoading = true;
+  vnState.lyricsText = "";
+  vnSyncLyricsUI();
+
+  const token = vnState.playToken;
+  const p = (async () => {
+    let found = "";
+    try {
+      const titles = [track.title];
+      const tight = track.title.replace(/\s+/g, "");
+      if (tight && tight !== track.title) titles.push(tight);
+
+      for (const tVariant of titles) {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 9000);
+        try {
+          const url = "https://lrclib.net/api/search?track_name=" + encodeURIComponent(tVariant) +
+            (track.artist ? "&artist_name=" + encodeURIComponent(track.artist) : "");
+          const r = await fetch(url, { signal: ctrl.signal });
+          if (r.ok) {
+            const list = await r.json();
+            if (Array.isArray(list) && list.length) {
+              const hit = list.find(x => x.plainLyrics) || list.find(x => x.syncedLyrics);
+              if (hit) found = (hit.plainLyrics || vnCleanLrc(hit.syncedLyrics)).trim();
+            }
+          }
+        } finally { clearTimeout(tm); }
+        if (found) break;
+      }
+
+      if (!found && track.artist && track.title) {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 8000);
+        try {
+          const r = await fetch("https://api.lyrics.ovh/v1/" + encodeURIComponent(track.artist) + "/" + encodeURIComponent(track.title), { signal: ctrl.signal });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.lyrics) found = String(j.lyrics).trim();
+          }
+        } finally { clearTimeout(tm); }
+      }
+
+      if (found) {
+        vnLyricsCache.set(key, found);
+        vnSaveStore("vn_lyrics_v1", vnLyricsCache, 40);
+      }
+      if (vnState.track && vnTrackKey(vnState.track) === key && token === vnState.playToken) {
+        vnState.lyricsText = found;
+        vnState.lyricsErr = found ? "" : "Bu şarkı için söz bulunamadı.";
+      }
+    } catch (e) {
+      if (vnState.track && vnTrackKey(vnState.track) === key) {
+        vnState.lyricsErr = "Şarkı sözleri şu an yüklenemedi.";
+      }
+    } finally {
+      vnLyricsInflight.delete(key);
+      vnState.lyricsLoading = false;
+      if (openSectionKey === "songs") vnSyncLyricsUI();
+    }
+  })();
+  vnLyricsInflight.set(key, p);
+}
+
+function vnSyncLyricsUI() {
+  const wrap = $("vnLyricsWrap"), toggle = $("vnLyricsToggle"), body = $("vnLyricsBody");
+  if (!wrap || !toggle || !body) return;
+  if (!vnState.track) {
+    wrap.classList.add("hidden");
+    return;
+  }
+  wrap.classList.remove("hidden");
+  toggle.querySelector(".vn-lyr-ico").textContent = vnLyricsOpen ? "▴" : "▾";
+  body.classList.toggle("hidden", !vnLyricsOpen);
+  if (!vnLyricsOpen) return;
+  if (vnState.lyricsLoading) body.textContent = "Şarkı sözleri aranıyor...";
+  else if (vnState.lyricsText) body.textContent = vnState.lyricsText;
+  else body.textContent = vnState.lyricsErr || "Bu şarkı için söz bulunamadı.";
+}
+
+function vnSyncPlaybackUI() {
+  const isSpotify = vnState.engine === "spotify";
+  const active = !!(vnState.playing && !vnState.loading && !isSpotify);
+  const spinAllowed = active && !document.hidden;
+  const stage = $("vnStage");
+  if (stage) stage.classList.toggle("playing", active);
+  const disc = $("vnDisc"), arm = $("vnArm");
+  if (disc) disc.classList.toggle("spinning", spinAllowed);
+  if (arm) arm.classList.toggle("on", active);
+  const playBtn = $("vnPlayBtn");
+  if (playBtn) {
+    playBtn.innerHTML = vnState.loading ? "···" : (vnState.playing ? VN_SVG.pause : VN_SVG.play);
+    playBtn.setAttribute("aria-label", vnState.playing ? "Duraklat" : "Oynat");
+    playBtn.disabled = isSpotify;
+  }
+  const errEl = $("vnAudioErr");
+  if (errEl) {
+    errEl.textContent = vnState.err || "";
+    errEl.classList.toggle("hidden", !vnState.err);
+  }
+  const uid = vnState.track ? vnState.track.uid : "";
+  document.querySelectorAll(".vn-track[data-vn-uid]").forEach(row => {
+    const isThis = !!(uid && row.dataset.vnUid === uid);
+    const isRowPlaying = isThis && vnState.playing && !isSpotify;
+    row.classList.toggle("active", isThis);
+    row.classList.toggle("playing", isRowPlaying);
+    const btn = row.querySelector(".vn-mini-btn.play");
+    if (btn) {
+      if (isRowPlaying) {
+        if (!btn.querySelector(".vn-eq")) {
+          btn.innerHTML = '<span class="vn-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+        }
+      } else {
+        if (btn.querySelector(".vn-eq") || btn.textContent !== "▶") btn.textContent = "▶";
+      }
+    }
+  });
+}
+
+function vnSyncStageHeader() {
+  const stage = $("vnStage");
+  if (!stage) return;
+  if (!vnState.stageOpen || !vnState.track) {
+    stage.classList.add("hidden");
+    return;
+  }
+  stage.classList.remove("hidden");
+  const t = vnState.track;
+  const meta = vnMetaCache.get(vnTrackKey(t));
+  const badge = $("vnModeText");
+  if (badge) badge.textContent = vnModeLabel(t);
+  const titleEl = $("vnNowTitle"), artistEl = $("vnNowArtist"), noteEl = $("vnNowNote");
+  if (titleEl) titleEl.textContent = t.title || "Şarkı";
+  if (artistEl) artistEl.textContent = vnTrackSubText(t);
+  if (noteEl) {
+    if (t.source === "local") noteEl.textContent = "Cihazından seçilen dosya tam uzunlukta çalıyor.";
+    else if (vnState.engine === "spotify") noteEl.textContent = "Spotify oynatıcı üzerinden açıldı.";
+    else noteEl.textContent = "Şarkının tamamı plağa bağlı olarak oynatılıyor.";
+  }
+
+  const label = $("vnCoverBox");
+  if (label) {
+    const art = t.artwork || (meta && meta.artwork) || "";
+    if (art) {
+      let img = label.querySelector("img");
+      if (!img || img.src !== art) {
+        label.innerHTML = "";
+        img = el("img", { src: art, alt: "" });
+        img.onerror = () => { label.innerHTML = '<span class="vn-label-fb">♫</span>'; };
+        label.appendChild(img);
+      }
+    } else {
+      label.innerHTML = '<span class="vn-label-fb">♫</span>';
+    }
+  }
+
+  const deck = $("vnDeckBox"), progWrap = $("vnProgWrap"), transWrap = $("vnTransRow"), volWrap = $("vnVolRow"), embSlot = $("vnEmbedSlot");
+  const isSpotify = vnState.engine === "spotify";
+  const isYt = vnState.engine === "yt";
+  if (deck) deck.classList.toggle("hidden", isSpotify);
+  if (progWrap) progWrap.classList.toggle("hidden", isSpotify);
+  if (volWrap) volWrap.classList.toggle("hidden", isSpotify);
+
+  if (embSlot) {
+    if (isSpotify) {
+      embSlot.innerHTML = "";
+      embSlot.classList.remove("hidden");
+      embSlot.appendChild(songPlayer(t.link));
+    } else if (isYt) {
+      embSlot.classList.remove("hidden");
+    } else {
+      embSlot.innerHTML = "";
+      embSlot.classList.add("hidden");
+    }
+  }
+
+  const prevBtn = $("vnPrevBtn"), nextBtn = $("vnNextBtn");
+  if (prevBtn) prevBtn.disabled = vnState.queue.length < 2;
+  if (nextBtn) nextBtn.disabled = vnState.queue.length < 2;
+  if (transWrap) transWrap.classList.remove("hidden");
+
+  vnSyncProgress();
+  vnSyncVolumeUI();
+  vnSyncPlaybackUI();
+  vnSyncLyricsUI();
+}
+
+function vnCurrentTiming() {
+  if (vnState.engine === "yt" && vnYtPlayer && typeof vnYtPlayer.getDuration === "function") {
+    const dYt = Number(vnYtPlayer.getDuration()) || 0;
+    const cYt = Number(vnYtPlayer.getCurrentTime()) || 0;
+    const meta = vnState.track ? vnMetaCache.get(vnTrackKey(vnState.track)) : null;
+    const fallbackD = (vnState.track && vnState.track.durationMs) || (meta && meta.durationMs) || 0;
+    return { dur: dYt > 0 ? dYt : (fallbackD / 1000), cur: cYt };
+  }
+  const d = Number.isFinite(vnAudio.duration) && vnAudio.duration > 0 ? vnAudio.duration : 0;
+  const c = Number.isFinite(vnAudio.currentTime) && vnAudio.currentTime >= 0 ? vnAudio.currentTime : 0;
+  return { dur: d, cur: c };
+}
+
+function vnSyncProgress() {
+  const seek = $("vnSeek"), curEl = $("vnCurTime"), durEl = $("vnDurTime");
+  if (!seek || !curEl || !durEl) return;
+  if (vnState.seeking) return;
+  const { dur, cur } = vnCurrentTiming();
+  const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+  seek.value = Math.round(pct * 10);
+  seek.style.setProperty("--vn-pct", pct.toFixed(1) + "%");
+  curEl.textContent = vnFmtSec(cur);
+  durEl.textContent = dur > 0 ? vnFmtSec(dur) : "0:00";
+}
+
+function vnSyncVolumeUI() {
+  const sl = $("vnVol"), btn = $("vnMuteBtn"), pctEl = $("vnVolPct");
+  const muted = vnAudio.muted || vnAudio.volume === 0;
+  const v = vnAudio.muted ? 0 : Math.round((vnAudio.volume || 0) * 100);
+  if (sl) {
+    sl.value = String(v);
+    sl.style.setProperty("--vn-pct", v + "%");
+  }
+  if (btn) {
+    btn.innerHTML = muted ? VN_SVG.volOff : VN_SVG.volOn;
+    btn.setAttribute("aria-label", muted ? "Sesi aç" : "Sesi kapat");
+  }
+  if (pctEl) pctEl.textContent = "%" + v;
+}
+
+async function vnPlayTrack(track, customQueue) {
+  if (!track) return;
+  if (vnState.track && vnState.track.uid === track.uid && !vnState.err && !vnState.loading && vnState.engine !== "spotify") {
+    const hasSrc = (vnState.engine === "local" && vnAudio.src) || (vnState.engine === "yt" && vnYtPlayer);
+    if (hasSrc) {
+      if (!vnState.stageOpen) {
+        vnState.stageOpen = true;
+        vnSyncStageHeader();
+        if (!vnState.playing) vnTogglePlay();
+      } else {
+        vnTogglePlay();
+      }
+      return;
+    }
+  }
+
+  const token = ++vnState.playToken;
+  const q = Array.isArray(customQueue) && customQueue.length ? customQueue : vnBuildDefaultQueue();
+  let idx = q.findIndex(x => x.uid === track.uid);
+  if (idx < 0) { q.unshift(track); idx = 0; }
+
+  vnState.queue = q;
+  vnState.idx = idx;
+  vnState.track = Object.assign({}, track);
+  vnState.stageOpen = true;
+  vnState.err = "";
+  vnState.embedSrc = null;
+  vnState.ytCandidates = [];
+  vnState.ytCandIdx = 0;
+  vnState.lyricsText = "";
+  vnState.lyricsErr = "";
+  vnAudio.pause();
+  vnStopYtTicker();
+
+  if (track.source === "local") {
+    vnDestroyYtPlayer();
+    vnState.engine = "local";
+    vnState.loading = false;
+    vnSyncStageHeader();
+    try {
+      vnAudio.src = track.previewUrl || track.objectUrl;
+      vnAudio.currentTime = 0;
+      await vnAudio.play();
+    } catch (e) {
+      if (token !== vnState.playToken) return;
+      vnState.playing = false;
+      vnState.err = "Bu yerel ses dosyası çalınamadı.";
+      vnSyncPlaybackUI();
+    }
+    return;
+  }
+
+  if (track.link && embedUrl(track.link) && track.link.includes("spotify")) {
+    vnDestroyYtPlayer();
+    vnState.engine = "spotify";
+    vnState.loading = false;
+    vnState.playing = false;
+    vnState.embedSrc = embedUrl(track.link);
+    vnSyncStageHeader();
+    vnLoadLyrics(track);
+    return;
+  }
+
+  // Full-length automatic cover, metadata & YouTube official audio/video resolution
+  vnState.engine = "yt";
+  vnState.loading = true;
+  vnState.playing = false;
+  vnSyncStageHeader();
+  vnLoadLyrics(track);
+
+  const [meta, ytCands] = await Promise.all([
+    vnResolveMeta(track),
+    vnResolveYtCandidates(track)
+  ]);
+  if (token !== vnState.playToken) return;
+
+  if (meta) {
+    vnState.track = Object.assign({}, vnState.track, {
+      artwork: meta.artwork || vnState.track.artwork,
+      album: meta.album || vnState.track.album,
+      durationMs: meta.durationMs || vnState.track.durationMs
+    });
+  }
+
+  if (ytCands && ytCands.length) {
+    vnState.ytCandidates = ytCands;
+    vnState.ytCandIdx = 0;
+    vnSyncStageHeader();
+    vnLoadYtVideo(ytCands[0].id, token);
+  } else {
+    vnDestroyYtPlayer();
+    vnState.engine = "none";
+    vnState.loading = false;
+    vnState.playing = false;
+    vnState.err = window.AndroidBridge && typeof window.AndroidBridge.resolveTrackSources === "function"
+      ? "Bu parça için tam süreli kaynak bulunamadı. İnternet bağlantınızı kontrol edin."
+      : "Tam süreli müzik kaynağı yalnızca Android uygulamasında veya YouTube bağlantısıyla çalınır.";
+    vnSyncStageHeader();
+  }
+}
+
+function vnTogglePlay() {
+  if (!vnState.track || vnState.engine === "spotify") return;
+  if (vnState.engine === "yt") {
+    if (!vnYtPlayer) { vnPlayTrack(vnState.track, vnState.queue); return; }
+    try {
+      const YT = window.YT;
+      const st = typeof vnYtPlayer.getPlayerState === "function" ? vnYtPlayer.getPlayerState() : -1;
+      if (YT && st === YT.PlayerState.PLAYING) vnYtPlayer.pauseVideo();
+      else vnYtPlayer.playVideo();
+    } catch (e) {}
+    return;
+  }
+  if (vnState.engine === "local") {
+    if (vnAudio.paused) {
+      if (!vnAudio.src) { vnPlayTrack(vnState.track, vnState.queue); return; }
+      vnState.err = "";
+      vnAudio.play().catch(() => {
+        vnState.playing = false;
+        vnState.err = "Ses devam ettirilemedi.";
+        vnSyncPlaybackUI();
+      });
+    } else {
+      vnAudio.pause();
+    }
+  }
+}
+
+function vnStepTrack(delta, fromAutoEnd) {
+  const q = vnState.queue && vnState.queue.length ? vnState.queue : vnBuildDefaultQueue();
+  if (!q.length) return;
+  if (fromAutoEnd && vnState.idx >= q.length - 1) {
+    vnState.playing = false;
+    vnSyncPlaybackUI();
+    return;
+  }
+  const nextIdx = (vnState.idx + delta + q.length) % q.length;
+  vnPlayTrack(q[nextIdx], q);
+}
+
+function vnOnLeaveSongs() {
+  if (vnState.engine === "yt") {
+    vnDestroyYtPlayer();
+    vnState.playing = false;
+    vnState.loading = false;
+  }
+}
+
+function vnResetOnLogout() {
+  vnDestroyYtPlayer();
+  vnAudio.pause();
+  vnAudio.removeAttribute("src");
+  vnAudio.load();
+  vnState.track = null;
+  vnState.queue = [];
+  vnState.idx = -1;
+  vnState.playing = false;
+  vnState.loading = false;
+  vnState.stageOpen = false;
+  vnState.engine = "none";
+  vnState.embedSrc = null;
+  vnState.err = "";
+  vnSearchResults = [];
+  vnSearchQuery = "";
+  vnSearchErr = "";
+}
+
+vnAudio.addEventListener("play", () => { if (vnState.engine === "local") { vnState.playing = true; vnState.loading = false; vnState.err = ""; vnSyncPlaybackUI(); } });
+vnAudio.addEventListener("playing", () => { if (vnState.engine === "local") { vnState.playing = true; vnState.loading = false; vnState.err = ""; vnSyncPlaybackUI(); } });
+vnAudio.addEventListener("pause", () => { if (vnState.engine === "local") { vnState.playing = false; vnSyncPlaybackUI(); } });
+vnAudio.addEventListener("ended", () => { if (vnState.engine === "local") { vnState.playing = false; vnStepTrack(1, true); } });
+vnAudio.addEventListener("timeupdate", () => { if (openSectionKey === "songs" && vnState.engine === "local") vnSyncProgress(); });
+vnAudio.addEventListener("loadedmetadata", () => {
+  if (vnState.track && vnState.track.source === "local" && Number.isFinite(vnAudio.duration)) {
+    const lt = vnLocalTracks.find(x => x.uid === vnState.track.uid);
+    if (lt) { lt.durationSec = vnAudio.duration; renderLocalTracks(); }
+  }
+  if (openSectionKey === "songs" && vnState.engine === "local") vnSyncProgress();
+});
+vnAudio.addEventListener("durationchange", () => { if (openSectionKey === "songs" && vnState.engine === "local") vnSyncProgress(); });
+vnAudio.addEventListener("error", () => {
+  if (vnState.engine === "local") {
+    vnState.playing = false;
+    vnState.loading = false;
+    vnState.err = "Yerel ses dosyası yüklenemedi.";
+    vnSyncPlaybackUI();
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (openSectionKey === "songs") vnSyncPlaybackUI();
+});
+
+function vnCreateTrackRow(item, queueRef, opts) {
+  opts = opts || {};
+  const meta = vnMetaCache.get(vnTrackKey(item));
+  const art = item.artwork || (meta && meta.artwork) || "";
+  const isThis = vnState.track && vnState.track.uid === item.uid;
+  const thumb = el("div", { class: "vn-thumb" });
+  if (art) {
+    const img = el("img", { src: art, alt: "", loading: "lazy" });
+    img.onerror = () => { thumb.innerHTML = '<span class="vn-thumb-fb">♪</span>'; };
+    thumb.appendChild(img);
+  } else {
+    thumb.innerHTML = '<span class="vn-thumb-fb">♪</span>';
+  }
+  const main = el("div", { class: "vn-track-main", on: { click: () => vnPlayTrack(item, queueRef) } },
+    el("div", { class: "vn-track-title", text: item.title }),
+    el("div", { class: "vn-track-artist", text: vnTrackSubText(item, opts.subtitleExtra) })
+  );
+  const acts = el("div", { class: "vn-track-acts" });
+  if (opts.canSave) {
+    const saveBtn = el("button", { type: "button", class: "vn-mini-btn", title: "Listeye Ekle", text: "+ Ekle",
+      on: { click: async e => {
+        e.stopPropagation();
+        saveBtn.disabled = true;
+        saveBtn.textContent = "···";
+        try {
+          await add("songs", {
+            title: item.title,
+            artist: item.artist || "",
+            album: item.album || "",
+            durationMs: Number(item.durationMs) || 0,
+            link: item.link || "",
+            artwork: item.artwork || "",
+            source: "catalog"
+          });
+          saveBtn.textContent = "✓ Eklendi";
+          say("Şarkı listemize eklendi ♡");
+        } catch (err) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "+ Ekle";
+          say("Eklenemedi. İnternet bağlantınızı kontrol edin.");
+        }
+      } }
+    });
+    acts.appendChild(saveBtn);
+  }
+  const eq = el("span", { class: "vn-eq", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
+  const playBtn = el("button", { type: "button", class: "vn-mini-btn play", "aria-label": item.title + " çal",
+    on: { click: e => { e.stopPropagation(); vnPlayTrack(item, queueRef); } }
+  }, isThis && vnState.playing ? eq : "▶");
+  acts.appendChild(playBtn);
+
+  if (opts.onDelete) {
+    acts.appendChild(el("button", { type: "button", class: "vn-mini-btn del", "aria-label": "Sil", text: "Sil",
+      on: { click: e => { e.stopPropagation(); opts.onDelete(); } }
+    }));
+  }
+
+  return el("div", {
+    class: "vn-track" + (isThis ? " active" : "") + (isThis && vnState.playing ? " playing" : ""),
+    "data-vn-uid": item.uid,
+    "data-vn-artist": item.artist || ""
+  }, thumb, main, acts);
+}
+
+async function vnRunSearch(rawQ) {
+  const q = String(rawQ || "").trim();
+  vnSearchQuery = q;
+  if (!q) {
+    vnSearchResults = [];
+    vnSearchErr = "";
+    vnSearchLoading = false;
+    renderSearchResults();
+    return;
+  }
+  vnSearchLoading = true;
+  vnSearchErr = "";
+  renderSearchResults();
+  try {
+    let list = await vnFetchItunes(q, 15, "TR").catch(() => []);
+    if (!list.length) list = await vnFetchItunes(q, 15, null).catch(() => []);
+    if (vnSearchQuery !== q) return;
+    const seen = new Set();
+    vnSearchResults = [];
+    for (const r of list) {
+      if (!r.trackId || seen.has(r.trackId)) continue;
+      seen.add(r.trackId);
+      const item = {
+        uid: "cat-" + r.trackId,
+        trackId: r.trackId,
+        title: r.trackName || "İsimsiz",
+        artist: r.artistName || "",
+        album: r.collectionName || "",
+        artwork: vnUpgradeArt(r.artworkUrl100 || ""),
+        link: r.trackViewUrl || "",
+        durationMs: r.trackTimeMillis || 0,
+        source: "catalog"
+      };
+      vnMetaCache.set(vnTrackKey(item), { artwork: item.artwork, album: item.album, durationMs: item.durationMs, link: item.link });
+      vnSearchResults.push(item);
+    }
+    if (!vnSearchResults.length) {
+      const ytList = await vnResolveAndroidYt(q, "");
+      if (vnSearchQuery !== q) return;
+      ytList.forEach(c => {
+        vnSearchResults.push({
+          uid: "yt-" + c.id,
+          title: c.title,
+          artist: (c.owner || "").replace(/\s*-\s*Topic$/i, ""),
+          album: "",
+          artwork: c.artwork || "",
+          link: "https://www.youtube.com/watch?v=" + c.id,
+          durationMs: 0,
+          source: "catalog"
+        });
+      });
+    } else {
+      vnSaveStore("vn_meta_v2", vnMetaCache, 120);
+    }
+  } catch (e) {
+    if (vnSearchQuery !== q) return;
+    vnSearchResults = [];
+    vnSearchErr = "Arama şu an yapılamıyor. İnternet bağlantınızı kontrol edin.";
+  } finally {
+    if (vnSearchQuery === q) {
+      vnSearchLoading = false;
+      renderSearchResults();
+    }
+  }
+}
+
+function renderSearchResults() {
+  const box = $("vnSearchRes");
+  if (!box) return;
+  if (!vnSearchQuery && !vnSearchLoading && !vnSearchResults.length && !vnSearchErr) {
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+  box.classList.remove("hidden");
+  box.innerHTML = "";
+  const head = el("div", { class: "vn-res-head" },
+    el("span", { text: vnSearchLoading ? "Katalogda aranıyor..." : ("Arama Sonuçları (" + vnSearchResults.length + ")") }),
+    el("button", { type: "button", class: "vn-res-close", text: "Kapat", on: { click: () => {
+      vnSearchQuery = ""; vnSearchResults = []; vnSearchErr = ""; vnSearchLoading = false;
+      const inp = $("vnSearchInput"); if (inp) inp.value = "";
+      const clr = $("vnSearchClear"); if (clr) clr.classList.add("hidden");
+      renderSearchResults();
+    } } })
+  );
+  box.appendChild(head);
+  if (vnSearchLoading) {
+    box.appendChild(el("div", { class: "small", text: "Müzik kataloğundan parçalar yükleniyor..." }));
+    return;
+  }
+  if (vnSearchErr) {
+    box.appendChild(el("div", { class: "small", text: vnSearchErr }));
+    return;
+  }
+  if (!vnSearchResults.length) {
+    box.appendChild(el("div", { class: "small", text: "Eşleşen şarkı veya sanatçı bulunamadı." }));
+    return;
+  }
+  const qCopy = vnSearchResults.slice();
+  qCopy.forEach(item => {
+    box.appendChild(vnCreateTrackRow(item, qCopy, { canSave: true }));
+  });
+}
+
+function renderCuratedSongs() {
+  const box = $("vnCuratedList");
+  if (!box) return;
+  box.innerHTML = "";
+  const fullQ = vnBuildDefaultQueue();
+  CURATED_SONGS.forEach(item => {
+    box.appendChild(vnCreateTrackRow(item, fullQ));
+  });
+}
+
+function renderLocalTracks() {
+  const wrap = $("vnLocalWrap"), box = $("vnLocalList");
+  if (!wrap || !box) return;
+  if (!vnLocalTracks.length) {
+    wrap.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+  wrap.classList.remove("hidden");
+  box.innerHTML = "";
+  const fullQ = vnBuildDefaultQueue();
+  vnLocalTracks.forEach((item, i) => {
+    box.appendChild(vnCreateTrackRow(item, fullQ, {
+      onDelete: () => {
+        if (vnState.track && vnState.track.uid === item.uid) {
+          vnAudio.pause();
+          vnState.playing = false;
+        }
+        try { URL.revokeObjectURL(item.objectUrl); } catch (e) {}
+        vnLocalTracks.splice(i, 1);
+        renderLocalTracks();
+        vnSyncPlaybackUI();
+      }
+    }));
+  });
+}
+
+function handleLocalAudioFiles(fileList) {
+  if (!fileList || !fileList.length) return;
+  let firstAdded = null;
+  Array.from(fileList).forEach(file => {
+    const isAudio = (file.type && file.type.startsWith("audio/")) ||
+      /\.(mp3|m4a|wav|ogg|aac|flac|opus|webm)$/i.test(file.name || "");
+    if (!isAudio) return;
+    const rawName = (file.name || "Ses Dosyası").replace(/\.[^/.]+$/, "");
+    let title = rawName, artist = "Cihazdaki Müzik";
+    if (rawName.includes(" - ")) {
+      const parts = rawName.split(" - ");
+      if (parts.length >= 2 && parts[0].trim() && parts[1].trim()) {
+        artist = parts[0].trim();
+        title = parts.slice(1).join(" - ").trim();
+      }
+    }
+    const objUrl = URL.createObjectURL(file);
+    const track = {
+      uid: "loc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+      title: title,
+      artist: artist,
+      objectUrl: objUrl,
+      previewUrl: objUrl,
+      durationSec: 0,
+      source: "local"
+    };
+    vnLocalTracks.unshift(track);
+    if (!firstAdded) firstAdded = track;
+  });
+  if (!firstAdded) {
+    say("Lütfen geçerli bir ses dosyası (MP3, M4A, WAV, OGG) seçin.");
+    return;
+  }
+  renderLocalTracks();
+  say("Cihazından " + fileList.length + " ses dosyası eklendi ♫");
+  vnPlayTrack(firstAdded, vnBuildDefaultQueue());
+}
+
+sections.songs = c => {
+  const wrap = el("div", { class: "vn-wrap" });
+
+  // 1. Header
+  wrap.appendChild(el("h2", { text: "🎵 Şarkılarımız" }));
+  wrap.appendChild(el("div", { class: "vn-subnote", text: "Şarkı ara, tam süreli plak oynatıcıda dinle veya cihazından MP3 seç." }));
+
+  // 2. Real Music Catalog Search
+  const sClear = el("button", { type: "button", id: "vnSearchClear", class: "vn-clear-btn" + (vnSearchQuery ? "" : " hidden"), "aria-label": "Aramayı temizle", text: "✕",
+    on: { click: () => {
+      const inp = $("vnSearchInput");
+      if (inp) { inp.value = ""; inp.focus(); }
+      sClear.classList.add("hidden");
+      vnRunSearch("");
+    } }
+  });
+  const sInput = el("input", {
+    id: "vnSearchInput",
+    type: "search",
+    value: vnSearchQuery,
+    placeholder: "Şarkı veya sanatçı ara...",
+    "aria-label": "Şarkı veya sanatçı ara",
+    on: {
+      input: e => sClear.classList.toggle("hidden", !e.target.value.trim()),
+      keydown: e => { if (e.key === "Enter") { e.preventDefault(); vnRunSearch(sInput.value); } }
+    }
+  });
+  const sBtn = el("button", { type: "button", id: "vnSearchBtn", class: "vn-search-btn", text: "Ara",
+    on: { click: () => vnRunSearch(sInput.value) }
+  });
+  wrap.appendChild(
+    el("div", { class: "vn-search-row" },
+      el("div", { class: "vn-search-box" }, sInput, sClear),
+      sBtn
+    )
+  );
+  wrap.appendChild(el("div", { id: "vnSearchRes", class: "vn-search-res hidden" }));
+
+  // 3. Inline Animated Vinyl Turntable Stage
+  const stage = el("div", { id: "vnStage", class: "vn-stage hidden" });
+  const modeBadge = el("span", { class: "vn-mode-badge" },
+    el("span", { class: "vn-mode-dot", "aria-hidden": "true" }),
+    el("span", { id: "vnModeText", text: "Pikap Hazır" })
+  );
+  const minBtn = el("button", { type: "button", class: "vn-min-btn", "aria-label": "Oynatıcıyı gizle", text: "⌄",
+    on: { click: () => { vnState.stageOpen = false; vnSyncStageHeader(); } }
+  });
+  stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, minBtn));
+
+  const labelBox = el("div", { id: "vnCoverBox", class: "vn-label" }, el("span", { class: "vn-label-fb", text: "♫" }));
+  const disc = el("div", { id: "vnDisc", class: "vn-disc" }, labelBox, el("div", { class: "vn-spindle", "aria-hidden": "true" }));
+  const platter = el("div", { class: "vn-platter" }, disc, el("div", { class: "vn-sheen", "aria-hidden": "true" }));
+  const arm = el("div", { id: "vnArm", class: "vn-arm", "aria-hidden": "true" });
+  arm.innerHTML = VN_SVG.arm;
+  stage.appendChild(el("div", { id: "vnDeckBox", class: "vn-deck" }, platter, arm));
+
+  stage.appendChild(
+    el("div", { class: "vn-now-meta" },
+      el("div", { id: "vnNowTitle", class: "vn-now-title", text: "—" }),
+      el("div", { id: "vnNowArtist", class: "vn-now-artist", text: "" }),
+      el("div", { id: "vnNowNote", class: "vn-now-note", text: "" })
+    )
+  );
+
+  stage.appendChild(el("div", { id: "vnAudioErr", class: "vn-audio-err hidden" }));
+
+  const seek = el("input", {
+    id: "vnSeek",
+    type: "range",
+    class: "vn-range",
+    min: "0",
+    max: "1000",
+    value: "0",
+    "aria-label": "Şarkı ilerleme çubuğu",
+    on: {
+      pointerdown: () => { vnState.seeking = true; },
+      pointerup: () => { vnState.seeking = false; },
+      change: () => { vnState.seeking = false; },
+      input: e => {
+        const { dur } = vnCurrentTiming();
+        const pct = Number(e.target.value) / 10;
+        e.target.style.setProperty("--vn-pct", pct.toFixed(1) + "%");
+        if (dur > 0) {
+          const targetTime = (pct / 100) * dur;
+          if (vnState.engine === "yt" && vnYtPlayer && typeof vnYtPlayer.seekTo === "function") {
+            vnYtPlayer.seekTo(targetTime, true);
+          } else if (vnState.engine === "local") {
+            vnAudio.currentTime = targetTime;
+          }
+          const cur = $("vnCurTime");
+          if (cur) cur.textContent = vnFmtSec(targetTime);
+        }
+      }
+    }
+  });
+  const progWrap = el("div", { id: "vnProgWrap", class: "vn-progress-wrap" },
+    seek,
+    el("div", { class: "vn-times" },
+      el("span", { id: "vnCurTime", text: "0:00" }),
+      el("span", { id: "vnDurTime", text: "0:00" })
+    )
+  );
+
+  const prevBtn = el("button", { type: "button", id: "vnPrevBtn", class: "vn-ctl-btn", "aria-label": "Önceki şarkı",
+    on: { click: () => vnStepTrack(-1, false) }
+  });
+  prevBtn.innerHTML = VN_SVG.prev;
+  const playBtn = el("button", { type: "button", id: "vnPlayBtn", class: "vn-ctl-main", "aria-label": "Oynat",
+    on: { click: vnTogglePlay }
+  });
+  playBtn.innerHTML = VN_SVG.play;
+  const nextBtn = el("button", { type: "button", id: "vnNextBtn", class: "vn-ctl-btn", "aria-label": "Sonraki şarkı",
+    on: { click: () => vnStepTrack(1, false) }
+  });
+  nextBtn.innerHTML = VN_SVG.next;
+  const transRow = el("div", { id: "vnTransRow", class: "vn-transport" }, prevBtn, playBtn, nextBtn);
+
+  const muteBtn = el("button", { type: "button", id: "vnMuteBtn", class: "vn-vol-btn", "aria-label": "Sesi kapat",
+    on: { click: () => {
+      vnAudio.muted = !vnAudio.muted;
+      if (vnState.engine === "yt" && vnYtPlayer) {
+        try { if (vnAudio.muted) vnYtPlayer.mute(); else vnYtPlayer.unMute(); } catch (e) {}
+      }
+      vnSyncVolumeUI();
+    } }
+  });
+  const volSlider = el("input", {
+    id: "vnVol",
+    type: "range",
+    class: "vn-range vn-vol-slider",
+    min: "0",
+    max: "100",
+    value: String(Math.round((vnAudio.volume || 0) * 100)),
+    "aria-label": "Ses düzeyi",
+    on: {
+      input: e => {
+        const pct = Math.min(100, Math.max(0, Number(e.target.value) || 0));
+        const v = pct / 100;
+        vnAudio.muted = v === 0;
+        vnAudio.volume = v;
+        if (vnState.engine === "yt" && vnYtPlayer) {
+          try {
+            if (v === 0) vnYtPlayer.mute();
+            else { vnYtPlayer.unMute(); vnYtPlayer.setVolume(pct); }
+          } catch (err) {}
+        }
+        try { localStorage.setItem("vn_vol", String(v)); } catch (err) {}
+        vnSyncVolumeUI();
+      }
+    }
+  });
+  const volRow = el("div", { id: "vnVolRow", class: "vn-vol-row" },
+    muteBtn,
+    volSlider,
+    el("span", { id: "vnVolPct", class: "vn-vol-pct", text: "%" + Math.round((vnAudio.volume || 0) * 100) })
+  );
+
+  stage.appendChild(el("div", { class: "vn-controls" }, progWrap, transRow, volRow));
+  stage.appendChild(el("div", { id: "vnEmbedSlot", class: "vn-embed-slot hidden" }));
+
+  // Collapsible Lyrics Drawer
+  const lyrToggle = el("button", { type: "button", id: "vnLyricsToggle", class: "vn-lyrics-toggle",
+    on: { click: () => { vnLyricsOpen = !vnLyricsOpen; vnSyncLyricsUI(); } }
+  }, el("span", { text: "📜 Şarkı Sözleri" }), el("span", { class: "vn-lyr-ico", text: "▾" }));
+  const lyrBody = el("div", { id: "vnLyricsBody", class: "vn-lyrics-body hidden" });
+  stage.appendChild(el("div", { id: "vnLyricsWrap", class: "vn-lyrics-wrap hidden" }, lyrToggle, lyrBody));
+
+  wrap.appendChild(stage);
+
+  // 4. Local Device Audio Picker + Add Song Form Toggle
+  const localInput = el("input", {
+    id: "vnLocalInput",
+    type: "file",
+    accept: "audio/*",
+    multiple: true,
+    class: "hidden",
+    on: { change: e => { handleLocalAudioFiles(e.target.files); e.target.value = ""; } }
+  });
+  const localBtn = el("button", { type: "button", id: "vnLocalBtn", class: "vn-act-btn primary", text: "📱 Cihazdan Müzik Seç",
+    on: { click: () => localInput.click() }
+  });
+  const addBox = el("div", { id: "vnAddBox", class: "vn-add-box" + (vnAddOpen ? "" : " hidden") },
+    el("div", { class: "small", text: "Şarkı adı ve sanatçı yazın (kapak ve kaynak otomatik bulunur, bağlantı isteğe bağlıdır):" }),
+    el("input", { id: "songtitle", placeholder: "Şarkının adı (Örn. Baytar)" }),
+    el("input", { id: "songartist", placeholder: "Sanatçı (Örn. Sagopa Kajmer)" }),
+    el("input", { id: "songlink", placeholder: "YouTube veya Spotify bağlantısı (isteğe bağlı)" }),
+    el("button", { type: "button", text: "Şarkıyı ekle", on: { click: saveSong } })
+  );
+  const addToggle = el("button", { type: "button", id: "vnAddToggle", class: "vn-act-btn", text: "➕ Şarkı Ekle",
+    on: { click: () => { vnAddOpen = !vnAddOpen; addBox.classList.toggle("hidden", !vnAddOpen); } }
+  });
+  wrap.appendChild(localInput);
+  wrap.appendChild(el("div", { class: "vn-actions" }, localBtn, addToggle));
+  wrap.appendChild(addBox);
+  wrap.appendChild(el("div", { class: "status" }));
+
+  // 5. Local Tracks Section (when any chosen)
+  wrap.appendChild(
+    el("div", { id: "vnLocalWrap", class: "hidden" },
+      el("div", { class: "vn-group-title" }, el("span", { text: "📱 Cihazımdan Seçtiklerim" })),
+      el("div", { id: "vnLocalList", class: "vn-list" })
+    )
+  );
+
+  // 6. Curated 8-Song Playlist
+  wrap.appendChild(el("div", { class: "vn-group-title" }, el("span", { text: "✨ Bizim Seçtiklerimiz (8)" })));
+  wrap.appendChild(el("div", { id: "vnCuratedList", class: "vn-list" }));
+
+  // 7. Shared Firestore Playlist
+  wrap.appendChild(el("div", { class: "vn-group-title" }, el("span", { text: "💞 Ortak Listemiz" })));
+  wrap.appendChild(el("div", { id: "songlist", class: "vn-list" }));
+
+  c.appendChild(wrap);
+  renderSearchResults();
+  renderLocalTracks();
+  renderCuratedSongs();
+  lastListSigs.songs = "";
+  renderSongs();
+  vnSyncStageHeader();
+  vnPrewarmCurated();
+};
+
 function renderSongs() {
   const box = $("songlist");
   if (!box) return;
-  renderList(box, "songs", o => el("div", {},
-    el("b", { text: o.title }),
-    el("div", { class: "small", text: o.artist || "" }),
-    songPlayer(o.link)
-  ));
+  const arr = state.songs || [];
+  const sig = arr.map(o => o.id + ":" + (o.at || 0)).join("|");
+  if (lastListSigs.songs === sig && box.childElementCount > 0) return;
+  lastListSigs.songs = sig;
+  box.innerHTML = "";
+  if (!arr.length) {
+    box.appendChild(el("p", { class: "small", text: "Aramadan + Ekle veya Şarkı Ekle ile ortak listeye şarkı ekleyebilirsin." }));
+    return;
+  }
+  const shared = vnSharedTracks();
+  const fullQ = vnBuildDefaultQueue();
+  shared.forEach(item => {
+    box.appendChild(vnCreateTrackRow(item, fullQ, {
+      onDelete: () => removeDoc("songs", item.docId)
+    }));
+    if (!item.artwork || !item.durationMs) vnResolveMeta(item);
+  });
 }
+
 async function saveSong() {
-  const title = $("songtitle").value.trim(), artist = $("songartist").value.trim(), link = $("songlink").value.trim();
+  const titleEl = $("songtitle"), artistEl = $("songartist"), linkEl = $("songlink");
+  if (!titleEl || !artistEl || !linkEl) return;
+  const title = titleEl.value.trim(), artist = artistEl.value.trim(), link = linkEl.value.trim();
   if (!title) { say("Şarkının adını yazın."); return; }
-  if (!embedUrl(link)) { say("Bu bağlantı tanınmadı. Spotify veya YouTube bağlantısının tamamını yapıştırın."); return; }
-  try { await add("songs", { title: title, artist: artist, link: link }); $("songtitle").value = ""; $("songartist").value = ""; $("songlink").value = ""; say("Şarkı eklendi ♡"); }
-  catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
+  if (link && !embedUrl(link)) { say("Bağlantı tanınmadı. Geçerli bir YouTube/Spotify bağlantısı yazın veya boş bırakın."); return; }
+  say("Şarkı bilgileri ve kapak fotoğrafı aranıyor...");
+  let meta = null;
+  try {
+    meta = await vnResolveMeta({ title: title, artist: artist, link: link });
+  } catch (e) {}
+  try {
+    await add("songs", {
+      title: title,
+      artist: artist,
+      album: (meta && meta.album) || "",
+      durationMs: Number(meta && meta.durationMs) || 0,
+      artwork: (meta && meta.artwork) || "",
+      link: link || (meta && meta.link) || "",
+      source: link ? "embed" : "auto"
+    });
+    titleEl.value = ""; artistEl.value = ""; linkEl.value = "";
+    vnAddOpen = false;
+    const addBox = $("vnAddBox"); if (addBox) addBox.classList.add("hidden");
+    say("Şarkı ve kapağı eklendi ♡");
+  } catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
 }
 
 const THEMES = [
