@@ -1696,6 +1696,40 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 #section.vn-pink-mode .vn-ctrl-btn,#section.vn-pink-mode .vn-vol-btn{background-color:rgba(255,255,255,.22) !important;border:1px solid rgba(255,255,255,.5) !important;color:#fff !important}
 #section.vn-pink-mode .vn-ctrl-btn.main,#section.vn-pink-mode .vn-asst-mic{background-color:rgba(226,122,169,.85) !important;color:#fff !important}
 #section.vn-pink-mode .vn-now-title,#section.vn-pink-mode .vn-now-artist,#section.vn-pink-mode .vn-now-note,#section.vn-pink-mode .vn-ctrl-times,#section.vn-pink-mode .vn-vol-pct,#section.vn-pink-mode .vn-vol-hint,#section.vn-pink-mode .vn-track-title,#section.vn-pink-mode .vn-track-artist,#section.vn-pink-mode .vn-asst-title,#section.vn-pink-mode .vn-asst-sub,#section.vn-pink-mode .vn-mode-badge{color:#fff !important;text-shadow:0 1px 6px rgba(110,30,70,.55)}
+
+/* ===== Şarkılarımız son düzenleme (sürüm 7) ===== */
+#section.vn-pink-mode{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px) !important}
+#section.vn-pink-mode .vn-track-acts{position:relative;z-index:5}
+#section.vn-pink-mode .vn-track{background:linear-gradient(160deg,rgba(255,240,247,.88),rgba(250,205,224,.82)) !important;border:1px solid rgba(255,255,255,.7) !important;box-shadow:0 6px 16px rgba(120,40,80,.14) !important}
+#section.vn-pink-mode .vn-track-title{color:#3f1d31 !important;text-shadow:none !important;font-weight:800 !important}
+#section.vn-pink-mode .vn-track-artist{color:#6b3b57 !important;text-shadow:none !important}
+#section.vn-pink-mode .vn-track-acts .vn-mini-btn.play{background:linear-gradient(135deg,#e889b2,#d25f92) !important;color:#fff !important;border:0 !important;box-shadow:0 4px 12px rgba(210,95,146,.35) !important}
+#section.vn-pink-mode .vn-track-acts .vn-mini-btn:not(.play){background:#fff !important;color:#b8456f !important;border:1px solid #efbfd4 !important}
+#section.vn-pink-mode .vn-group-title{color:#fff !important;text-shadow:0 1px 6px rgba(110,30,70,.6) !important}
+#section.vn-pink-mode input[type="text"],
+#section.vn-pink-mode input[type="url"],
+#section.vn-pink-mode input[type="search"],
+#section.vn-pink-mode .vn-search-box input{background:rgba(255,246,250,.95) !important;color:#3f1d31 !important;border:1px solid rgba(255,255,255,.8) !important}
+#section.vn-pink-mode input::placeholder{color:#7a4d63 !important;opacity:1 !important}
+#section.vn-pink-mode .vn-subnote,
+#section.vn-pink-mode .vn-sp-auth-head,
+#section.vn-pink-mode .vn-sp-uri-text,
+#section.vn-pink-mode .vn-res-head{color:#fff !important;text-shadow:0 1px 6px rgba(110,30,70,.6)}
+#section.vn-pink-mode .vn-search-btn,
+#section.vn-pink-mode .vn-sp-auth-btn{background:linear-gradient(135deg,#e889b2,#d25f92) !important;color:#fff !important;border:0 !important;box-shadow:0 6px 16px rgba(210,95,146,.35) !important}
+#section.vn-pink-mode .vn-sp-panel,
+#section.vn-pink-mode .vn-sp-panel-body,
+#section.vn-pink-mode .vn-sp-panel-head{background:rgba(120,40,85,.38) !important;color:#fff !important;border:1px solid rgba(255,255,255,.35) !important}
+#section.vn-pink-mode .vn-vol-row,#section.vn-pink-mode .vn-vol-box,#section.vn-pink-mode .vn-ctrl-bar,#section.vn-pink-mode .vn-asst-bar{background:rgba(120,40,85,.38) !important;border:1px solid rgba(255,255,255,.35) !important}
+#section.vn-pink-mode .vn-ctrl-btns{justify-content:center !important;gap:18px !important}
+#section.vn-pink-mode .vn-ctrl-btns .vn-ctrl-btn{width:52px !important;height:52px !important;font-size:18px !important;background:rgba(255,255,255,.28) !important;color:#fff !important;border:1px solid rgba(255,255,255,.6) !important}
+#section.vn-pink-mode .vn-ctrl-btns .vn-ctrl-btn.main{width:68px !important;height:68px !important;font-size:24px !important;background:linear-gradient(135deg,#ff8fc0,#e0528f) !important;box-shadow:0 8px 22px rgba(224,82,143,.5) !important;border:0 !important}
+#section.vn-pink-mode .vn-seek{-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;padding:0;margin:6px 0;outline:none;
+  background:linear-gradient(90deg,#ff4fa3 0,#ff4fa3 var(--vn-pct,0%),rgba(255,255,255,.35) var(--vn-pct,0%),rgba(255,255,255,.35) 100%) !important;
+  box-shadow:0 0 10px rgba(255,79,163,.55)}
+#section.vn-pink-mode .vn-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 12px rgba(255,79,163,.9)}
+#section.vn-pink-mode .vn-seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 12px rgba(255,79,163,.9)}
+#section.vn-pink-mode .vn-seek:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -7414,7 +7448,7 @@ sections.songs = c => {
     text: "⌄",
     on: { click: () => { vnState.stageOpen = false; vnSyncStageHeader(); } }
   });
-  stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, el("span", { class: "vn-build-tag", text: "sürüm 6" }), minBtn));
+  stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, el("span", { class: "vn-build-tag", text: "sürüm 7" }), minBtn));
 
   const labelBox = el("div", { id: "vnCoverBox", class: "vn-label" }, el("span", { class: "vn-label-fb", text: "♫" }));
   const disc = el("div", { id: "vnDisc", class: "vn-disc" }, labelBox, el("div", { class: "vn-spindle", "aria-hidden": "true" }));
@@ -7510,9 +7544,7 @@ sections.songs = c => {
     el("div", { class: "vn-ctrl-btns" },
       el("button", { id: "vnPrevBtn", type: "button", class: "vn-ctrl-btn", "aria-label": "Önceki şarkı", text: "⏮", on: { click: () => vnPlayNeighbor(-1) } }),
       el("button", { id: "vnPlayBtn", type: "button", class: "vn-ctrl-btn main", "aria-label": "Oynat", text: "▶", on: { click: () => vnPlayPauseClick() } }),
-      el("button", { id: "vnNextBtn", type: "button", class: "vn-ctrl-btn", "aria-label": "Sonraki şarkı", text: "⏭", on: { click: () => vnPlayNeighbor(1) } }),
-      el("button", { id: "vnShuffleBtn", type: "button", class: "vn-ctrl-btn", "aria-label": "Karışık çal", text: "🔀", on: { click: () => { vnShuffleOn = !vnShuffleOn; vnSyncProgressUI(); } } }),
-      el("button", { id: "vnRestartBtn", type: "button", class: "vn-ctrl-btn", "aria-label": "Baştan başlat", text: "⟲", on: { click: () => vnRestartClick() } })
+      el("button", { id: "vnNextBtn", type: "button", class: "vn-ctrl-btn", "aria-label": "Sonraki şarkı", text: "⏭", on: { click: () => vnPlayNeighbor(1) } })
     )
   );
   stage.appendChild(ctrlBar);
