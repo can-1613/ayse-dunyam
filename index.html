@@ -1526,6 +1526,7 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 #section.vn-pink-mode .vn-stage .vn-ctrl-btn.main{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(236,118,168,.9));border:1px solid rgba(255,255,255,.7);color:#fff}
 #section.vn-pink-mode .vn-stage .vn-range{accent-color:#fff}
 .vn-glow{display:none}
+.vn-build-tag{font-size:10px;font-weight:700;color:#fff;background:rgba(120,40,80,.35);border-radius:8px;padding:3px 7px;margin-left:6px}
 .vn-deco{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;border-radius:inherit}
 .vn-glow{position:absolute;border-radius:50%;filter:blur(18px)}
 .vn-glow.g1{width:200px;height:200px;left:-60px;top:52%;background:radial-gradient(circle,rgba(255,150,195,.7),rgba(255,150,195,0) 70%)}
@@ -7376,7 +7377,7 @@ sections.songs = c => {
     text: "⌄",
     on: { click: () => { vnState.stageOpen = false; vnSyncStageHeader(); } }
   });
-  stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, minBtn));
+  stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, el("span", { class: "vn-build-tag", text: "sürüm 3" }), minBtn));
 
   const labelBox = el("div", { id: "vnCoverBox", class: "vn-label" }, el("span", { class: "vn-label-fb", text: "♫" }));
   const disc = el("div", { id: "vnDisc", class: "vn-disc" }, labelBox, el("div", { class: "vn-spindle", "aria-hidden": "true" }));
