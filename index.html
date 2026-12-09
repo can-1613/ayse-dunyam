@@ -5058,6 +5058,13 @@ function vnTrackKey(track) {
   return track.uid || (vnNorm(track.title) + "|" + vnNorm(track.artist));
 }
 
+// Ortak listede aynı şarkı (başlık + sanatçı eşleşmesiyle) zaten var mı kontrolü
+function vnSongExists(title, artist) {
+  const nt = vnNorm(title), na = vnNorm(artist);
+  if (!nt) return false;
+  return (state.songs || []).some(o => vnNorm(o.title) === nt && (!na || vnNorm(o.artist) === na));
+}
+
 async function vnFetchItunes(term, limit, country) {
   const ctrl = new AbortController();
   const tm = setTimeout(() => ctrl.abort(), 12000);
@@ -5107,6 +5114,104 @@ async function vnFetchCoverArtArchive(title, artist) {
   } finally {
     clearTimeout(tm);
   }
+}
+
+// ---------- Audius: tam süreli, bağımsız sanatçıların izin verdiği akış ----------
+let vnAudiusHostPromise = null;
+async function vnGetAudiusHost() {
+  if (vnAudiusHostPromise) return vnAudiusHostPromise;
+  vnAudiusHostPromise = (async () => {
+    try {
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const r = await fetch("https://api.audius.co", { signal: ctrl.signal });
+        if (!r.ok) return null;
+        const j = await r.json();
+        const hosts = Array.isArray(j && j.data) ? j.data : [];
+        return hosts.length ? hosts[Math.floor(Math.random() * hosts.length)] : null;
+      } finally { clearTimeout(tm); }
+    } catch (e) { return null; }
+  })();
+  return vnAudiusHostPromise;
+}
+async function vnFetchAudius(term) {
+  if (!term) return [];
+  try {
+    const host = await vnGetAudiusHost();
+    if (!host) return [];
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const base = host.replace(/\/$/, "");
+      const url = base + "/v1/tracks/search?query=" + encodeURIComponent(term) + "&app_name=AyseDunyam";
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) return [];
+      const j = await r.json();
+      const list = Array.isArray(j && j.data) ? j.data : [];
+      return list.slice(0, 6).map(t => {
+        const art = t.artwork || {};
+        return {
+          uid: "aud-" + t.id,
+          title: t.title || "İsimsiz",
+          artist: (t.user && (t.user.name || t.user.handle)) || "",
+          album: "",
+          artwork: art["480x480"] || art["1000x1000"] || art["150x150"] || "",
+          durationMs: (Number(t.duration) || 0) * 1000,
+          streamUrl: base + "/v1/tracks/" + t.id + "/stream?app_name=AyseDunyam",
+          source: "audius"
+        };
+      });
+    } finally { clearTimeout(tm); }
+  } catch (e) { return []; }
+}
+
+// ---------- Internet Archive: kamu malı / Creative Commons tam kayıtlar ----------
+async function vnFetchArchive(term) {
+  if (!term) return [];
+  try {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 10000);
+    let docs = [];
+    try {
+      const qWords = term.trim().split(/\s+/).slice(0, 5).map(w => '"' + w.replace(/["():]/g, "") + '"');
+      const q = "mediatype:(audio) AND (" + qWords.join(" OR ") + ")";
+      const url = "https://archive.org/advancedsearch.php?q=" + encodeURIComponent(q) +
+        "&fl[]=identifier&fl[]=title&fl[]=creator&rows=5&page=1&output=json";
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) return [];
+      const j = await r.json();
+      docs = (j && j.response && j.response.docs) || [];
+    } finally { clearTimeout(tm); }
+    const out = [];
+    for (const doc of docs.slice(0, 4)) {
+      if (!doc.identifier) continue;
+      try {
+        const mCtrl = new AbortController();
+        const mTm = setTimeout(() => mCtrl.abort(), 8000);
+        let meta;
+        try {
+          const metaRes = await fetch("https://archive.org/metadata/" + encodeURIComponent(doc.identifier), { signal: mCtrl.signal });
+          if (!metaRes.ok) continue;
+          meta = await metaRes.json();
+        } finally { clearTimeout(mTm); }
+        const files = Array.isArray(meta && meta.files) ? meta.files : [];
+        const audioFile = files.find(f => /\.(mp3|ogg)$/i.test(f.name || ""));
+        if (!audioFile) continue; // gerçekten çalınabilir bir ses dosyası yoksa listeye hiç ekleme
+        out.push({
+          uid: "ia-" + doc.identifier,
+          title: doc.title || "İsimsiz",
+          artist: doc.creator ? (Array.isArray(doc.creator) ? doc.creator[0] : doc.creator) : "",
+          album: "",
+          artwork: "https://archive.org/services/img/" + doc.identifier,
+          durationMs: 0,
+          streamUrl: "https://archive.org/download/" + doc.identifier + "/" + encodeURIComponent(audioFile.name),
+          source: "archive"
+        });
+      } catch (e) {}
+    }
+    return out;
+  } catch (e) { return []; }
 }
 
 function vnPickBestMatch(results, title, artist) {
@@ -5274,7 +5379,9 @@ function vnSharedTracks() {
     durationMs: Number(o.durationMs) || 0,
     link: o.link || "",
     artwork: o.artwork || "",
-    source: o.link && embedUrl(o.link) && o.link.includes("spotify") ? "spotify" : "shared"
+    streamUrl: o.streamUrl || "",
+    source: (o.source === "audius" || o.source === "archive") ? o.source
+      : (o.link && embedUrl(o.link) && o.link.includes("spotify") ? "spotify" : "shared")
   }));
 }
 
@@ -5284,7 +5391,9 @@ function vnBuildDefaultQueue() {
 
 function vnModeLabel(track) {
   if (!track) return "Pikap Hazır";
-  if (vnState.engine === "local" || track.source === "local") return "Yerel Ses Dosyası • Tam Sürüm";
+  if (track.source === "local") return "Yerel Ses Dosyası • Tam Sürüm";
+  if (track.source === "audius") return "Audius • Tam Sürüm";
+  if (track.source === "archive") return "Internet Archive • Tam Sürüm";
   if (vnState.engine === "spotify") return "Spotify Bağlantısı";
   return "Tam Sürüm Çalma";
 }
@@ -5690,19 +5799,21 @@ async function vnPlayTrack(track, customQueue) {
   vnAudio.pause();
   vnStopYtTicker();
 
-  if (track.source === "local") {
+  if (track.source === "local" || track.streamUrl) {
+    // Hem cihazdan seçilen yerel dosyalar hem de Audius/Internet Archive gibi
+    // gerçekten tam-süreli akış URL'si olan kaynaklar aynı HTML5 <audio> motoruyla çalınır.
     vnDestroyYtPlayer();
     vnState.engine = "local";
     vnState.loading = false;
     vnSyncStageHeader();
     try {
-      vnAudio.src = track.previewUrl || track.objectUrl;
+      vnAudio.src = track.streamUrl || track.previewUrl || track.objectUrl;
       vnAudio.currentTime = 0;
       await vnAudio.play();
     } catch (e) {
       if (token !== vnState.playToken) return;
       vnState.playing = false;
-      vnState.err = "Bu yerel ses dosyası çalınamadı.";
+      vnState.err = track.streamUrl ? "Bu parça şu an akış olarak oynatılamadı. İnternet bağlantınızı kontrol edin." : "Bu yerel ses dosyası çalınamadı.";
       vnSyncPlaybackUI();
     }
     return;
@@ -5872,6 +5983,12 @@ function vnCreateTrackRow(item, queueRef, opts) {
     const saveBtn = el("button", { type: "button", class: "vn-mini-btn", title: "Listeye Ekle", text: "+ Ekle",
       on: { click: async e => {
         e.stopPropagation();
+        if (vnSongExists(item.title, item.artist)) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = "✓ Zaten Ekli";
+          say("Bu şarkı zaten ortak listenizde var ♡");
+          return;
+        }
         saveBtn.disabled = true;
         saveBtn.textContent = "···";
         try {
@@ -5882,7 +5999,8 @@ function vnCreateTrackRow(item, queueRef, opts) {
             durationMs: Number(item.durationMs) || 0,
             link: item.link || "",
             artwork: item.artwork || "",
-            source: "catalog"
+            streamUrl: item.streamUrl || "",
+            source: item.source || "catalog"
           });
           saveBtn.textContent = "✓ Eklendi";
           say("Şarkı listemize eklendi ♡");
@@ -5950,6 +6068,23 @@ async function vnRunSearch(rawQ) {
       vnMetaCache.set(vnTrackKey(item), { artwork: item.artwork, album: item.album, durationMs: item.durationMs, link: item.link });
       vnSearchResults.push(item);
     }
+    // Alternatif kaynaklar: Audius (tam süreli, izinli akış) ve Internet Archive
+    // (kamu malı / Creative Commons) katalogdan bulunamayan ya da ek tam-süreli
+    // seçenek sunabilecek sonuçlar için paralel olarak kontrol edilir.
+    const [audiusItems, archiveItems] = await Promise.all([
+      vnFetchAudius(q).catch(() => []),
+      vnFetchArchive(q).catch(() => [])
+    ]);
+    if (vnSearchQuery !== q) return;
+    const seenKey = new Set(vnSearchResults.map(it => vnNorm(it.title) + "|" + vnNorm(it.artist)));
+    [...audiusItems, ...archiveItems].forEach(it => {
+      const k = vnNorm(it.title) + "|" + vnNorm(it.artist);
+      if (seenKey.has(k)) return; // aynı şarkı farklı kaynaktan tekrar gösterilmesin
+      seenKey.add(k);
+      vnMetaCache.set(vnTrackKey(it), { artwork: it.artwork, album: it.album, durationMs: it.durationMs, link: "" });
+      vnSearchResults.push(it);
+    });
+
     if (!vnSearchResults.length) {
       const ytList = await vnResolveAndroidYt(q, "");
       if (vnSearchQuery !== q) return;
@@ -6001,7 +6136,7 @@ function renderSearchResults() {
   );
   box.appendChild(head);
   if (vnSearchLoading) {
-    box.appendChild(el("div", { class: "small", text: "Müzik kataloğundan parçalar yükleniyor..." }));
+    box.appendChild(el("div", { class: "small", text: "Birden fazla müzik kaynağında aranıyor..." }));
     return;
   }
   if (vnSearchErr) {
@@ -6014,7 +6149,10 @@ function renderSearchResults() {
   }
   const qCopy = vnSearchResults.slice();
   qCopy.forEach(item => {
-    box.appendChild(vnCreateTrackRow(item, qCopy, { canSave: true }));
+    const label = item.source === "audius" ? "Audius • Tam Sürüm"
+      : item.source === "archive" ? "Internet Archive • Tam Sürüm"
+      : "Tam Sürüm (YouTube)";
+    box.appendChild(vnCreateTrackRow(item, qCopy, { canSave: true, subtitleExtra: label }));
   });
 }
 
@@ -6343,6 +6481,7 @@ async function saveSong() {
   const title = titleEl.value.trim(), artist = artistEl.value.trim(), link = linkEl.value.trim();
   if (!title) { say("Şarkının adını yazın."); return; }
   if (link && !embedUrl(link)) { say("Bağlantı tanınmadı. Geçerli bir YouTube/Spotify bağlantısı yazın veya boş bırakın."); return; }
+  if (vnSongExists(title, artist)) { say("Bu şarkı zaten ortak listenizde var ♡"); return; }
   say("Şarkı bilgileri ve kapak fotoğrafı aranıyor...");
   let meta = null;
   try {
