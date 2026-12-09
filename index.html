@@ -1309,13 +1309,23 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 .vn-sp-pill.ok{background:#edf9f1;border-color:#bde6ca;color:#1f5e38}
 .vn-sp-pill.ok .vn-sp-pill-dot{background:#25a858}
 .vn-sp-uri-row{
-  display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:7px 9px;border-radius:12px;
   background:#fff7fa;border:1px solid #f2cadb;font-size:11px;color:#6b3e54;
 }
 .vn-sp-uri-text{
-  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  flex:1 1 180px;min-width:0;word-break:break-all;white-space:normal;line-height:1.35;
   font-family:"JetBrains Mono",monospace;font-size:10.5px;
 }
+.vn-sp-uri-acts{display:flex;gap:5px;flex:0 0 auto}
+.vn-sp-uri-warn{
+  padding:7px 9px;border-radius:11px;font-size:11px;line-height:1.4;
+  background:#fff4e8;border:1px solid #f1cfa8;color:#7a4414;
+}
+.vn-sp-manual{
+  display:flex;flex-direction:column;gap:6px;padding:8px 9px;border-radius:12px;
+  background:#fffafc;border:1px dashed #e6b2c7;
+}
+.vn-sp-manual.hidden{display:none}
 .vn-sp-mini{
   flex:0 0 auto;min-height:32px;padding:0 10px;border-radius:10px;font-size:11px;font-weight:700;
   background:#ffffff;color:#5b2f45;border:1px solid #ecc0d3;box-shadow:none;
@@ -4907,10 +4917,13 @@ const SP_API_BASE = "https://api.spotify.com/v1";
 const SP_SCOPES = "streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state";
 
 const SP_CLIENT_KEY = "ab_sp_client_id_v1";
+const SP_REDIRECT_KEY = "ab_sp_redirect_uri_v1";
 const SP_TOKENS_KEY = "ab_sp_tokens_v1";
 const SP_PKCE_STATE_KEY = "ab_sp_pkce_state_v1";
 const SP_PKCE_VERIFIER_KEY = "ab_sp_pkce_ver_v1";
+const SP_PKCE_REDIRECT_KEY = "ab_sp_pkce_redir_v1";
 const SP_RETURN_CTX_KEY = "ab_sp_return_ctx_v1";
+const SP_DEFAULT_REDIRECT_URI = "https://appassets.androidplatform.net/assets/index.html";
 
 const VN_CURATED_STORE_KEY = "ab_sp_curated_v1";
 const VN_SAVED_STORE_KEY = "ab_sp_saved_v1";
@@ -5065,8 +5078,54 @@ function spSetClientId(cid) {
     else localStorage.removeItem(SP_CLIENT_KEY);
   } catch (e) {}
 }
+function spHasValidWebOrigin() {
+  const p = window.location.protocol;
+  const o = window.location.origin;
+  const h = (window.location.hostname || "").toLowerCase();
+  if (!o || o === "null") return false;
+  if (p === "https:") return true;
+  if (p === "http:" && (h === "127.0.0.1" || h === "::1" || h === "[::1]")) return true;
+  return false;
+}
+function spValidateRedirectUri(raw) {
+  const clean = String(raw || "").trim();
+  if (!clean) return { ok: false, reason: "Redirect URI boş olamaz." };
+  if (/\s/.test(clean)) return { ok: false, reason: "Redirect URI içinde boşluk olamaz." };
+  let u;
+  try { u = new URL(clean); } catch (e) {
+    return { ok: false, reason: "Geçerli bir https:// veya http://127.0.0.1 adresi girin." };
+  }
+  const host = (u.hostname || "").toLowerCase();
+  if (u.protocol === "https:") return { ok: true, uri: clean };
+  if (u.protocol === "http:" && (host === "127.0.0.1" || host === "::1" || host === "[::1]")) {
+    return { ok: true, uri: clean };
+  }
+  if (host === "localhost") {
+    return { ok: false, reason: "Spotify 'localhost' adresini kabul etmez; 127.0.0.1 veya https:// kullanın." };
+  }
+  return { ok: false, reason: "Spotify Redirect URI yalnızca https:// veya http://127.0.0.1 ile başlamalıdır." };
+}
+function spAutoRedirectUri() {
+  if (spHasValidWebOrigin()) return window.location.origin + window.location.pathname;
+  return SP_DEFAULT_REDIRECT_URI;
+}
+function spGetCustomRedirectUri() {
+  try { return (localStorage.getItem(SP_REDIRECT_KEY) || "").trim(); } catch (e) { return ""; }
+}
+function spSetCustomRedirectUri(uri) {
+  const clean = String(uri || "").trim();
+  try {
+    if (clean) localStorage.setItem(SP_REDIRECT_KEY, clean);
+    else localStorage.removeItem(SP_REDIRECT_KEY);
+  } catch (e) {}
+}
 function spRedirectUri() {
-  return window.location.origin + window.location.pathname;
+  const custom = spGetCustomRedirectUri();
+  if (custom) {
+    const chk = spValidateRedirectUri(custom);
+    if (chk.ok) return chk.uri;
+  }
+  return spAutoRedirectUri();
 }
 function spPersistTokens(tok) {
   spTokens = tok;
@@ -5304,16 +5363,26 @@ async function spFetchProfile() {
   }
 }
 
-async function spStartPkceLogin(inputClientId) {
-  if (me() !== "Burak") return;
+async function spPreparePkceAuth(inputClientId, inputRedirectUri) {
+  if (me() !== "Burak") return null;
   const cid = String(inputClientId || spGetClientId()).trim();
   if (!cid || cid.length < 16) {
     say("Lütfen geçerli Spotify Client ID değerini girin.");
-    return;
+    return null;
   }
+  const rawRedir = inputRedirectUri !== undefined ? String(inputRedirectUri).trim() : spRedirectUri();
+  const redirChk = spValidateRedirectUri(rawRedir || spRedirectUri());
+  if (!redirChk.ok) {
+    say(redirChk.reason);
+    return null;
+  }
+  const finalRedir = redirChk.uri;
+  if (finalRedir === spAutoRedirectUri()) spSetCustomRedirectUri("");
+  else spSetCustomRedirectUri(finalRedir);
+
   if (!window.crypto || !crypto.subtle) {
     say("Bu ortam PKCE şifrelemesini desteklemiyor.");
-    return;
+    return null;
   }
   spSetClientId(cid);
   await spSaveCloudSettings({ spotifyClientId: cid });
@@ -5324,6 +5393,7 @@ async function spStartPkceLogin(inputClientId) {
   try {
     localStorage.setItem(SP_PKCE_VERIFIER_KEY, verifier);
     localStorage.setItem(SP_PKCE_STATE_KEY, stateToken);
+    localStorage.setItem(SP_PKCE_REDIRECT_KEY, finalRedir);
   } catch (e) {}
   try {
     if (typeof session !== "undefined" && session) {
@@ -5338,13 +5408,98 @@ async function spStartPkceLogin(inputClientId) {
   const authParams = new URLSearchParams({
     client_id: cid,
     response_type: "code",
-    redirect_uri: spRedirectUri(),
+    redirect_uri: finalRedir,
     code_challenge_method: "S256",
     code_challenge: challenge,
     state: stateToken,
     scope: SP_SCOPES
   });
-  window.location.assign(SP_AUTH_URL + "?" + authParams.toString());
+  return { authUrl: SP_AUTH_URL + "?" + authParams.toString(), redirectUri: finalRedir, clientId: cid };
+}
+
+async function spStartPkceLogin(inputClientId, inputRedirectUri) {
+  const prep = await spPreparePkceAuth(inputClientId, inputRedirectUri);
+  if (!prep) return;
+  window.location.assign(prep.authUrl);
+}
+
+async function spExchangeCodeAndFinish(code, verifier, redirUri, cid, notifyFn) {
+  const j = await spExchangeToken({
+    client_id: cid,
+    grant_type: "authorization_code",
+    code: code,
+    redirect_uri: redirUri,
+    code_verifier: verifier
+  });
+  spPersistTokens({
+    accessToken: j.access_token,
+    refreshToken: j.refresh_token || "",
+    expiresAt: Date.now() + (Number(j.expires_in) || 3600) * 1000,
+    scope: j.scope || SP_SCOPES,
+    clientId: cid
+  });
+  spAuthErr = "";
+  await spFetchProfile();
+  if (me() === "Burak") {
+    await spSaveCloudSettings({ spotifyClientId: cid });
+    spInitSdk();
+    vnResolveAllCuratedViaSpotify(false);
+  }
+  vnSyncAuthCard();
+  if (notifyFn) notifyFn("Spotify hesabın başarıyla bağlandı ♥");
+}
+
+async function spCompleteFromPastedCallback(rawText) {
+  const txt = String(rawText || "").trim();
+  if (!txt) {
+    say("Spotify girişinden dönen adresi veya kodu yapıştırın.");
+    return;
+  }
+  let code = "", returnedState = "", errParam = "";
+  if (txt.includes("code=") || txt.includes("error=") || /^https?:\/\//i.test(txt)) {
+    try {
+      const u = /^https?:\/\//i.test(txt) ? new URL(txt) : new URL("https://dummy.local/?" + txt.replace(/^[?#]+/, ""));
+      code = u.searchParams.get("code") || "";
+      returnedState = u.searchParams.get("state") || "";
+      errParam = u.searchParams.get("error") || "";
+    } catch (e) {}
+  } else if (/^[A-Za-z0-9\-_]{20,}$/.test(txt)) {
+    code = txt;
+  }
+  if (errParam) {
+    spAuthErr = "Spotify girişi reddedildi (" + errParam + ").";
+    vnSyncAuthCard();
+    say(spAuthErr);
+    return;
+  }
+  if (!code) {
+    say("Yapıştırılan metinde '?code=' parametresi bulunamadı.");
+    return;
+  }
+  const savedState = (() => { try { return localStorage.getItem(SP_PKCE_STATE_KEY) || ""; } catch (e) { return ""; } })();
+  const verifier = (() => { try { return localStorage.getItem(SP_PKCE_VERIFIER_KEY) || ""; } catch (e) { return ""; } })();
+  const redirUsed = (() => { try { return localStorage.getItem(SP_PKCE_REDIRECT_KEY) || spRedirectUri(); } catch (e) { return spRedirectUri(); } })();
+  const cid = spGetClientId();
+  if (!cid || !verifier) {
+    say("Önce 'Giriş Linkini Tarayıcıda Aç' ile oturum başlatın.");
+    return;
+  }
+  if (returnedState && savedState && returnedState !== savedState) {
+    say("Güvenlik doğrulaması (state) eşleşmedi. Yeni bir giriş linki açın.");
+    return;
+  }
+  try {
+    localStorage.removeItem(SP_PKCE_STATE_KEY);
+    localStorage.removeItem(SP_PKCE_VERIFIER_KEY);
+    localStorage.removeItem(SP_PKCE_REDIRECT_KEY);
+  } catch (e) {}
+  try {
+    await spExchangeCodeAndFinish(code, verifier, redirUsed, cid, msg => say(msg));
+  } catch (e) {
+    spAuthErr = "Spotify erişim anahtarı alınamadı: " + (e.message || "Hata");
+    vnSyncAuthCard();
+    say(spAuthErr);
+  }
 }
 
 function spDisconnect() {
@@ -5400,9 +5555,11 @@ async function spHandleOAuthCallbackOnBoot() {
 
   const savedState = (() => { try { return localStorage.getItem(SP_PKCE_STATE_KEY) || ""; } catch (e) { return ""; } })();
   const verifier = (() => { try { return localStorage.getItem(SP_PKCE_VERIFIER_KEY) || ""; } catch (e) { return ""; } })();
+  const redirUsed = (() => { try { return localStorage.getItem(SP_PKCE_REDIRECT_KEY) || spRedirectUri(); } catch (e) { return spRedirectUri(); } })();
   try {
     localStorage.removeItem(SP_PKCE_STATE_KEY);
     localStorage.removeItem(SP_PKCE_VERIFIER_KEY);
+    localStorage.removeItem(SP_PKCE_REDIRECT_KEY);
   } catch (e) {}
 
   if (errParam) {
@@ -5426,29 +5583,7 @@ async function spHandleOAuthCallbackOnBoot() {
   }
 
   try {
-    const j = await spExchangeToken({
-      client_id: cid,
-      grant_type: "authorization_code",
-      code: code,
-      redirect_uri: spRedirectUri(),
-      code_verifier: verifier
-    });
-    spPersistTokens({
-      accessToken: j.access_token,
-      refreshToken: j.refresh_token || "",
-      expiresAt: Date.now() + (Number(j.expires_in) || 3600) * 1000,
-      scope: j.scope || SP_SCOPES,
-      clientId: cid
-    });
-    spAuthErr = "";
-    await spFetchProfile();
-    if (me() === "Burak") {
-      await spSaveCloudSettings({ spotifyClientId: cid });
-      spInitSdk();
-      vnResolveAllCuratedViaSpotify(false);
-    }
-    vnSyncAuthCard();
-    if (restoredSession) say("Spotify hesabın başarıyla bağlandı ♥");
+    await spExchangeCodeAndFinish(code, verifier, redirUsed, cid, msg => { if (restoredSession) say(msg); });
   } catch (e) {
     spAuthErr = "Spotify erişim anahtarı alınamadı: " + (e.message || "Hata");
     if (restoredSession) say(spAuthErr);
@@ -6165,6 +6300,8 @@ function vnSyncAuthCard() {
   }
   if (disBtn) disBtn.classList.toggle("hidden", !connected);
   if (refBtn) refBtn.classList.toggle("hidden", !connected);
+  const manBox = $("vnSpManualBox");
+  if (manBox && connected && !spAuthErr) manBox.classList.add("hidden");
 }
 
 function vnSyncPlaybackUI() {
@@ -6669,23 +6806,123 @@ sections.songs = c => {
     });
     authBox.appendChild(cidInput);
 
-    const redirUri = spRedirectUri();
+    const hasValidOrigin = spHasValidWebOrigin();
+    let redirEditOpen = false;
+    const redirInput = el("input", {
+      id: "vnSpRedirectInput",
+      type: "url",
+      class: "hidden",
+      value: spRedirectUri(),
+      placeholder: SP_DEFAULT_REDIRECT_URI,
+      "aria-label": "Spotify Redirect URI"
+    });
+    const redirTextEl = el("span", {
+      id: "vnSpUriText",
+      class: "vn-sp-uri-text",
+      text: "Redirect URI: " + spRedirectUri()
+    });
+    const syncRedirLabel = () => {
+      const cur = spRedirectUri();
+      redirTextEl.textContent = "Redirect URI: " + cur;
+      if (document.activeElement !== redirInput) redirInput.value = cur;
+    };
+    const editRedirBtn = el("button", {
+      type: "button",
+      class: "vn-sp-mini",
+      text: "Düzenle",
+      on: { click: () => {
+        redirEditOpen = !redirEditOpen;
+        redirInput.classList.toggle("hidden", !redirEditOpen);
+        editRedirBtn.textContent = redirEditOpen ? "Gizle" : "Düzenle";
+        if (redirEditOpen) redirInput.focus();
+      } }
+    });
+    const copyRedirBtn = el("button", {
+      type: "button",
+      class: "vn-sp-mini",
+      text: "Kopyala",
+      on: { click: () => {
+        const val = (redirEditOpen ? redirInput.value.trim() : spRedirectUri()) || spRedirectUri();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => say("Redirect URI kopyalandı: " + val)).catch(() => say(val));
+        } else {
+          say(val);
+        }
+      } }
+    });
+    redirInput.addEventListener("change", () => {
+      const chk = spValidateRedirectUri(redirInput.value);
+      if (!chk.ok) { say(chk.reason); return; }
+      if (chk.uri === spAutoRedirectUri()) spSetCustomRedirectUri("");
+      else spSetCustomRedirectUri(chk.uri);
+      syncRedirLabel();
+    });
+
     authBox.appendChild(
       el("div", { class: "vn-sp-uri-row" },
-        el("span", { class: "vn-sp-uri-text", text: "Redirect: " + redirUri, title: redirUri }),
+        redirTextEl,
+        el("div", { class: "vn-sp-uri-acts" }, copyRedirBtn, editRedirBtn)
+      )
+    );
+    authBox.appendChild(redirInput);
+
+    if (!hasValidOrigin) {
+      authBox.appendChild(
+        el("div", { class: "vn-sp-uri-warn" },
+          el("div", {
+            text: "Bu sayfa yerel dosya (" + window.location.protocol + ") üzerinden açıldığı için Spotify'a '" + spRedirectUri() + "' gönderilecek. Spotify Dashboard > Settings > Redirect URIs alanına bu adresi birebir ekleyip önce Add, sonra en alttan Save butonuna basın."
+          })
+        )
+      );
+    } else {
+      authBox.appendChild(
+        el("div", { class: "small" },
+          el("span", { text: "Spotify Dashboard → Settings → Redirect URIs alanına yukarıdaki adresi birebir ekleyip önce Add, sonra en alttan Save yapın." })
+        )
+      );
+    }
+
+    const manualBox = el("div", { id: "vnSpManualBox", class: "vn-sp-manual" + (hasValidOrigin ? " hidden" : "") });
+    const manualInput = el("input", {
+      id: "vnSpManualInput",
+      type: "text",
+      placeholder: "Tarayıcıdaki ?code=... dönüş adresini buraya yapıştırın",
+      "aria-label": "Spotify dönüş adresi veya kodu"
+    });
+    manualBox.appendChild(el("div", {
+      class: "small",
+      text: "Eğer uygulama içi yönlendirme yerel dosya nedeniyle geri dönemezse, tarayıcıda giriş yapıp adres çubuğundaki ?code=... linkini buraya yapıştırabilirsiniz:"
+    }));
+    manualBox.appendChild(
+      el("div", { class: "vn-sp-auth-acts" },
         el("button", {
           type: "button",
           class: "vn-sp-mini",
-          text: "Kopyala",
-          on: { click: () => {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(redirUri).then(() => say("Redirect URI kopyalandı.")).catch(() => say(redirUri));
-            } else {
-              say(redirUri);
-            }
-          } }
+          text: "🌐 Tarayıcıda Giriş Aç",
+          on: async () => {
+            const prep = await spPreparePkceAuth(cidInput.value, redirEditOpen ? redirInput.value : undefined);
+            if (!prep) return;
+            syncRedirLabel();
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(prep.authUrl).catch(() => {});
+              }
+            } catch (e) {}
+            const opened = window.open(prep.authUrl, "_blank");
+            if (!opened) window.location.assign(prep.authUrl);
+            else say("Giriş tarayıcıda açıldı; onay sonrası adres çubuğundaki linki kopyalayıp aşağı yapıştırın.");
+          }
         })
       )
+    );
+    manualBox.appendChild(manualInput);
+    manualBox.appendChild(
+      el("button", {
+        type: "button",
+        class: "vn-sp-auth-btn soft",
+        text: "Dönüş Linki / Kodu ile Bağlan",
+        on: () => spCompleteFromPastedCallback(manualInput.value)
+      })
     );
 
     const connectBtn = el("button", {
@@ -6693,7 +6930,7 @@ sections.songs = c => {
       id: "vnSpConnectBtn",
       class: "vn-sp-auth-btn",
       text: spHasToken() ? "Spotify Hesabını Yenile" : "Spotify Premium ile Bağlan",
-      on: { click: () => spStartPkceLogin(cidInput.value) }
+      on: () => spStartPkceLogin(cidInput.value, redirEditOpen ? redirInput.value : undefined)
     });
     const disconnectBtn = el("button", {
       type: "button",
@@ -6702,7 +6939,17 @@ sections.songs = c => {
       text: "Bağlantıyı Kes",
       on: { click: spDisconnect }
     });
-    authBox.appendChild(el("div", { class: "vn-sp-auth-acts" }, connectBtn, disconnectBtn));
+    const manualToggleBtn = el("button", {
+      type: "button",
+      class: "vn-sp-mini",
+      text: hasValidOrigin ? "Tarayıcı / Kod ile Bağlan" : "Kod Alanını Gizle",
+      on: () => {
+        const hiddenNow = manualBox.classList.toggle("hidden");
+        manualToggleBtn.textContent = hiddenNow ? "Tarayıcı / Kod ile Bağlan" : "Kod Alanını Gizle";
+      }
+    });
+    authBox.appendChild(el("div", { class: "vn-sp-auth-acts" }, connectBtn, disconnectBtn, manualToggleBtn));
+    authBox.appendChild(manualBox);
     wrap.appendChild(authBox);
   }
 
