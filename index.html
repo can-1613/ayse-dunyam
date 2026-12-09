@@ -1481,6 +1481,33 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 }
 .vn-vol-slider{flex:1;min-width:0}
 .vn-vol-pct{font-family:"JetBrains Mono",monospace;font-size:11px;color:#6c3e54;min-width:34px;text-align:right}
+.vn-ctrl-bar{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px;margin:10px auto 0}
+.vn-ctrl-times{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11px;color:#6c3e54}
+.vn-seek{width:100%}
+.vn-ctrl-btns{display:flex;justify-content:center;align-items:center;gap:14px}
+.vn-ctrl-btn{width:42px;height:42px;border-radius:50%;border:1px solid #e7b9cc;background:#fff;color:#c95d8a;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.vn-ctrl-btn.main{width:54px;height:54px;background:linear-gradient(135deg,#f7b6cf,#e97fae);color:#fff;border:0;font-size:18px}
+.vn-ctrl-btn:disabled{opacity:.5;cursor:default}
+
+/* Şarkılarımız: beyaz kartlar yerine uygulamanın pembe teması */
+#section.vn-pink-mode .vn-track{
+  background:linear-gradient(160deg,#fff6fa 0%,#fbe6ef 100%);
+  border:1px solid #f0c4d7;
+  box-shadow:0 6px 16px rgba(175,92,128,.10);
+}
+#section.vn-pink-mode .vn-track.active{border-color:#d86a99;box-shadow:0 8px 20px rgba(216,106,153,.20)}
+#section.vn-pink-mode .vn-track-title{color:#472235}
+#section.vn-pink-mode .vn-track-artist{color:#7a4d63}
+#section.vn-pink-mode .vn-stage{
+  background:linear-gradient(170deg,#fff8fb 0%,#fbe9f1 100%);
+  border:1px solid #f0c4d7;
+}
+#section.vn-pink-mode .vn-sp-auth{background:linear-gradient(160deg,#fff6fa,#fbe6ef);border:1px solid #f0c4d7}
+#section.vn-pink-mode .vn-sp-mini,
+#section.vn-pink-mode .vn-min-btn,
+#section.vn-pink-mode .vn-sp-auth-btn.soft{background:#fbe6ef;color:#5b2f45;border:1px solid #eec1d4}
+#section.vn-pink-mode .vn-search-box input{background:#fff9fc;border:1px solid #eec3d5;color:#4a2638}
+#section.vn-pink-mode .vn-search-res{background:#fff6fa;border:1px solid #f0c4d7}
 .vn-vol-hint{font-size:11px;color:#8e6076;text-align:center;line-height:1.35}
 
 /* Açılır / Kapanır Resmi Spotify Oynatıcı Paneli */
@@ -5882,6 +5909,8 @@ function spMountOrLoadEmbed(uri, autoplay) {
       });
       controller.addListener("playback_update", e => {
         const d = (e && e.data) || {};
+        vnProg = { pos: Number(d.position) || 0, dur: Number(d.duration) || 0 };
+        vnSyncProgressUI();
         const paused = !!d.isPaused;
         spEmbedPlaying = !paused;
         if (spEmbedPlaying && spPlayer && spSdkPlaying) {
@@ -5981,6 +6010,8 @@ function spInitSdk() {
     player.addListener("player_state_changed", st => {
       if (!st) return;
       spSdkPlaying = !st.paused;
+      vnProg = { pos: Number(st.position) || 0, dur: Number(st.duration) || 0 };
+      vnSyncProgressUI();
       if (spSdkPlaying && spEmbedCtrl && spEmbedPlaying) {
         try { spEmbedCtrl.pause(); } catch (e) {}
         spEmbedPlaying = false;
@@ -6541,6 +6572,50 @@ function vnSyncPlaybackUI() {
     const btn = row.querySelector(".vn-mini-btn.play");
     if (btn) btn.textContent = isRowPlaying ? "♫" : "▶";
   });
+}
+
+let vnProg = { pos: 0, dur: 0 };
+
+function vnFmtTime(ms) {
+  const sec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+  return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+
+function vnSyncProgressUI() {
+  const bar = $("vnSeek"), cur = $("vnTimeCur"), tot = $("vnTimeTot"), pb = $("vnPlayBtn");
+  const dur = Number(vnProg.dur) || 0;
+  const pos = Math.min(Number(vnProg.pos) || 0, dur || Number(vnProg.pos) || 0);
+  if (bar) {
+    bar.max = String(dur || 1000);
+    if (document.activeElement !== bar) bar.value = String(pos);
+    bar.disabled = !dur;
+    bar.style.setProperty("--vn-pct", dur ? Math.round(pos / dur * 100) + "%" : "0%");
+  }
+  if (cur) cur.textContent = vnFmtTime(pos);
+  if (tot) tot.textContent = vnFmtTime(dur);
+  if (pb) {
+    pb.textContent = vnState.playing ? "❚❚" : "▶";
+    pb.setAttribute("aria-label", vnState.playing ? "Duraklat" : "Oynat");
+  }
+}
+
+function vnUseSdk() {
+  return !!(spSdkReady && spPlayer && vnState.engine === "sdk");
+}
+
+function vnPlayPauseClick() {
+  if (vnUseSdk()) { spPlayer.togglePlay().catch(() => {}); return; }
+  if (spEmbedCtrl && spEmbedReady) { try { spEmbedCtrl.togglePlay(); } catch (e) {} }
+}
+
+function vnRestartClick() {
+  if (vnUseSdk()) { spPlayer.seek(0).catch(() => {}); return; }
+  if (spEmbedCtrl && spEmbedReady) { try { spEmbedCtrl.restart(); } catch (e) {} }
+}
+
+function vnSeekTo(ms) {
+  if (vnUseSdk()) { spPlayer.seek(ms).catch(() => {}); return; }
+  if (spEmbedCtrl && spEmbedReady) { try { spEmbedCtrl.seek(ms / 1000); } catch (e) {} }
 }
 
 function vnSyncVolumeUI() {
@@ -7278,6 +7353,29 @@ sections.songs = c => {
   );
   stage.appendChild(volBox);
 
+  // Şarkı kontrolleri (plağın altı): süre, ilerleme, baştan başlat, oynat/duraklat
+  const ctrlBar = el("div", { class: "vn-ctrl-bar" },
+    el("div", { class: "vn-ctrl-times" },
+      el("span", { id: "vnTimeCur", text: "0:00" }),
+      el("span", { id: "vnTimeTot", text: "0:00" })
+    ),
+    el("input", {
+      id: "vnSeek",
+      type: "range",
+      class: "vn-range vn-seek",
+      min: "0",
+      max: "1000",
+      value: "0",
+      "aria-label": "Şarkı konumu",
+      on: { change: e => vnSeekTo(Number(e.target.value) || 0) }
+    }),
+    el("div", { class: "vn-ctrl-btns" },
+      el("button", { id: "vnRestartBtn", type: "button", class: "vn-ctrl-btn", "aria-label": "Baştan başlat", text: "⟲", on: { click: () => vnRestartClick() } }),
+      el("button", { id: "vnPlayBtn", type: "button", class: "vn-ctrl-btn main", "aria-label": "Oynat", text: "▶", on: { click: () => vnPlayPauseClick() } })
+    )
+  );
+  stage.appendChild(ctrlBar);
+
   // Açılır / Kapanır Resmi Spotify Oynatıcı Paneli (DOM'da kalır; küçültülünce müzik kesilmez)
   const spHeadLeft = el("div", { class: "vn-sp-head-left" });
   spHeadLeft.innerHTML = VN_SVG.spotify + "<span>Spotify Resmi Oynatıcı</span>";
@@ -7918,6 +8016,32 @@ function toggleAsst() {
 }
 let speechBroken = false, speechWorking = false, audioQ = [], audioPlaying = false;
 let cachedTrMaleVoice = null;
+let cachedTrFemaleVoice = null;
+function pickTurkishFemaleVoice() {
+  if (!("speechSynthesis" in window) || !speechSynthesis.getVoices) return null;
+  const voices = speechSynthesis.getVoices() || [];
+  const trVoices = voices.filter(v => ((v.lang || "").toLowerCase().startsWith("tr")));
+  if (!trVoices.length) return null;
+  const femaleRe = /tr-tr-x-(?:cfs|efu|mfm|tmf)|(?:standard|wavenet)-[acd]\b|female|kadın|kadin|yelda|filiz|eda|seda|zeynep/i;
+  const maleRe = /tr-tr-x-(?:ama|tmc)|(?:standard|wavenet)-[be]\b|neural2-b|chirp3-hd-(?:charon|fenrir|orus|puck)|male|erkek|cem|tolga|kerem|ahmet|mehmet|emre/i;
+  let best = null, bestScore = -1;
+  for (const v of trVoices) {
+    const label = (v.name || "") + " " + (v.voiceURI || "");
+    if (maleRe.test(label) || !femaleRe.test(label)) continue;
+    let score = 100;
+    if (/google/i.test(label) || /tr-tr-x-/i.test(label)) score += 30;
+    if (v.localService) score += 20;
+    if (/tr[-_]TR/i.test(v.lang || "")) score += 10;
+    if (score > bestScore) { best = v; bestScore = score; }
+  }
+  cachedTrFemaleVoice = best;
+  return best;
+}
+function asistanVoiceForUser() {
+  return me() === "Ayşe"
+    ? (cachedTrFemaleVoice || pickTurkishFemaleVoice())
+    : (cachedTrMaleVoice || pickTurkishMaleVoice());
+}
 function pickTurkishMaleVoice() {
   if (!("speechSynthesis" in window) || !speechSynthesis.getVoices) return null;
   const voices = speechSynthesis.getVoices() || [];
@@ -7941,10 +8065,12 @@ function pickTurkishMaleVoice() {
 if ("speechSynthesis" in window) {
   try {
     pickTurkishMaleVoice();
+    pickTurkishFemaleVoice();
+    const onVoices = () => { pickTurkishMaleVoice(); pickTurkishFemaleVoice(); };
     if (speechSynthesis.addEventListener) {
-      speechSynthesis.addEventListener("voiceschanged", pickTurkishMaleVoice);
+      speechSynthesis.addEventListener("voiceschanged", onVoices);
     } else {
-      speechSynthesis.onvoiceschanged = pickTurkishMaleVoice;
+      speechSynthesis.onvoiceschanged = onVoices;
     }
   } catch (e) {}
 }
@@ -8016,8 +8142,8 @@ function speakText(t) {
     speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(t);
     u.lang = "tr-TR";
-    const maleVoice = cachedTrMaleVoice || pickTurkishMaleVoice();
-    if (maleVoice) u.voice = maleVoice;
+    const userVoice = asistanVoiceForUser();
+    if (userVoice) u.voice = userVoice;
     let started = false, ended = false;
     const finishSpeech = () => {
       if (ended) return;
