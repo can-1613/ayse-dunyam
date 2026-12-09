@@ -4867,6 +4867,42 @@ const vnLyricsCache = new Map();
 const vnLyricsInflight = new Map();
 const vnAndroidMusicPending = new Map();
 const vnLocalTracks = [];
+
+/* ---------- Resmi YouTube Data API v3 ile otomatik şarkı/kapak arama ----------
+   1) https://console.cloud.google.com adresine gidip bir proje oluştur.
+   2) "APIs & Services" > "Library" içinden "YouTube Data API v3" özelliğini etkinleştir.
+   3) "Credentials" sekmesinden ücretsiz bir API Key üret.
+   4) Aşağıdaki satıra kendi anahtarını yapıştır. (Anahtarı Google Cloud panelinden
+      "HTTP referrer" kısıtlamasıyla sadece kendi sitenin adresine kilitlemen önerilir,
+      çünkü bu anahtar sayfa kaynak kodunda herkese görünür olur.)
+*/
+const YT_DATA_API_KEY = "AIzaSyAsh30uDPcuWTEDkRYnNmM0YzSClihn2l8";
+
+async function vnSearchYoutubeOfficial(title, artist) {
+  if (!YT_DATA_API_KEY || YT_DATA_API_KEY.indexOf("BURAYA_") === 0) return [];
+  const q = encodeURIComponent([title, artist].filter(Boolean).join(" ") + " official audio");
+  const url = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=5&videoCategoryId=10&q=" + q + "&key=" + YT_DATA_API_KEY;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    return items.map(it => {
+      const vid = it.id && it.id.videoId;
+      const thumbs = (it.snippet && it.snippet.thumbnails) || {};
+      const thumb = (thumbs.high || thumbs.medium || thumbs.default || {}).url
+        || (vid ? "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg" : "");
+      return {
+        id: vid,
+        title: (it.snippet && it.snippet.title) || title || "",
+        owner: (it.snippet && it.snippet.channelTitle) || artist || "",
+        artwork: thumb
+      };
+    }).filter(c => c.id);
+  } catch (e) {
+    return [];
+  }
+}
 let vnSearchResults = [];
 let vnSearchQuery = "";
 let vnSearchLoading = false;
@@ -4914,7 +4950,9 @@ window.__onAndroidMusicResolve = function(reqId, ok, jsonStr) {
 
 function vnResolveAndroidYt(title, artist) {
   if (!window.AndroidBridge || typeof window.AndroidBridge.resolveTrackSources !== "function") {
-    return Promise.resolve([]);
+    // Native köprü yoksa (örn. tarayıcıda ya da henüz bridge eklenmemiş APK'da)
+    // resmi YouTube Data API v3 araması ile aynı şekilde video+kapak bul.
+    return vnSearchYoutubeOfficial(title, artist);
   }
   const reqId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
   return new Promise(resolve => {
@@ -5317,7 +5355,7 @@ async function vnLoadYtVideo(videoId, token) {
         modestbranding: 1,
         playsinline: 1,
         enablejsapi: 1,
-        origin: window.location.origin
+        ...(/^https?:$/.test(window.location.protocol) ? { origin: window.location.origin } : {})
       },
       events: {
         onReady: ev => {
@@ -5712,9 +5750,11 @@ async function vnPlayTrack(track, customQueue) {
     vnState.engine = "none";
     vnState.loading = false;
     vnState.playing = false;
-    vnState.err = window.AndroidBridge && typeof window.AndroidBridge.resolveTrackSources === "function"
+    const hasResolver = (window.AndroidBridge && typeof window.AndroidBridge.resolveTrackSources === "function")
+      || (YT_DATA_API_KEY && YT_DATA_API_KEY.indexOf("BURAYA_") !== 0);
+    vnState.err = hasResolver
       ? "Bu parça için tam süreli kaynak bulunamadı. İnternet bağlantınızı kontrol edin."
-      : "Tam süreli müzik kaynağı yalnızca Android uygulamasında veya YouTube bağlantısıyla çalınır.";
+      : "Tam süreli müzik kaynağı için ayarlardan bir YouTube API anahtarı tanımlanmalı veya bir YouTube bağlantısı eklenmeli.";
     vnSyncStageHeader();
   }
 }
