@@ -1296,7 +1296,7 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 
 /* Burak Tek Seferlik Spotify PKCE Bağlantı Kartı */
 .vn-sp-auth{
-  display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;
+  display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;min-width:0;max-width:100%;box-sizing:border-box;
   background:linear-gradient(160deg,#ffffff,#fdf1f6);border:1px solid #f0c4d7;
   box-shadow:0 4px 14px rgba(175,92,128,.08);
 }
@@ -1309,20 +1309,29 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 .vn-sp-pill.ok{background:#edf9f1;border-color:#bde6ca;color:#1f5e38}
 .vn-sp-pill.ok .vn-sp-pill-dot{background:#25a858}
 .vn-sp-uri-row{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:7px 9px;border-radius:12px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:7px 9px;border-radius:12px;min-width:0;
   background:#fff7fa;border:1px solid #f2cadb;font-size:11px;color:#6b3e54;
 }
 .vn-sp-uri-text{
-  flex:1 1 180px;min-width:0;word-break:break-all;white-space:normal;line-height:1.35;
+  flex:1 1 180px;min-width:0;overflow-wrap:anywhere;word-break:break-word;white-space:normal;line-height:1.35;
   font-family:"JetBrains Mono",monospace;font-size:10.5px;
 }
 .vn-sp-uri-acts{display:flex;gap:5px;flex:0 0 auto}
 .vn-sp-uri-warn{
-  padding:7px 9px;border-radius:11px;font-size:11px;line-height:1.4;
+  padding:8px 10px;border-radius:11px;font-size:11px;line-height:1.45;min-width:0;
+  overflow-wrap:anywhere;word-break:break-word;
   background:#fff4e8;border:1px solid #f1cfa8;color:#7a4414;
 }
+.vn-sp-msg{
+  padding:8px 10px;border-radius:11px;font-size:11.5px;line-height:1.4;font-weight:600;min-width:0;
+  overflow-wrap:anywhere;word-break:break-word;
+  background:#fae8ef;border:1px solid #efc0d4;color:#5a2640;
+}
+.vn-sp-msg.ok{background:#edf9f1;border-color:#bde6ca;color:#1f5e38}
+.vn-sp-msg.err{background:#fde8ef;border-color:#f1b4c8;color:#8c2647}
+.vn-sp-msg.hidden{display:none}
 .vn-sp-manual{
-  display:flex;flex-direction:column;gap:6px;padding:8px 9px;border-radius:12px;
+  display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;min-width:0;
   background:#fffafc;border:1px dashed #e6b2c7;
 }
 .vn-sp-manual.hidden{display:none}
@@ -1331,14 +1340,17 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
   background:#ffffff;color:#5b2f45;border:1px solid #ecc0d3;box-shadow:none;
 }
 .vn-sp-auth-acts{display:flex;flex-wrap:wrap;gap:8px}
+.vn-sp-auth-acts > .vn-sp-auth-btn{flex:1 1 130px}
 .vn-sp-auth-btn{
-  flex:1 1 130px;min-height:42px;padding:8px 12px;border-radius:13px;font-size:12.5px;font-weight:700;
-  background:linear-gradient(135deg,#e581a9,#d66794);color:#ffffff;border:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;
+  width:100%;min-height:42px;height:auto;padding:9px 12px;border-radius:13px;font-size:12.5px;font-weight:700;
+  background:linear-gradient(135deg,#e581a9,#d66794);color:#ffffff;border:0;box-sizing:border-box;
   box-shadow:0 4px 12px rgba(214,103,148,.22);
 }
 .vn-sp-auth-btn.soft{
   background:#ffffff;color:#5b2f45;border:1px solid #ecc0d3;box-shadow:none;
 }
+.vn-sp-auth-btn:disabled{opacity:.65;cursor:default}
 
 /* Pastel Pembe Plak Sahnesi */
 .vn-stage{
@@ -5180,16 +5192,120 @@ function vnTrackKey(track) {
 function spRandomStr(len) {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
   const arr = new Uint8Array(len);
-  crypto.getRandomValues(arr);
+  if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+    window.crypto.getRandomValues(arr);
+  } else {
+    for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
+  }
   return Array.from(arr, b => chars[b % chars.length]).join("");
 }
-async function spSha256B64Url(plain) {
-  const data = new TextEncoder().encode(plain);
-  const hash = await crypto.subtle.digest("SHA-256", data);
-  const bytes = new Uint8Array(hash);
+function spUtf8Bytes(str) {
+  if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str);
+  const s = unescape(encodeURIComponent(str));
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+function spSha256Pure(bytes) {
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l = bytes.length;
+  const totalLen = Math.ceil((l + 9) / 64) * 64;
+  const msg = new Uint8Array(totalLen);
+  msg.set(bytes);
+  msg[l] = 0x80;
+  const bitLenHi = Math.floor((l * 8) / 0x100000000);
+  const bitLenLo = (l * 8) >>> 0;
+  const dv = new DataView(msg.buffer);
+  dv.setUint32(totalLen - 8, bitLenHi, false);
+  dv.setUint32(totalLen - 4, bitLenLo, false);
+  const w = new Int32Array(64);
+  for (let off = 0; off < totalLen; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getInt32(off + i * 4, false);
+    for (let i = 16; i < 64; i++) {
+      const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+      const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ ((~e) & g);
+      const temp1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + temp1) | 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  const out = new Uint8Array(32);
+  const outView = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) outView.setUint32(i * 4, H[i], false);
+  return out;
+}
+function spBytesToB64Url(bytes) {
   let bin = "";
-  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function spSha256B64UrlSync(plain) {
+  return spBytesToB64Url(spSha256Pure(spUtf8Bytes(plain)));
+}
+function vnCopyTextFallbackSync(val) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = val;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, val.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return !!ok;
+  } catch (e) {
+    return false;
+  }
+}
+function vnCopyTextSync(text) {
+  const val = String(text || "");
+  if (!val) return false;
+  if (vnCopyTextFallbackSync(val)) return true;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+    try { navigator.clipboard.writeText(val).catch(() => {}); return true; } catch (e) {}
+  }
+  return false;
+}
+function spSetAuthMsg(msg, kind) {
+  const elMsg = $("vnSpAuthMsg");
+  if (elMsg) {
+    elMsg.classList.remove("ok", "err", "hidden");
+    if (!msg) {
+      elMsg.textContent = "";
+      elMsg.classList.add("hidden");
+    } else {
+      elMsg.textContent = msg;
+      if (kind === "ok") elMsg.classList.add("ok");
+      else if (kind === "err") elMsg.classList.add("err");
+    }
+  }
+  if (msg) say(msg);
 }
 
 async function spSaveCloudSettings(patchObj) {
@@ -5363,33 +5479,29 @@ async function spFetchProfile() {
   }
 }
 
-async function spPreparePkceAuth(inputClientId, inputRedirectUri) {
+function spPreparePkceAuth(inputClientId, inputRedirectUri) {
   if (me() !== "Burak") return null;
   const cid = String(inputClientId || spGetClientId()).trim();
-  if (!cid || cid.length < 16) {
-    say("Lütfen geçerli Spotify Client ID değerini girin.");
+  if (!cid || cid.length < 16 || /\s/.test(cid)) {
+    spSetAuthMsg("Lütfen Spotify Developer Dashboard'daki geçerli Client ID değerini girin.", "err");
     return null;
   }
   const rawRedir = inputRedirectUri !== undefined ? String(inputRedirectUri).trim() : spRedirectUri();
   const redirChk = spValidateRedirectUri(rawRedir || spRedirectUri());
   if (!redirChk.ok) {
-    say(redirChk.reason);
+    spSetAuthMsg(redirChk.reason, "err");
     return null;
   }
   const finalRedir = redirChk.uri;
   if (finalRedir === spAutoRedirectUri()) spSetCustomRedirectUri("");
   else spSetCustomRedirectUri(finalRedir);
 
-  if (!window.crypto || !crypto.subtle) {
-    say("Bu ortam PKCE şifrelemesini desteklemiyor.");
-    return null;
-  }
   spSetClientId(cid);
-  await spSaveCloudSettings({ spotifyClientId: cid });
+  spSaveCloudSettings({ spotifyClientId: cid }).catch(() => {});
 
   const verifier = spRandomStr(64);
   const stateToken = spRandomStr(24);
-  const challenge = await spSha256B64Url(verifier);
+  const challenge = spSha256B64UrlSync(verifier);
   try {
     localStorage.setItem(SP_PKCE_VERIFIER_KEY, verifier);
     localStorage.setItem(SP_PKCE_STATE_KEY, stateToken);
@@ -5417,10 +5529,32 @@ async function spPreparePkceAuth(inputClientId, inputRedirectUri) {
   return { authUrl: SP_AUTH_URL + "?" + authParams.toString(), redirectUri: finalRedir, clientId: cid };
 }
 
-async function spStartPkceLogin(inputClientId, inputRedirectUri) {
-  const prep = await spPreparePkceAuth(inputClientId, inputRedirectUri);
-  if (!prep) return;
+function spStartPkceLogin(inputClientId, inputRedirectUri) {
+  const prep = spPreparePkceAuth(inputClientId, inputRedirectUri);
+  if (!prep) return false;
+  spSetAuthMsg("Spotify giriş sayfasına yönlendiriliyor...", "info");
   window.location.assign(prep.authUrl);
+  return true;
+}
+
+function spOpenExternalUrl(url) {
+  try {
+    const w = window.open(url, "_blank", "noopener");
+    if (w) return true;
+  } catch (e) {}
+  try {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 async function spExchangeCodeAndFinish(code, verifier, redirUri, cid, notifyFn) {
@@ -5452,53 +5586,64 @@ async function spExchangeCodeAndFinish(code, verifier, redirUri, cid, notifyFn) 
 async function spCompleteFromPastedCallback(rawText) {
   const txt = String(rawText || "").trim();
   if (!txt) {
-    say("Spotify girişinden dönen adresi veya kodu yapıştırın.");
-    return;
+    spSetAuthMsg("Tarayıcıdaki Spotify dönüş adresini (?code=...) veya kodu yapıştırın.", "err");
+    return false;
   }
   let code = "", returnedState = "", errParam = "";
-  if (txt.includes("code=") || txt.includes("error=") || /^https?:\/\//i.test(txt)) {
+  const cleaned = txt.replace(/\s+/g, "");
+  if (cleaned.includes("code=") || cleaned.includes("error=") || /^https?:\/\//i.test(cleaned)) {
     try {
-      const u = /^https?:\/\//i.test(txt) ? new URL(txt) : new URL("https://dummy.local/?" + txt.replace(/^[?#]+/, ""));
+      const normalized = /^https?:\/\//i.test(cleaned) ? cleaned : ("https://dummy.local/?" + cleaned.replace(/^[?#]+/, ""));
+      const u = new URL(normalized);
       code = u.searchParams.get("code") || "";
       returnedState = u.searchParams.get("state") || "";
       errParam = u.searchParams.get("error") || "";
+      if (!code && u.hash && u.hash.includes("code=")) {
+        const hParams = new URLSearchParams(u.hash.replace(/^#/, ""));
+        code = hParams.get("code") || "";
+        returnedState = returnedState || hParams.get("state") || "";
+        errParam = errParam || hParams.get("error") || "";
+      }
     } catch (e) {}
-  } else if (/^[A-Za-z0-9\-_]{20,}$/.test(txt)) {
-    code = txt;
+  } else if (/^[A-Za-z0-9\-_]{20,}$/.test(cleaned)) {
+    code = cleaned;
   }
   if (errParam) {
     spAuthErr = "Spotify girişi reddedildi (" + errParam + ").";
     vnSyncAuthCard();
-    say(spAuthErr);
-    return;
+    spSetAuthMsg(spAuthErr, "err");
+    return false;
   }
   if (!code) {
-    say("Yapıştırılan metinde '?code=' parametresi bulunamadı.");
-    return;
+    spSetAuthMsg("Yapıştırılan metinde '?code=' parametresi bulunamadı.", "err");
+    return false;
   }
   const savedState = (() => { try { return localStorage.getItem(SP_PKCE_STATE_KEY) || ""; } catch (e) { return ""; } })();
   const verifier = (() => { try { return localStorage.getItem(SP_PKCE_VERIFIER_KEY) || ""; } catch (e) { return ""; } })();
   const redirUsed = (() => { try { return localStorage.getItem(SP_PKCE_REDIRECT_KEY) || spRedirectUri(); } catch (e) { return spRedirectUri(); } })();
   const cid = spGetClientId();
   if (!cid || !verifier) {
-    say("Önce 'Giriş Linkini Tarayıcıda Aç' ile oturum başlatın.");
-    return;
+    spSetAuthMsg("Önce 'Tarayıcıda Giriş Aç' butonuna basıp Spotify girişini başlatın.", "err");
+    return false;
   }
   if (returnedState && savedState && returnedState !== savedState) {
-    say("Güvenlik doğrulaması (state) eşleşmedi. Yeni bir giriş linki açın.");
-    return;
+    spSetAuthMsg("Güvenlik doğrulaması (state) eşleşmedi. Yeni bir giriş linki açın.", "err");
+    return false;
   }
+  spSetAuthMsg("Spotify erişim anahtarı alınıyor...", "info");
   try {
-    localStorage.removeItem(SP_PKCE_STATE_KEY);
-    localStorage.removeItem(SP_PKCE_VERIFIER_KEY);
-    localStorage.removeItem(SP_PKCE_REDIRECT_KEY);
-  } catch (e) {}
-  try {
-    await spExchangeCodeAndFinish(code, verifier, redirUsed, cid, msg => say(msg));
+    await spExchangeCodeAndFinish(code, verifier, redirUsed, cid, msg => spSetAuthMsg(msg, "ok"));
+    try {
+      localStorage.removeItem(SP_PKCE_STATE_KEY);
+      localStorage.removeItem(SP_PKCE_VERIFIER_KEY);
+      localStorage.removeItem(SP_PKCE_REDIRECT_KEY);
+    } catch (e) {}
+    return true;
   } catch (e) {
     spAuthErr = "Spotify erişim anahtarı alınamadı: " + (e.message || "Hata");
     vnSyncAuthCard();
-    say(spAuthErr);
+    spSetAuthMsg(spAuthErr, "err");
+    return false;
   }
 }
 
@@ -5516,7 +5661,7 @@ function spDisconnect() {
   }
   vnSyncAuthCard();
   vnSyncVolumeUI();
-  say("Spotify oturumu kapatıldı.");
+  spSetAuthMsg("Spotify oturumu kapatıldı.", "info");
 }
 
 async function spHandleOAuthCallbackOnBoot() {
@@ -5564,42 +5709,65 @@ async function spHandleOAuthCallbackOnBoot() {
 
   if (errParam) {
     spAuthErr = "Spotify girişi iptal edildi veya reddedildi (" + errParam + ").";
-    if (restoredSession) say(spAuthErr);
+    if (restoredSession) spSetAuthMsg(spAuthErr, "err");
     vnSyncAuthCard();
     return;
   }
   if (!code || !verifier || !savedState || savedState !== returnedState) {
     spAuthErr = "Spotify güvenlik doğrulaması (PKCE state) eşleşmedi. Tekrar deneyin.";
-    if (restoredSession) say(spAuthErr);
+    if (restoredSession) spSetAuthMsg(spAuthErr, "err");
     vnSyncAuthCard();
     return;
   }
   const cid = spGetClientId();
   if (!cid) {
     spAuthErr = "Spotify Client ID bulunamadı.";
-    if (restoredSession) say(spAuthErr);
+    if (restoredSession) spSetAuthMsg(spAuthErr, "err");
     vnSyncAuthCard();
     return;
   }
 
   try {
-    await spExchangeCodeAndFinish(code, verifier, redirUsed, cid, msg => { if (restoredSession) say(msg); });
+    await spExchangeCodeAndFinish(code, verifier, redirUsed, cid, msg => { if (restoredSession) spSetAuthMsg(msg, "ok"); });
   } catch (e) {
     spAuthErr = "Spotify erişim anahtarı alınamadı: " + (e.message || "Hata");
-    if (restoredSession) say(spAuthErr);
+    if (restoredSession) spSetAuthMsg(spAuthErr, "err");
     vnSyncAuthCard();
   }
 }
 
-/* --- Resmi Spotify Embed IFrame API --- */
+/* --- Resmi Spotify Embed IFrame API (+ Doğrudan IFrame Yedeği) --- */
+let spEmbedFallbackMode = false;
+let spEmbedFallbackTimer = null;
+
+function spMountDirectEmbedIframe(host, uri) {
+  if (!host) return;
+  const sid = spExtractTrackId(uri);
+  if (!sid) {
+    host.innerHTML = '<div class="vn-sp-embed-placeholder">Spotify oynatıcısı şu an yüklenemedi.</div>';
+    return;
+  }
+  spEmbedCurrentUri = uri;
+  host.innerHTML = "";
+  const ifr = document.createElement("iframe");
+  ifr.src = "https://open.spotify.com/embed/track/" + encodeURIComponent(sid) + "?utm_source=generator";
+  ifr.width = "100%";
+  ifr.height = "152";
+  ifr.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
+  ifr.setAttribute("loading", "lazy");
+  ifr.title = "Spotify Resmi Oynatıcı";
+  host.appendChild(ifr);
+}
+
 function spEnsureEmbedApi() {
-  if (spEmbedApiReady || spEmbedApiLoading) return;
+  if (spEmbedApiReady || spEmbedApiLoading || spEmbedFallbackMode) return;
   spEmbedApiLoading = true;
   const prevReady = window.onSpotifyIframeApiReady;
   window.onSpotifyIframeApiReady = IFrameAPI => {
     if (typeof prevReady === "function") {
       try { prevReady(IFrameAPI); } catch (e) {}
     }
+    if (spEmbedFallbackTimer) { clearTimeout(spEmbedFallbackTimer); spEmbedFallbackTimer = null; }
     spIframeApi = IFrameAPI;
     spEmbedApiReady = true;
     spEmbedApiLoading = false;
@@ -5616,18 +5784,44 @@ function spEnsureEmbedApi() {
     s.src = "https://open.spotify.com/embed/iframe-api/v1";
     s.async = true;
     s.dataset.spEmbedApi = "1";
-    s.onerror = () => { spEmbedApiLoading = false; };
+    s.onerror = () => {
+      spEmbedApiLoading = false;
+      spEmbedFallbackMode = true;
+      if (spEmbedFallbackTimer) { clearTimeout(spEmbedFallbackTimer); spEmbedFallbackTimer = null; }
+      const host = $("vnSpEmbedHost");
+      if (host && spEmbedPendingUri) {
+        const uri = spEmbedPendingUri;
+        spEmbedPendingUri = "";
+        spMountDirectEmbedIframe(host, uri);
+      }
+    };
     document.head.appendChild(s);
   }
 }
 
 function spMountOrLoadEmbed(uri, autoplay) {
   if (!uri) return;
-  spEnsureEmbedApi();
   const host = $("vnSpEmbedHost");
+  if (spEmbedFallbackMode) {
+    if (host) spMountDirectEmbedIframe(host, uri);
+    return;
+  }
+  spEnsureEmbedApi();
   if (!host || !spEmbedApiReady || !spIframeApi) {
     spEmbedPendingUri = uri;
     spEmbedPendingAutoplay = !!autoplay;
+    if (!spEmbedFallbackTimer) {
+      spEmbedFallbackTimer = setTimeout(() => {
+        spEmbedFallbackTimer = null;
+        if (!spEmbedApiReady && spEmbedPendingUri) {
+          spEmbedFallbackMode = true;
+          const h = $("vnSpEmbedHost");
+          const pending = spEmbedPendingUri;
+          spEmbedPendingUri = "";
+          if (h) spMountDirectEmbedIframe(h, pending);
+        }
+      }, 4500);
+    }
     return;
   }
   if (spEmbedCtrl && spEmbedReady) {
@@ -5709,7 +5903,8 @@ function spMountOrLoadEmbed(uri, autoplay) {
   } catch (e) {
     spEmbedCreating = false;
     spEmbedReady = false;
-    host.innerHTML = '<div class="vn-sp-embed-placeholder">Spotify oynatıcısı şu an yüklenemedi.</div>';
+    spEmbedFallbackMode = true;
+    spMountDirectEmbedIframe(host, uri);
   }
 }
 
@@ -6282,7 +6477,7 @@ function vnSyncSpotifyPanelUI() {
 
 function vnSyncAuthCard() {
   const pill = $("vnSpStatusPill"), txt = $("vnSpStatusText"), sub = $("vnSpStatusSub");
-  const disBtn = $("vnSpDisconnectBtn"), refBtn = $("vnSpResyncBtn");
+  const disBtn = $("vnSpDisconnectBtn"), refBtn = $("vnSpResyncBtn"), connBtn = $("vnSpConnectBtn");
   if (!pill || !txt) return;
   const connected = spHasToken();
   pill.classList.toggle("ok", connected && !spAuthErr);
@@ -6298,10 +6493,11 @@ function vnSyncAuthCard() {
     txt.textContent = "Spotify Bağlı Değil";
     if (sub) sub.textContent = "Spotify Developer Dashboard'dan Client ID girip tek sefer bağlanın; Ayşe'de ayrıca giriş istenmez.";
   }
+  if (connBtn) connBtn.textContent = connected ? "Spotify Hesabını Yenile" : "Spotify Premium ile Bağlan";
   if (disBtn) disBtn.classList.toggle("hidden", !connected);
   if (refBtn) refBtn.classList.toggle("hidden", !connected);
   const manBox = $("vnSpManualBox");
-  if (manBox && connected && !spAuthErr) manBox.classList.add("hidden");
+  if (manBox) manBox.classList.toggle("hidden", spHasValidWebOrigin() && !spAuthErr ? true : (connected && !spAuthErr));
 }
 
 function vnSyncPlaybackUI() {
@@ -6802,69 +6998,47 @@ sections.songs = c => {
       type: "text",
       value: spGetClientId(),
       placeholder: "Spotify Client ID (Örn. 32 haneli kimlik)",
-      "aria-label": "Spotify Client ID"
+      "aria-label": "Spotify Client ID",
+      on: {
+        input: e => {
+          spSetClientId(e.target.value.trim());
+          spSetAuthMsg("", "");
+        },
+        change: e => spSetClientId(e.target.value.trim())
+      }
     });
     authBox.appendChild(cidInput);
 
     const hasValidOrigin = spHasValidWebOrigin();
-    let redirEditOpen = false;
-    const redirInput = el("input", {
-      id: "vnSpRedirectInput",
-      type: "url",
-      class: "hidden",
-      value: spRedirectUri(),
-      placeholder: SP_DEFAULT_REDIRECT_URI,
-      "aria-label": "Spotify Redirect URI"
-    });
     const redirTextEl = el("span", {
       id: "vnSpUriText",
       class: "vn-sp-uri-text",
       text: "Redirect URI: " + spRedirectUri()
     });
-    const syncRedirLabel = () => {
-      const cur = spRedirectUri();
-      redirTextEl.textContent = "Redirect URI: " + cur;
-      if (document.activeElement !== redirInput) redirInput.value = cur;
-    };
-    const editRedirBtn = el("button", {
-      type: "button",
-      class: "vn-sp-mini",
-      text: "Düzenle",
-      on: { click: () => {
-        redirEditOpen = !redirEditOpen;
-        redirInput.classList.toggle("hidden", !redirEditOpen);
-        editRedirBtn.textContent = redirEditOpen ? "Gizle" : "Düzenle";
-        if (redirEditOpen) redirInput.focus();
-      } }
-    });
     const copyRedirBtn = el("button", {
       type: "button",
+      id: "vnSpCopyUriBtn",
       class: "vn-sp-mini",
       text: "Kopyala",
       on: { click: () => {
-        const val = (redirEditOpen ? redirInput.value.trim() : spRedirectUri()) || spRedirectUri();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(val).then(() => say("Redirect URI kopyalandı: " + val)).catch(() => say(val));
+        const val = spRedirectUri();
+        const copied = vnCopyTextSync(val);
+        if (copied) {
+          copyRedirBtn.textContent = "Kopyalandı ✓";
+          setTimeout(() => { if (copyRedirBtn) copyRedirBtn.textContent = "Kopyala"; }, 1800);
+          spSetAuthMsg("Redirect URI kopyalandı: " + val, "ok");
         } else {
-          say(val);
+          spSetAuthMsg("Redirect URI: " + val, "info");
         }
       } }
-    });
-    redirInput.addEventListener("change", () => {
-      const chk = spValidateRedirectUri(redirInput.value);
-      if (!chk.ok) { say(chk.reason); return; }
-      if (chk.uri === spAutoRedirectUri()) spSetCustomRedirectUri("");
-      else spSetCustomRedirectUri(chk.uri);
-      syncRedirLabel();
     });
 
     authBox.appendChild(
       el("div", { class: "vn-sp-uri-row" },
         redirTextEl,
-        el("div", { class: "vn-sp-uri-acts" }, copyRedirBtn, editRedirBtn)
+        el("div", { class: "vn-sp-uri-acts" }, copyRedirBtn)
       )
     );
-    authBox.appendChild(redirInput);
 
     if (!hasValidOrigin) {
       authBox.appendChild(
@@ -6882,55 +7056,16 @@ sections.songs = c => {
       );
     }
 
-    const manualBox = el("div", { id: "vnSpManualBox", class: "vn-sp-manual" + (hasValidOrigin ? " hidden" : "") });
-    const manualInput = el("input", {
-      id: "vnSpManualInput",
-      type: "text",
-      placeholder: "Tarayıcıdaki ?code=... dönüş adresini buraya yapıştırın",
-      "aria-label": "Spotify dönüş adresi veya kodu"
-    });
-    manualBox.appendChild(el("div", {
-      class: "small",
-      text: "Eğer uygulama içi yönlendirme yerel dosya nedeniyle geri dönemezse, tarayıcıda giriş yapıp adres çubuğundaki ?code=... linkini buraya yapıştırabilirsiniz:"
-    }));
-    manualBox.appendChild(
-      el("div", { class: "vn-sp-auth-acts" },
-        el("button", {
-          type: "button",
-          class: "vn-sp-mini",
-          text: "🌐 Tarayıcıda Giriş Aç",
-          on: async () => {
-            const prep = await spPreparePkceAuth(cidInput.value, redirEditOpen ? redirInput.value : undefined);
-            if (!prep) return;
-            syncRedirLabel();
-            try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(prep.authUrl).catch(() => {});
-              }
-            } catch (e) {}
-            const opened = window.open(prep.authUrl, "_blank");
-            if (!opened) window.location.assign(prep.authUrl);
-            else say("Giriş tarayıcıda açıldı; onay sonrası adres çubuğundaki linki kopyalayıp aşağı yapıştırın.");
-          }
-        })
-      )
-    );
-    manualBox.appendChild(manualInput);
-    manualBox.appendChild(
-      el("button", {
-        type: "button",
-        class: "vn-sp-auth-btn soft",
-        text: "Dönüş Linki / Kodu ile Bağlan",
-        on: () => spCompleteFromPastedCallback(manualInput.value)
-      })
-    );
+    authBox.appendChild(el("div", { id: "vnSpAuthMsg", class: "vn-sp-msg hidden" }));
 
     const connectBtn = el("button", {
       type: "button",
       id: "vnSpConnectBtn",
       class: "vn-sp-auth-btn",
       text: spHasToken() ? "Spotify Hesabını Yenile" : "Spotify Premium ile Bağlan",
-      on: () => spStartPkceLogin(cidInput.value, redirEditOpen ? redirInput.value : undefined)
+      on: { click: () => {
+        spStartPkceLogin(cidInput.value);
+      } }
     });
     const disconnectBtn = el("button", {
       type: "button",
@@ -6939,16 +7074,72 @@ sections.songs = c => {
       text: "Bağlantıyı Kes",
       on: { click: spDisconnect }
     });
-    const manualToggleBtn = el("button", {
-      type: "button",
-      class: "vn-sp-mini",
-      text: hasValidOrigin ? "Tarayıcı / Kod ile Bağlan" : "Kod Alanını Gizle",
-      on: () => {
-        const hiddenNow = manualBox.classList.toggle("hidden");
-        manualToggleBtn.textContent = hiddenNow ? "Tarayıcı / Kod ile Bağlan" : "Kod Alanını Gizle";
+    authBox.appendChild(el("div", { class: "vn-sp-auth-acts" }, connectBtn, disconnectBtn));
+
+    const manualBox = el("div", { id: "vnSpManualBox", class: "vn-sp-manual" + (hasValidOrigin ? " hidden" : "") });
+    const manualInput = el("input", {
+      id: "vnSpManualInput",
+      type: "text",
+      placeholder: "Tarayıcıdaki ?code=... dönüş adresini buraya yapıştırın",
+      "aria-label": "Spotify dönüş adresi veya kodu",
+      on: {
+        keydown: e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            manualConnectBtn.click();
+          }
+        }
       }
     });
-    authBox.appendChild(el("div", { class: "vn-sp-auth-acts" }, connectBtn, disconnectBtn, manualToggleBtn));
+    const openBrowserBtn = el("button", {
+      type: "button",
+      id: "vnSpOpenBrowserBtn",
+      class: "vn-sp-auth-btn soft",
+      text: "🌐 Tarayıcıda Giriş Aç",
+      on: { click: () => {
+        const prep = spPreparePkceAuth(cidInput.value);
+        if (!prep) return;
+        const copied = vnCopyTextSync(prep.authUrl);
+        const opened = spOpenExternalUrl(prep.authUrl);
+        if (opened) {
+          spSetAuthMsg(
+            copied
+              ? "Giriş linki açıldı ve panoya kopyalandı. Tarayıcı açılmazsa linki Chrome'a yapıştırıp giriş yapın; dönen ?code=... adresini aşağı yapıştırın."
+              : "Giriş linki tarayıcıda açıldı. Onay sonrası adres çubuğundaki ?code=... linkini aşağı yapıştırın.",
+            "ok"
+          );
+        } else if (copied) {
+          spSetAuthMsg("Giriş linki panoya kopyalandı. Tarayıcıya yapıştırıp giriş yapın, ardından dönen ?code=... linkini aşağı yapıştırın.", "info");
+        } else {
+          window.location.assign(prep.authUrl);
+        }
+      } }
+    });
+    const manualConnectBtn = el("button", {
+      type: "button",
+      id: "vnSpManualConnectBtn",
+      class: "vn-sp-auth-btn",
+      text: "Dönüş Linki / Kodu ile Bağlan",
+      on: { click: async () => {
+        manualConnectBtn.disabled = true;
+        const prevTxt = manualConnectBtn.textContent;
+        manualConnectBtn.textContent = "Bağlanıyor...";
+        try {
+          const ok = await spCompleteFromPastedCallback(manualInput.value);
+          if (ok) manualInput.value = "";
+        } finally {
+          manualConnectBtn.disabled = false;
+          manualConnectBtn.textContent = prevTxt;
+        }
+      } }
+    });
+    manualBox.appendChild(el("div", {
+      class: "small",
+      text: "Uygulama içi yönlendirme yerel dosya (file:) nedeniyle geri dönemezse, tarayıcıda giriş yapıp adres çubuğundaki ?code=... linkini buraya yapıştırın:"
+    }));
+    manualBox.appendChild(openBrowserBtn);
+    manualBox.appendChild(manualInput);
+    manualBox.appendChild(manualConnectBtn);
     authBox.appendChild(manualBox);
     wrap.appendChild(authBox);
   }
