@@ -1242,48 +1242,102 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 .mic-acts{display:flex;flex-direction:column;gap:8px}
 .mic-acts button{width:100%}
 
-/* ---- Şarkılarımız: Inline Plak Oynatıcı & Katalog Arama ---- */
-.vn-wrap{display:flex;flex-direction:column;gap:12px}
-.vn-subnote{font-size:12px;color:#d6bedc;line-height:1.45;margin:-4px 0 2px}
+/* ---- Şarkılarımız: Pembe Pastel Premium Spotify Plak Oynatıcı ---- */
+#section.vn-pink-mode{
+  background:linear-gradient(168deg,#fffbfd 0%,#fdf1f6 54%,#fae5ee 100%);
+  border:1px solid #f2c4d7;
+  box-shadow:0 14px 32px rgba(135,58,95,.16),inset 0 1px 0 rgba(255,255,255,.92);
+  color:#4a2638;
+}
+#section.vn-pink-mode #closeSection{
+  background:#ffffff;color:#5a2f46;border:1px solid #eec1d4;
+  box-shadow:0 2px 8px rgba(175,92,128,.08);
+}
+#section.vn-pink-mode h2{color:#472235}
+#section.vn-pink-mode .small,#section.vn-pink-mode .status{color:#7a4d63}
+#section.vn-pink-mode input{
+  background:#ffffff;color:#4a2638;border:1px solid #ecc2d4;
+}
+#section.vn-pink-mode input::placeholder{color:#a87f93}
+#section.vn-pink-mode input:focus{border-color:#d86a99;box-shadow:0 0 0 3px rgba(216,106,153,.14)}
+
+.vn-wrap{display:flex;flex-direction:column;gap:12px;color:#4a2638}
+.vn-subnote{font-size:12.5px;color:#7a4d63;line-height:1.45;margin:-4px 0 2px}
 .vn-search-row{display:flex;gap:8px;align-items:center}
 .vn-search-box{position:relative;flex:1;min-width:0}
 .vn-search-box input{
   width:100%;margin:0;padding:11px 36px 11px 14px;border-radius:14px;font-size:13.5px;
-  background:rgba(10,7,18,.9);border:1px solid rgba(255,114,214,.26);color:#fff5fc;
+  background:#ffffff;border:1px solid #eec3d5;color:#4a2638;
 }
-.vn-search-box input:focus{border-color:var(--accent)}
+.vn-search-box input:focus{border-color:#d86a99}
 .vn-clear-btn{
   position:absolute;right:6px;top:50%;transform:translateY(-50%);
   width:28px;height:28px;min-width:28px;min-height:28px;padding:0;border-radius:50%;
-  background:rgba(255,255,255,.08);color:#ebd4eb;font-size:13px;line-height:1;box-shadow:none;
-  display:flex;align-items:center;justify-content:center;
+  background:#f7e4ec;color:#6d3e55;font-size:13px;line-height:1;box-shadow:none;
+  display:flex;align-items:center;justify-content:center;border:0;
 }
 .vn-clear-btn.hidden{display:none}
 .vn-search-btn{
   flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:14px;font-size:13px;font-weight:700;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
-  box-shadow:0 6px 16px rgba(255,72,196,.24);
+  background:linear-gradient(135deg,#e581a9,#d66794);color:#ffffff;border:0;
+  box-shadow:0 4px 12px rgba(214,103,148,.22);
 }
 .vn-search-res{
   display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:18px;
-  background:rgba(14,8,26,.88);border:1px solid rgba(168,102,255,.26);
+  background:#fffaf8;border:1px solid #f0c4d7;
+  box-shadow:0 6px 18px rgba(175,92,128,.09);
 }
 .vn-search-res.hidden{display:none}
-.vn-res-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:#e5c8e8;padding:0 2px 4px}
+.vn-res-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:#6c3c53;padding:0 2px 4px}
 .vn-res-close{
-  padding:4px 9px;border-radius:10px;font-size:11px;min-height:28px;
-  background:rgba(255,255,255,.07);color:#ebd4eb;box-shadow:none;
+  padding:4px 10px;border-radius:10px;font-size:11px;min-height:28px;
+  background:#fae6ee;color:#5c2f45;border:1px solid #efc6d7;box-shadow:none;
 }
 
-/* Inline Vinyl Turntable Stage */
+/* Burak Tek Seferlik Spotify PKCE Bağlantı Kartı */
+.vn-sp-auth{
+  display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;
+  background:linear-gradient(160deg,#ffffff,#fdf1f6);border:1px solid #f0c4d7;
+  box-shadow:0 4px 14px rgba(175,92,128,.08);
+}
+.vn-sp-auth-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vn-sp-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;color:#52293e;background:#fae5ee;border:1px solid #efc1d5;
+}
+.vn-sp-pill-dot{width:7px;height:7px;border-radius:50%;background:#d6799f;flex:0 0 7px}
+.vn-sp-pill.ok{background:#edf9f1;border-color:#bde6ca;color:#1f5e38}
+.vn-sp-pill.ok .vn-sp-pill-dot{background:#25a858}
+.vn-sp-uri-row{
+  display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;
+  background:#fff7fa;border:1px solid #f2cadb;font-size:11px;color:#6b3e54;
+}
+.vn-sp-uri-text{
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;
+}
+.vn-sp-mini{
+  flex:0 0 auto;min-height:32px;padding:0 10px;border-radius:10px;font-size:11px;font-weight:700;
+  background:#ffffff;color:#5b2f45;border:1px solid #ecc0d3;box-shadow:none;
+}
+.vn-sp-auth-acts{display:flex;flex-wrap:wrap;gap:8px}
+.vn-sp-auth-btn{
+  flex:1 1 130px;min-height:42px;padding:8px 12px;border-radius:13px;font-size:12.5px;font-weight:700;
+  background:linear-gradient(135deg,#e581a9,#d66794);color:#ffffff;border:0;
+  box-shadow:0 4px 12px rgba(214,103,148,.22);
+}
+.vn-sp-auth-btn.soft{
+  background:#ffffff;color:#5b2f45;border:1px solid #ecc0d3;box-shadow:none;
+}
+
+/* Pastel Pembe Plak Sahnesi */
 .vn-stage{
   overflow:hidden;border-radius:22px;
   background:
-    radial-gradient(ellipse 90% 60% at 50% 0%,rgba(255,72,196,.13),transparent 62%),
-    radial-gradient(ellipse 75% 55% at 85% 95%,rgba(159,107,255,.12),transparent 65%),
-    linear-gradient(162deg,rgba(26,14,44,.95),rgba(9,5,18,.98));
-  border:1px solid rgba(255,114,214,.34);
-  box-shadow:0 14px 32px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,220,248,.16);
+    radial-gradient(ellipse 90% 60% at 50% 0%,rgba(244,194,215,.36),transparent 65%),
+    linear-gradient(166deg,#ffffff 0%,#fdf2f6 56%,#f9e5ed 100%);
+  border:1px solid #f0c2d5;
+  box-shadow:0 10px 26px rgba(175,92,128,.12),inset 0 1px 0 #ffffff;
   padding:14px;display:flex;flex-direction:column;gap:12px;
   animation:vnReveal .28s cubic-bezier(.22,1,.36,1);
 }
@@ -1291,16 +1345,16 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 @keyframes vnReveal{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
 .vn-stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .vn-mode-badge{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
-  font-size:11px;font-weight:700;color:#ffd7f2;letter-spacing:.2px;
-  background:rgba(255,72,196,.14);border:1px solid rgba(255,114,214,.32);
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:11px;font-weight:700;color:#5b2d43;letter-spacing:.2px;
+  background:#fae6ee;border:1px solid #f0c2d5;
   max-width:calc(100% - 42px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.vn-mode-dot{width:6px;height:6px;border-radius:50%;background:#ff66d4;flex:0 0 6px}
-.vn-stage.playing .vn-mode-dot{box-shadow:0 0 8px #ff66d4}
+.vn-mode-dot{width:7px;height:7px;border-radius:50%;background:#d86a99;flex:0 0 7px}
+.vn-stage.playing .vn-mode-dot{background:#25a858}
 .vn-min-btn{
-  width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:10px;
-  background:rgba(255,255,255,.07);color:#f3dcf2;border:1px solid rgba(255,255,255,.14);
+  width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:10px;
+  background:#ffffff;color:#62344a;border:1px solid #eec1d4;
   font-size:14px;box-shadow:none;display:flex;align-items:center;justify-content:center;
 }
 
@@ -1309,22 +1363,22 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
   padding:6px 0 2px;min-height:208px;
 }
 .vn-platter{
-  position:relative;width:196px;height:196px;border-radius:50%;padding:4px;
-  background:radial-gradient(circle,rgba(255,114,214,.16),rgba(18,10,34,.92) 72%);
-  border:1px solid rgba(255,114,214,.28);
-  box-shadow:0 12px 28px rgba(0,0,0,.62),0 0 22px rgba(255,72,196,.14);
+  position:relative;width:196px;height:196px;border-radius:50%;padding:5px;
+  background:radial-gradient(circle,#fff5f8,#f2c6d7 76%);
+  border:1px solid #eab7cc;
+  box-shadow:0 10px 24px rgba(175,92,128,.18),inset 0 1px 0 #ffffff;
 }
 .vn-disc{
   position:relative;width:100%;height:100%;border-radius:50%;
   background:
     repeating-radial-gradient(
       circle at 50% 50%,
-      #14121b 0px,
-      #14121b 2px,
-      #09080d 2.5px,
-      #09080d 4.2px
+      #271720 0px,
+      #271720 2px,
+      #180e14 2.5px,
+      #180e14 4.2px
     );
-  box-shadow:inset 0 0 18px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.07);
+  box-shadow:inset 0 0 16px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,235,244,.16);
   display:flex;align-items:center;justify-content:center;
   will-change:transform;
   animation:vnSpin 6s linear infinite;
@@ -1334,30 +1388,30 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 @keyframes vnSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.vn-disc{animation:none}}
 .vn-sheen{
-  position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+  position:absolute;inset:5px;border-radius:50%;pointer-events:none;
   background:conic-gradient(
     from 35deg,
-    rgba(255,255,255,.09) 0deg,
+    rgba(255,255,255,.14) 0deg,
     transparent 34deg,
     transparent 165deg,
-    rgba(255,130,220,.08) 198deg,
+    rgba(255,204,226,.16) 198deg,
     transparent 232deg,
     transparent 360deg
   );
 }
 .vn-label{
   position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;
-  border:2px solid rgba(255,180,235,.48);
-  background:radial-gradient(circle at 35% 30%,#3d1d5c,#140b24);
-  box-shadow:0 0 0 4px rgba(10,6,18,.88),0 2px 10px rgba(0,0,0,.65);
+  border:2.5px solid #fff5f9;
+  background:radial-gradient(circle at 35% 30%,#f5bfd4,#d982a6);
+  box-shadow:0 0 0 4px rgba(32,16,24,.75),0 2px 8px rgba(0,0,0,.28);
   display:flex;align-items:center;justify-content:center;
 }
 .vn-label img{width:100%;height:100%;object-fit:cover;display:block}
-.vn-label-fb{font-size:24px;color:#ff84e0}
+.vn-label-fb{font-size:24px;color:#ffffff}
 .vn-spindle{
   position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;
-  border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0fa,#b784b8 55%,#392248);
-  border:1.5px solid rgba(10,6,18,.92);box-shadow:0 1px 4px rgba(0,0,0,.7);z-index:2;
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,#eab8cd 62%,#8f516d);
+  border:1.5px solid #4a2638;box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:2;
 }
 .vn-arm{
   position:absolute;top:10px;right:calc(50% - 118px);width:54px;height:112px;
@@ -1373,137 +1427,157 @@ body.member.scrolled-asst .asst{opacity:1;transform:scale(1)}
 }
 
 .vn-now-meta{text-align:center;min-width:0}
-.vn-now-title{font-size:16.5px;font-weight:800;color:#fff7fc;line-height:1.25;word-break:break-word}
-.vn-now-artist{font-size:13px;color:#dbb9e2;margin-top:2px}
-.vn-now-note{font-size:11px;color:#b99ec4;margin-top:5px;line-height:1.35}
+.vn-now-title{font-size:16.5px;font-weight:800;color:#452133;line-height:1.25;word-break:break-word}
+.vn-now-artist{font-size:13px;color:#784a60;margin-top:2px}
+.vn-now-note{font-size:11px;color:#8e6076;margin-top:5px;line-height:1.35}
 
-.vn-controls{display:flex;flex-direction:column;gap:10px}
-.vn-progress-wrap{display:flex;flex-direction:column;gap:4px}
+/* Yalnızca Ses Kontrolü (Plak Altı) */
+.vn-vol-box{display:flex;flex-direction:column;gap:4px}
+.vn-vol-row{
+  display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:14px;
+  background:#fffaf8;border:1px solid #f1c7d8;
+}
+.vn-vol-btn{
+  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:10px;
+  background:#fae8ef;color:#5c2e44;border:1px solid #efc2d4;
+  box-shadow:none;display:flex;align-items:center;justify-content:center;
+}
+.vn-vol-btn:disabled{opacity:.5;cursor:default}
 .vn-range{
   -webkit-appearance:none;appearance:none;width:100%;height:6px;padding:0;margin:4px 0;border:0;border-radius:999px;
-  background:linear-gradient(90deg,var(--accent) var(--vn-pct,0%),rgba(255,255,255,.16) var(--vn-pct,0%));
+  background:linear-gradient(90deg,#de739f var(--vn-pct,85%),#f2d8e3 var(--vn-pct,85%));
   outline:none;cursor:pointer;
 }
+.vn-range:disabled{opacity:.55;cursor:default}
 .vn-range::-webkit-slider-thumb{
   -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
-  background:#fff4fb;border:2px solid var(--accent);box-shadow:0 0 8px rgba(255,72,196,.55);
+  background:#ffffff;border:2px solid #d66794;box-shadow:0 1px 4px rgba(135,58,95,.25);
 }
 .vn-range::-moz-range-thumb{
   width:16px;height:16px;border-radius:50%;
-  background:#fff4fb;border:2px solid var(--accent);box-shadow:0 0 8px rgba(255,72,196,.55);
-}
-.vn-times{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11px;color:#d6bedf}
-
-.vn-transport{display:flex;align-items:center;justify-content:center;gap:14px}
-.vn-ctl-btn{
-  width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;
-  background:rgba(255,255,255,.08);color:#fff2fa;border:1px solid rgba(255,255,255,.15);
-  box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;
-}
-.vn-ctl-main{
-  width:58px;height:58px;min-width:58px;min-height:58px;padding:0;border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;
-  box-shadow:0 8px 22px rgba(255,72,196,.38),inset 0 1px 0 rgba(255,255,255,.28);
-  display:flex;align-items:center;justify-content:center;
-}
-.vn-vol-row{display:flex;align-items:center;gap:10px;padding:2px 4px}
-.vn-vol-btn{
-  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:10px;
-  background:rgba(255,255,255,.07);color:#f3dcf2;border:1px solid rgba(255,255,255,.12);
-  box-shadow:none;display:flex;align-items:center;justify-content:center;
+  background:#ffffff;border:2px solid #d66794;box-shadow:0 1px 4px rgba(135,58,95,.25);
 }
 .vn-vol-slider{flex:1;min-width:0}
-.vn-vol-pct{font-family:"JetBrains Mono",monospace;font-size:11px;color:#d6bedf;min-width:34px;text-align:right}
-.vn-embed-slot{border-radius:14px;overflow:hidden}
-.vn-embed-slot.hidden{display:none}
+.vn-vol-pct{font-family:"JetBrains Mono",monospace;font-size:11px;color:#6c3e54;min-width:34px;text-align:right}
+.vn-vol-hint{font-size:11px;color:#8e6076;text-align:center;line-height:1.35}
+
+/* Açılır / Kapanır Resmi Spotify Oynatıcı Paneli */
+.vn-sp-panel{
+  border-radius:16px;overflow:hidden;
+  background:#fffafb;border:1px solid #efbfd4;
+  box-shadow:0 4px 14px rgba(175,92,128,.08);
+}
+.vn-sp-panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px 8px 12px;background:linear-gradient(135deg,#fdf0f5,#fae4ed);
+  border-bottom:1px solid #f2cadb;
+}
+.vn-sp-panel.is-collapsed .vn-sp-panel-head{border-bottom-color:transparent}
+.vn-sp-head-left{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;font-weight:700;color:#4f263b}
+.vn-sp-toggle{
+  width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border-radius:11px;
+  background:#ffffff;color:#5a2e44;border:1px solid #eec0d4;box-shadow:none;
+  font-size:15px;display:flex;align-items:center;justify-content:center;
+}
+.vn-sp-panel-body{
+  max-height:240px;opacity:1;padding:10px;overflow:hidden;
+  transition:max-height .32s ease,opacity .22s ease,padding .22s ease;
+}
+.vn-sp-panel-body.collapsed{
+  max-height:0;opacity:0;padding-top:0;padding-bottom:0;pointer-events:none;
+}
+.vn-sp-embed-host{
+  min-height:152px;border-radius:12px;overflow:hidden;
+  background:#fdf2f6;border:1px solid #f2cadb;
+  display:flex;align-items:center;justify-content:center;
+}
+.vn-sp-embed-host iframe{display:block;width:100%;border:0;border-radius:12px}
+.vn-sp-embed-placeholder{font-size:12px;color:#7e5066;padding:18px 12px;text-align:center}
+
 .vn-audio-err{
-  padding:8px 10px;border-radius:12px;font-size:12px;color:#ffd2e2;text-align:center;
-  background:rgba(192,48,79,.18);border:1px solid rgba(255,96,136,.32);
+  padding:8px 10px;border-radius:12px;font-size:12px;color:#8c2647;text-align:center;
+  background:#fde8ef;border:1px solid #f1b4c8;
 }
 .vn-audio-err.hidden{display:none}
 
-/* Action Bar & Lists */
+/* Eylem Çubuğu & Şarkı Listeleri */
 .vn-actions{display:flex;flex-wrap:wrap;gap:8px}
 .vn-act-btn{
   flex:1 1 140px;min-height:44px;padding:10px 12px;border-radius:14px;font-size:12.5px;font-weight:700;
-  background:rgba(255,255,255,.07);color:#f9e9fa;border:1px solid rgba(255,114,214,.28);
-  box-shadow:none;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+  background:#ffffff;color:#54293f;border:1px solid #edc0d3;
+  box-shadow:0 2px 8px rgba(175,92,128,.07);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
 }
 .vn-act-btn.primary{
-  background:linear-gradient(135deg,rgba(255,72,196,.24),rgba(159,107,255,.24));
-  border-color:rgba(255,114,214,.46);
+  background:linear-gradient(135deg,#fae4ed,#f6d7e5);
+  border-color:#e8aec6;color:#4a2236;
 }
 .vn-add-box{
-  padding:12px;border-radius:16px;background:rgba(14,8,26,.82);border:1px solid rgba(255,255,255,.12);
-  display:flex;flex-direction:column;gap:4px;
+  padding:12px;border-radius:16px;background:#fffaf8;border:1px solid #f0c4d7;
+  display:flex;flex-direction:column;gap:6px;
 }
 .vn-add-box.hidden{display:none}
 
 .vn-group-title{
   display:flex;align-items:center;justify-content:space-between;
-  font-size:12.5px;font-weight:800;letter-spacing:.35px;color:#f5cde8;margin:4px 2px 0;
+  font-size:12.5px;font-weight:800;letter-spacing:.35px;color:#5a2d43;margin:4px 2px 0;
 }
 .vn-list{display:flex;flex-direction:column;gap:7px}
 .vn-track{
   display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;
-  background:linear-gradient(156deg,rgba(28,16,46,.84),rgba(12,7,22,.94));
-  border:1px solid rgba(255,255,255,.1);
+  background:#ffffff;border:1px solid #f2cadb;
+  box-shadow:0 3px 10px rgba(175,92,128,.06);
   transition:border-color .18s ease,background .18s ease;
 }
 .vn-track.active{
-  border-color:rgba(255,72,196,.58);
-  background:linear-gradient(156deg,rgba(48,20,66,.9),rgba(16,8,28,.96));
-  box-shadow:0 6px 18px rgba(255,72,196,.14);
+  border-color:#de739f;
+  background:linear-gradient(156deg,#fff7fa,#fbe8f0);
+  box-shadow:0 5px 14px rgba(214,103,148,.14);
 }
 .vn-thumb{
   position:relative;width:46px;height:46px;min-width:46px;border-radius:12px;overflow:hidden;
-  background:radial-gradient(circle at 35% 30%,#381b56,#150b24);
-  border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#fae4ed,#efc3d6);
+  border:1px solid #efc6d7;display:flex;align-items:center;justify-content:center;
 }
 .vn-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vn-thumb-fb{font-size:18px;color:#ff80da}
+.vn-thumb-fb{font-size:18px;color:#b85880}
 .vn-track-main{flex:1;min-width:0;cursor:pointer;padding:2px 0}
-.vn-track-title{font-size:13.5px;font-weight:700;color:#fff6fc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vn-track-artist{font-size:11.5px;color:#cdb4d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.vn-track-title{font-size:13.5px;font-weight:700;color:#452133;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vn-track-artist{font-size:11.5px;color:#7c4e64;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .vn-track-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .vn-mini-btn{
   min-width:38px;height:38px;min-height:38px;padding:0 10px;border-radius:11px;font-size:12px;font-weight:700;
-  background:rgba(255,255,255,.08);color:#fff2fa;border:1px solid rgba(255,255,255,.14);
+  background:#fdf2f6;color:#55293f;border:1px solid #eec0d4;
   box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
 }
 .vn-mini-btn.play{
-  background:linear-gradient(135deg,rgba(255,72,196,.3),rgba(159,107,255,.32));
-  border-color:rgba(255,114,214,.42);
+  background:linear-gradient(135deg,#e581a9,#d66794);
+  border-color:#d66794;color:#ffffff;
 }
-.vn-mini-btn.del{color:#ffb3cc;border-color:rgba(255,100,140,.28)}
-.vn-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
-.vn-eq i{display:block;width:2.5px;background:#ff74d9;border-radius:2px;height:4px}
-.vn-track.active.playing .vn-eq i:nth-child(1){animation:vnEq .7s ease-in-out infinite}
-.vn-track.active.playing .vn-eq i:nth-child(2){animation:vnEq .55s ease-in-out .15s infinite}
-.vn-track.active.playing .vn-eq i:nth-child(3){animation:vnEq .65s ease-in-out .3s infinite}
-@keyframes vnEq{0%,100%{height:4px}50%{height:12px}}
-@media (prefers-reduced-motion:reduce){.vn-track.active.playing .vn-eq i{animation:none;height:10px}}
-
-.vn-yt-frame{
-  width:100%;height:190px;border-radius:14px;overflow:hidden;
-  background:#080410;border:1px solid rgba(255,114,214,.28);
+.vn-mini-btn.del{color:#a13556;background:#fff4f7;border-color:#f0bccb}
+.vn-track.not-found{opacity:.82}
+.vn-track.not-found .vn-track-main{cursor:default}
+.vn-mini-btn.retry{
+  color:#5b2e44;border-color:#e9b3cb;background:#fae6ee;
 }
-.vn-yt-frame iframe{width:100%;height:100%;border:0;display:block}
+.vn-mini-btn.added{
+  color:#1f6139;border-color:#b6e3c4;background:#ebf9ef;
+}
+.vn-mini-btn:disabled{opacity:.68;cursor:default}
 .vn-lyrics-wrap{
-  border-top:1px solid rgba(255,255,255,.09);padding-top:10px;margin-top:2px;
+  border-top:1px solid #f2cadb;padding-top:10px;margin-top:2px;
   display:flex;flex-direction:column;gap:8px;
 }
 .vn-lyrics-wrap.hidden{display:none}
 .vn-lyrics-toggle{
   width:100%;min-height:42px;padding:9px 12px;border-radius:13px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,114,214,.24);
-  color:#f8def4;font-size:12.5px;font-weight:700;box-shadow:none;
+  background:#fffaf8;border:1px solid #f0c2d5;
+  color:#552a40;font-size:12.5px;font-weight:700;box-shadow:none;
   display:flex;align-items:center;justify-content:space-between;
 }
 .vn-lyrics-body{
   max-height:220px;overflow-y:auto;padding:10px 12px;border-radius:14px;
-  background:rgba(8,4,16,.76);border:1px solid rgba(255,255,255,.09);
-  font-size:12.5px;line-height:1.65;color:#f1ddf3;white-space:pre-wrap;word-break:break-word;
+  background:#ffffff;border:1px solid #f2cadb;
+  font-size:12.5px;line-height:1.65;color:#4e293c;white-space:pre-wrap;word-break:break-word;
 }
 .vn-lyrics-body.hidden{display:none}
 
@@ -2185,6 +2259,11 @@ async function loadTogether() {
   try {
     const j = await api("GET", FS + "/settings/shared");
     state.together = (j.fields && j.fields.together) ? dec(j.fields.together) : "";
+    const spCid = (j.fields && j.fields.spotifyClientId) ? dec(j.fields.spotifyClientId) : "";
+    const spCurJson = (j.fields && j.fields.spotifyCuratedJson) ? dec(j.fields.spotifyCuratedJson) : "";
+    if (typeof spSyncFromCloudSettings === "function") {
+      spSyncFromCloudSettings(spCid, spCurJson);
+    }
     const mr = (j.fields && j.fields.msgResetAt) ? dec(j.fields.msgResetAt) : 0;
     if (mr && mr > msgResetSeen()) {
       msgResetSeen(mr);
@@ -2482,6 +2561,7 @@ function navIdForSection(which) {
 }
 function closeSection(skipNavReset) {
   if (openSectionKey === "songs" && typeof vnOnLeaveSongs === "function") vnOnLeaveSongs();
+  $("section").classList.remove("vn-pink-mode");
   $("section").classList.add("hidden");
   openSectionKey = null;
   document.querySelectorAll(".tile").forEach(t => t.classList.remove("active"));
@@ -4163,6 +4243,7 @@ function showSection(which) {
   openSectionKey = which;
   setNavActive(navIdForSection(which));
   document.querySelectorAll(".tile").forEach(t => t.classList.toggle("active", t.dataset.s === which));
+  box.classList.toggle("vn-pink-mode", which === "songs");
   box.classList.remove("hidden");
   c.innerHTML = "";
   if (sections[which]) sections[which](c);
@@ -4819,107 +4900,107 @@ async function saveTogether() {
   catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
 }
 
-function embedUrl(link) {
-  if (!link || typeof link !== "string") return null;
-  let m = link.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]+)/);
-  if (m) return `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
-  m = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|music\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  if (m) return `https://www.youtube.com/embed/${m[1]}`;
-  return null;
-}
-function songPlayer(link) {
-  const src = embedUrl(link);
-  if (!src) return el("p", { class: "small", text: "Bu bağlantı artık çalınamıyor." });
-  const isSpotify = src.includes("spotify");
-  const h = isSpotify ? (src.includes("/track/") ? "152" : "352") : "200";
-  return el("iframe", { src: src, width: "100%", height: h, frameborder: "0", loading: "lazy",
-    allow: "encrypted-media; picture-in-picture; clipboard-write",
-    style: "border-radius:14px;margin-top:8px;border:0" });
-}
+/* ---------- Şarkılarımız: Resmi Spotify Premium + Embed Oynatıcı & Ortak Bulut Listesi ---------- */
+const SP_AUTH_URL = "https://accounts.spotify.com/authorize";
+const SP_TOKEN_URL = "https://accounts.spotify.com/api/token";
+const SP_API_BASE = "https://api.spotify.com/v1";
+const SP_SCOPES = "streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state";
 
-/* ---------- Şarkılarımız: Plak Oynatıcı, Katalog Arama ve Yerel Ses ---------- */
+const SP_CLIENT_KEY = "ab_sp_client_id_v1";
+const SP_TOKENS_KEY = "ab_sp_tokens_v1";
+const SP_PKCE_STATE_KEY = "ab_sp_pkce_state_v1";
+const SP_PKCE_VERIFIER_KEY = "ab_sp_pkce_ver_v1";
+const SP_RETURN_CTX_KEY = "ab_sp_return_ctx_v1";
+
+const VN_CURATED_STORE_KEY = "ab_sp_curated_v1";
+const VN_SAVED_STORE_KEY = "ab_sp_saved_v1";
+const VN_ART_STORE_KEY = "ab_sp_art_v1";
+
 const CURATED_SONGS = [
-  { uid: "cur-1", title: "Bir Tanem", artist: "Yaşar", source: "curated" },
-  { uid: "cur-2", title: "Âşık", artist: "Ebru Gündeş", source: "curated" },
-  { uid: "cur-3", title: "Sevdik Sevdalandık", artist: "Reyhan Karaca", source: "curated" },
-  { uid: "cur-4", title: "Bir Sana Yandım", artist: "Emre Fel", source: "curated" },
-  { uid: "cur-5", title: "Akşamüstü", artist: "Yalın", source: "curated" },
-  { uid: "cur-6", title: "Diğer Yarım", artist: "ATE", source: "curated" },
-  { uid: "cur-7", title: "Geceyi Anlatmış", artist: "Ozbi", source: "curated" },
-  { uid: "cur-8", title: "Uzaktan", artist: "Göksel", source: "curated" }
+  { uid: "cur-1", title: "Uzaktan", artist: "Göksel", source: "curated" },
+  { uid: "cur-2", title: "Geceyi Anlatmış", artist: "Ozbi", source: "curated" },
+  { uid: "cur-3", title: "Diğer Yarım", artist: "ATE", altArtists: ["Atiye"], source: "curated" },
+  { uid: "cur-4", title: "Akşamüstü", artist: "Yalın", source: "curated" },
+  { uid: "cur-5", title: "Bir Sana Yandım", artist: "Emre Fel", source: "curated" },
+  { uid: "cur-6", title: "Sevdik Sevdalandık", artist: "Reyhan Karaca", source: "curated" },
+  { uid: "cur-7", title: "Âşık", artist: "Ebru Gündeş", altTitles: ["Aşık"], source: "curated" },
+  { uid: "cur-8", title: "Bir Tanem", artist: "Yaşar", source: "curated" }
 ];
 
 const VN_SVG = {
-  prev: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>',
-  next: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zm-1.5 6L6 18V6z"/></svg>',
-  play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>',
-  pause: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
   volOn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
   volOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
-  arm: '<svg viewBox="0 0 54 112" width="54" height="112" aria-hidden="true"><circle cx="38" cy="16" r="10" fill="#2c1942" stroke="#f0a8de" stroke-width="1.6"/><circle cx="38" cy="16" r="4" fill="#ff74d9"/><path d="M38 22 L34 62 L21 90" fill="none" stroke="#e9d2f2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="87" width="11" height="15" rx="3" transform="rotate(24 18 94)" fill="#ff74d9" stroke="#fff4fb" stroke-width="1"/></svg>'
+  spotify: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#1db954" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.82 15.15a.66.66 0 0 1-.91.22c-2.49-1.52-5.63-1.87-9.32-1.02a.66.66 0 0 1-.29-1.28c4.04-.92 7.51-.53 10.3 1.18.31.19.41.59.22.9zm1.29-2.86a.82.82 0 0 1-1.13.27c-2.85-1.75-7.2-2.26-10.57-1.24a.82.82 0 0 1-.48-1.57c3.85-1.17 8.64-.6 11.91 1.41.39.24.51.75.27 1.13zm.11-2.98C14.8 8.78 9.16 8.59 5.9 9.58a.98.98 0 1 1-.57-1.88c3.74-1.14 9.97-.92 13.9 1.42a.98.98 0 0 1-1.01 1.69z"/></svg>',
+  arm: '<svg viewBox="0 0 54 112" width="54" height="112" aria-hidden="true"><circle cx="38" cy="16" r="10" fill="#f7e2eb" stroke="#d882a6" stroke-width="1.8"/><circle cx="38" cy="16" r="4" fill="#c95d8a"/><path d="M38 22 L34 62 L21 90" fill="none" stroke="#b96d8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="87" width="11" height="15" rx="3" transform="rotate(24 18 94)" fill="#d86794" stroke="#ffffff" stroke-width="1.2"/></svg>'
 };
 
-const vnMetaCache = new Map();
-const vnMetaInflight = new Map();
-const vnYtCache = new Map();
-const vnYtInflight = new Map();
+const vnCuratedCache = new Map();
+const vnCuratedInflight = new Map();
+const vnArtCache = new Map();
 const vnLyricsCache = new Map();
 const vnLyricsInflight = new Map();
-const vnAndroidMusicPending = new Map();
-const vnLocalTracks = [];
-
-/* ---------- Resmi YouTube Data API v3 ile otomatik şarkı/kapak arama ----------
-   1) https://console.cloud.google.com adresine gidip bir proje oluştur.
-   2) "APIs & Services" > "Library" içinden "YouTube Data API v3" özelliğini etkinleştir.
-   3) "Credentials" sekmesinden ücretsiz bir API Key üret.
-   4) Aşağıdaki satıra kendi anahtarını yapıştır. (Anahtarı Google Cloud panelinden
-      "HTTP referrer" kısıtlamasıyla sadece kendi sitenin adresine kilitlemen önerilir,
-      çünkü bu anahtar sayfa kaynak kodunda herkese görünür olur.)
-*/
-const YT_DATA_API_KEY = "AIzaSyAsh30uDPcuWTEDkRYnNmM0YzSClihn2l8";
-
-async function vnSearchYoutubeOfficial(title, artist) {
-  if (!YT_DATA_API_KEY || YT_DATA_API_KEY.indexOf("BURAYA_") === 0) return [];
-  const q = encodeURIComponent([title, artist].filter(Boolean).join(" ") + " official audio");
-  const url = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=5&videoCategoryId=10&q=" + q + "&key=" + YT_DATA_API_KEY;
-  try {
-    const res = await fetch(url);
-    if (!res.ok) return [];
-    const data = await res.json();
-    const items = Array.isArray(data.items) ? data.items : [];
-    return items.map(it => {
-      const vid = it.id && it.id.videoId;
-      const thumbs = (it.snippet && it.snippet.thumbnails) || {};
-      const thumb = (thumbs.high || thumbs.medium || thumbs.default || {}).url
-        || (vid ? "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg" : "");
-      return {
-        id: vid,
-        title: (it.snippet && it.snippet.title) || title || "",
-        owner: (it.snippet && it.snippet.channelTitle) || artist || "",
-        artwork: thumb
-      };
-    }).filter(c => c.id);
-  } catch (e) {
-    return [];
-  }
-}
+let vnSavedSongs = [];
 let vnSearchResults = [];
 let vnSearchQuery = "";
 let vnSearchLoading = false;
 let vnSearchErr = "";
+let vnSearchInfo = "";
 let vnAddOpen = false;
-let vnPrewarmStarted = false;
 let vnLyricsOpen = false;
-let vnYtApiPromise = null;
-let vnYtPlayer = null;
-let vnYtTickTimer = null;
+let vnSpPanelCollapsed = false;
+let vnCuratedResolveBusy = false;
+
+let vnVolLevel = 0.85;
+let vnVolMuted = false;
+try {
+  const sv = Number(localStorage.getItem("vn_vol"));
+  if (Number.isFinite(sv) && sv >= 0 && sv <= 1) vnVolLevel = sv;
+} catch (e) {}
+
+let spTokens = null;
+let spProfile = null;
+let spIframeApi = null;
+let spEmbedApiLoading = false;
+let spEmbedApiReady = false;
+let spEmbedCtrl = null;
+let spEmbedReady = false;
+let spEmbedCreating = false;
+let spEmbedCurrentUri = "";
+let spEmbedPendingUri = "";
+let spEmbedPendingAutoplay = false;
+let spEmbedPlaying = false;
+
+let spSdkLoading = false;
+let spPlayer = null;
+let spSdkReady = false;
+let spSdkDeviceId = "";
+let spSdkPlaying = false;
+let spSdkError = "";
+let spAuthErr = "";
+let spRefreshInflight = null;
+let spLastCloudCuratedSig = "";
+
+const vnState = {
+  track: null,
+  queue: [],
+  idx: -1,
+  playing: false,
+  loading: false,
+  stageOpen: false,
+  err: "",
+  engine: "none", // "sdk" | "embed" | "none"
+  playToken: 0,
+  lyricsText: "",
+  lyricsLoading: false,
+  lyricsErr: ""
+};
 
 function vnLoadStore(key, targetMap) {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return;
     const obj = JSON.parse(raw);
-    if (obj && typeof obj === "object") {
+    if (obj && typeof obj === "object" && !Array.isArray(obj)) {
       Object.keys(obj).forEach(k => targetMap.set(k, obj[k]));
     }
   } catch (e) {}
@@ -4932,110 +5013,81 @@ function vnSaveStore(key, sourceMap, maxEntries) {
     localStorage.setItem(key, JSON.stringify(obj));
   } catch (e) {}
 }
-vnLoadStore("vn_meta_v2", vnMetaCache);
-vnLoadStore("vn_yt_v1", vnYtCache);
-vnLoadStore("vn_lyrics_v1", vnLyricsCache);
-
-window.__onAndroidMusicResolve = function(reqId, ok, jsonStr) {
-  const entry = vnAndroidMusicPending.get(reqId);
-  if (!entry) return;
-  vnAndroidMusicPending.delete(reqId);
-  clearTimeout(entry.timer);
-  if (!ok) { entry.resolve([]); return; }
+function vnLoadSavedSongsFromStorage() {
   try {
-    const parsed = JSON.parse(jsonStr || "[]");
-    entry.resolve(Array.isArray(parsed) ? parsed : []);
-  } catch (e) { entry.resolve([]); }
-};
-
-function vnResolveAndroidYt(title, artist) {
-  if (!window.AndroidBridge || typeof window.AndroidBridge.resolveTrackSources !== "function") {
-    // Native köprü yoksa (örn. tarayıcıda ya da henüz bridge eklenmemiş APK'da)
-    // resmi YouTube Data API v3 araması ile aynı şekilde video+kapak bul.
-    return vnSearchYoutubeOfficial(title, artist);
-  }
-  const reqId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-  return new Promise(resolve => {
-    const timer = setTimeout(() => {
-      vnAndroidMusicPending.delete(reqId);
-      resolve([]);
-    }, 15000);
-    vnAndroidMusicPending.set(reqId, { resolve: resolve, timer: timer });
-    try {
-      window.AndroidBridge.resolveTrackSources(reqId, String(title || ""), String(artist || ""));
-    } catch (e) {
-      vnAndroidMusicPending.delete(reqId);
-      clearTimeout(timer);
-      resolve([]);
-    }
-  });
+    const raw = localStorage.getItem(VN_SAVED_STORE_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(x => x && typeof x === "object" && x.title).map(x => ({
+      uid: x.uid || ("sp-sv-" + (x.spotifyId || Date.now())),
+      docId: x.docId || "",
+      spotifyId: String(x.spotifyId || ""),
+      uri: String(x.uri || (x.spotifyId ? "spotify:track:" + x.spotifyId : "")),
+      title: String(x.title || "İsimsiz Şarkı"),
+      artist: String(x.artist || ""),
+      album: String(x.album || ""),
+      artwork: String(x.artwork || ""),
+      durationMs: Number(x.durationMs) || 0,
+      source: x.source || "spotify",
+      addedAt: Number(x.addedAt) || 0
+    }));
+  } catch (e) { return []; }
+}
+function vnPersistSavedSongs() {
+  try {
+    localStorage.setItem(VN_SAVED_STORE_KEY, JSON.stringify(vnSavedSongs.slice(0, 150)));
+  } catch (e) {}
 }
 
-function vnExtractYtId(link) {
-  if (!link || typeof link !== "string") return "";
-  const m = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|music\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : "";
-}
-
-function vnEnsureYtApi() {
-  if (window.YT && typeof window.YT.Player === "function") return Promise.resolve(window.YT);
-  if (vnYtApiPromise) return vnYtApiPromise;
-  vnYtApiPromise = new Promise((resolve, reject) => {
-    const prevReady = window.onYouTubeIframeAPIReady;
-    const tm = setTimeout(() => {
-      vnYtApiPromise = null;
-      reject(new Error("YT_API_TIMEOUT"));
-    }, 14000);
-    window.onYouTubeIframeAPIReady = function() {
-      clearTimeout(tm);
-      if (typeof prevReady === "function") {
-        try { prevReady(); } catch (e) {}
-      }
-      resolve(window.YT);
-    };
-    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-      const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      s.async = true;
-      s.onerror = () => {
-        clearTimeout(tm);
-        vnYtApiPromise = null;
-        reject(new Error("YT_API_LOAD_FAILED"));
-      };
-      document.head.appendChild(s);
-    }
-  });
-  return vnYtApiPromise;
-}
-
-const vnAudio = new Audio();
-vnAudio.preload = "metadata";
-vnAudio.playsInline = true;
 try {
-  const savedVol = Number(localStorage.getItem("vn_vol"));
-  if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1) vnAudio.volume = savedVol;
-  else vnAudio.volume = 0.85;
-} catch (e) { vnAudio.volume = 0.85; }
+  localStorage.removeItem("vn_yt_v1");
+} catch (e) {}
+vnLoadStore(VN_CURATED_STORE_KEY, vnCuratedCache);
+vnLoadStore(VN_ART_STORE_KEY, vnArtCache);
+vnLoadStore("vn_lyrics_v1", vnLyricsCache);
+vnSavedSongs = vnLoadSavedSongsFromStorage();
+try {
+  const rawTok = localStorage.getItem(SP_TOKENS_KEY);
+  if (rawTok) {
+    const parsed = JSON.parse(rawTok);
+    if (parsed && parsed.accessToken) spTokens = parsed;
+  }
+} catch (e) {}
 
-const vnState = {
-  track: null,
-  queue: [],
-  idx: -1,
-  playing: false,
-  loading: false,
-  seeking: false,
-  stageOpen: false,
-  err: "",
-  engine: "none", // "local" | "yt" | "spotify" | "none"
-  embedSrc: null,
-  ytCandidates: [],
-  ytCandIdx: 0,
-  ytVideoId: "",
-  playToken: 0,
-  lyricsText: "",
-  lyricsLoading: false,
-  lyricsErr: ""
-};
+function spGetClientId() {
+  try { return (localStorage.getItem(SP_CLIENT_KEY) || "").trim(); } catch (e) { return ""; }
+}
+function spSetClientId(cid) {
+  const clean = String(cid || "").trim();
+  try {
+    if (clean) localStorage.setItem(SP_CLIENT_KEY, clean);
+    else localStorage.removeItem(SP_CLIENT_KEY);
+  } catch (e) {}
+}
+function spRedirectUri() {
+  return window.location.origin + window.location.pathname;
+}
+function spPersistTokens(tok) {
+  spTokens = tok;
+  try {
+    if (tok) localStorage.setItem(SP_TOKENS_KEY, JSON.stringify(tok));
+    else localStorage.removeItem(SP_TOKENS_KEY);
+  } catch (e) {}
+}
+function spHasToken() {
+  return !!(spTokens && (spTokens.accessToken || spTokens.refreshToken));
+}
+
+function spExtractTrackId(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  let m = s.match(/spotify:track:([A-Za-z0-9]{16,32})/i);
+  if (m) return m[1];
+  m = s.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/([A-Za-z0-9]{16,32})/i);
+  if (m) return m[1];
+  return "";
+}
 
 function vnNorm(s) {
   return String(s || "")
@@ -5046,8 +5098,14 @@ function vnNorm(s) {
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .replace(/\s+/g, " ").trim();
 }
-function vnUpgradeArt(u) {
-  return u ? u.replace(/\/\d+x\d+bb\./, "/600x600bb.") : "";
+function vnWordMatch(haystackNorm, needleNorm) {
+  if (!needleNorm) return false;
+  if (haystackNorm === needleNorm) return true;
+  const hayTight = haystackNorm.replace(/\s+/g, "");
+  const nedTight = needleNorm.replace(/\s+/g, "");
+  if (nedTight.length >= 5 && hayTight.includes(nedTight)) return true;
+  const esc = needleNorm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(^|\\s)" + esc + "(\\s|$)").test(haystackNorm);
 }
 function vnFmtSec(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
@@ -5055,473 +5113,935 @@ function vnFmtSec(sec) {
   return m + ":" + (r < 10 ? "0" : "") + r;
 }
 function vnTrackKey(track) {
+  if (!track) return "";
+  if (track.spotifyId) return "sp:" + track.spotifyId;
   return track.uid || (vnNorm(track.title) + "|" + vnNorm(track.artist));
 }
 
-// Ortak listede aynı şarkı (başlık + sanatçı eşleşmesiyle) zaten var mı kontrolü
-function vnSongExists(title, artist) {
-  const nt = vnNorm(title), na = vnNorm(artist);
-  if (!nt) return false;
-  return (state.songs || []).some(o => vnNorm(o.title) === nt && (!na || vnNorm(o.artist) === na));
+function spRandomStr(len) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+  const arr = new Uint8Array(len);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, b => chars[b % chars.length]).join("");
+}
+async function spSha256B64Url(plain) {
+  const data = new TextEncoder().encode(plain);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  const bytes = new Uint8Array(hash);
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-async function vnFetchItunes(term, limit, country) {
-  const ctrl = new AbortController();
-  const tm = setTimeout(() => ctrl.abort(), 12000);
+async function spSaveCloudSettings(patchObj) {
+  if (typeof session === "undefined" || !session || me() !== "Burak") return;
+  const keys = Object.keys(patchObj).filter(k => patchObj[k] !== undefined);
+  if (!keys.length) return;
+  const mask = keys.map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&");
   try {
-    let url = "https://itunes.apple.com/search?media=music&entity=song&limit=" + (limit || 12) + "&term=" + encodeURIComponent(term);
-    if (country) url += "&country=" + encodeURIComponent(country);
-    const res = await fetch(url, { signal: ctrl.signal });
-    if (!res.ok) throw new Error("HTTP_" + res.status);
-    const data = await res.json();
-    return Array.isArray(data && data.results) ? data.results : [];
-  } finally {
-    clearTimeout(tm);
+    await api("PATCH", FS + "/settings/shared?" + mask, { fields: encodeFields(patchObj) });
+  } catch (e) {}
+}
+
+function spSerializeCuratedForCloud() {
+  const out = {};
+  CURATED_SONGS.forEach(item => {
+    const rec = vnCuratedCache.get(item.uid);
+    if (rec && rec.status === "found" && rec.spotifyId) {
+      out[item.uid] = {
+        spotifyId: rec.spotifyId,
+        uri: rec.uri || ("spotify:track:" + rec.spotifyId),
+        title: rec.title || item.title,
+        artist: rec.artist || item.artist,
+        album: rec.album || "",
+        artwork: rec.artwork || "",
+        durationMs: Number(rec.durationMs) || 0,
+        status: "found"
+      };
+    }
+  });
+  return JSON.stringify(out);
+}
+
+function spSyncFromCloudSettings(spCid, spCurJson) {
+  let changed = false;
+  if (spCid && typeof spCid === "string" && spCid.trim()) {
+    const cleanCid = spCid.trim();
+    if (cleanCid !== spGetClientId()) {
+      spSetClientId(cleanCid);
+      const inp = $("vnSpClientInput");
+      if (inp && document.activeElement !== inp) inp.value = cleanCid;
+    }
+  }
+  if (spCurJson && typeof spCurJson === "string" && spCurJson !== spLastCloudCuratedSig) {
+    try {
+      const obj = JSON.parse(spCurJson);
+      if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+        Object.keys(obj).forEach(uid => {
+          const r = obj[uid];
+          if (r && r.spotifyId) {
+            const cur = vnCuratedCache.get(uid);
+            if (!cur || cur.spotifyId !== r.spotifyId || cur.artwork !== r.artwork) {
+              vnCuratedCache.set(uid, {
+                uid: uid,
+                spotifyId: String(r.spotifyId),
+                uri: String(r.uri || ("spotify:track:" + r.spotifyId)),
+                title: String(r.title || ""),
+                artist: String(r.artist || ""),
+                album: String(r.album || ""),
+                artwork: String(r.artwork || ""),
+                durationMs: Number(r.durationMs) || 0,
+                status: "found",
+                checkedAt: Date.now()
+              });
+              changed = true;
+            }
+          }
+        });
+        spLastCloudCuratedSig = spCurJson;
+        if (changed) vnSaveStore(VN_CURATED_STORE_KEY, vnCuratedCache, 40);
+      }
+    } catch (e) {}
+  }
+  if (changed && openSectionKey === "songs") {
+    renderCuratedSongs();
+    vnSyncStageHeader();
   }
 }
 
-async function vnFetchCoverArtArchive(title, artist) {
-  const ctrl = new AbortController();
-  const tm = setTimeout(() => ctrl.abort(), 10000);
-  try {
-    const qParts = [];
-    if (title) qParts.push('recording:"' + title.replace(/"/g, "") + '"');
-    if (artist) qParts.push('artist:"' + artist.replace(/"/g, "") + '"');
-    if (!qParts.length) return null;
-    const url = "https://musicbrainz.org/ws/2/recording/?query=" + encodeURIComponent(qParts.join(" AND ")) + "&fmt=json&limit=3";
-    const r = await fetch(url, { signal: ctrl.signal });
-    if (!r.ok) return null;
-    const j = await r.json();
-    const rec = Array.isArray(j && j.recordings) ? j.recordings[0] : null;
-    if (!rec) return null;
-    const rel = Array.isArray(rec.releases) ? rec.releases[0] : null;
-    let artwork = "";
-    if (rel && rel.id) {
-      const caaUrl = "https://coverartarchive.org/release/" + rel.id + "/front-500";
-      try {
-        const chk = await fetch(caaUrl, { method: "HEAD", redirect: "follow", signal: ctrl.signal });
-        if (chk.ok) artwork = caaUrl;
-      } catch (e) {}
+async function spExchangeToken(params) {
+  const body = new URLSearchParams(params);
+  const r = await withTimeout(SP_TOKEN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString()
+  }, 15000);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) {
+    throw new Error(j.error_description || j.error || ("SPOTIFY_TOKEN_" + r.status));
+  }
+  return j;
+}
+
+async function spGetValidToken() {
+  if (!spTokens) return "";
+  if (spTokens.accessToken && spTokens.expiresAt && Date.now() < spTokens.expiresAt - 60000) {
+    return spTokens.accessToken;
+  }
+  if (!spTokens.refreshToken) return spTokens.accessToken || "";
+  if (spRefreshInflight) return spRefreshInflight;
+  const cid = spGetClientId() || (spTokens && spTokens.clientId) || "";
+  if (!cid) return "";
+  spRefreshInflight = (async () => {
+    try {
+      const j = await spExchangeToken({
+        grant_type: "refresh_token",
+        refresh_token: spTokens.refreshToken,
+        client_id: cid
+      });
+      const updated = {
+        accessToken: j.access_token,
+        refreshToken: j.refresh_token || spTokens.refreshToken,
+        expiresAt: Date.now() + (Number(j.expires_in) || 3600) * 1000,
+        scope: j.scope || spTokens.scope || SP_SCOPES,
+        clientId: cid
+      };
+      spPersistTokens(updated);
+      spAuthErr = "";
+      return updated.accessToken;
+    } catch (e) {
+      spAuthErr = "Spotify oturumu yenilenemedi. Burak olarak tekrar bağlanın.";
+      return "";
+    } finally {
+      spRefreshInflight = null;
     }
-    return {
-      artwork: artwork,
-      album: (rel && rel.title) || "",
-      durationMs: rec.length || 0,
-      link: ""
+  })();
+  return spRefreshInflight;
+}
+
+async function spFetchJson(pathOrUrl, opts) {
+  opts = opts || {};
+  const tok = await spGetValidToken();
+  if (!tok) throw new Error("SP_NO_TOKEN");
+  const url = /^https?:/i.test(pathOrUrl) ? pathOrUrl : (SP_API_BASE + pathOrUrl);
+  const headers = Object.assign({ "Authorization": "Bearer " + tok }, opts.headers || {});
+  if (opts.body && typeof opts.body === "object" && !(opts.body instanceof FormData)) {
+    headers["Content-Type"] = "application/json";
+  }
+  const r = await withTimeout(url, {
+    method: opts.method || "GET",
+    headers: headers,
+    body: opts.body && typeof opts.body === "object" ? JSON.stringify(opts.body) : opts.body
+  }, 15000);
+  if (r.status === 401 && !opts._retried && spTokens && spTokens.refreshToken) {
+    spTokens.expiresAt = 0;
+    const tok2 = await spGetValidToken();
+    if (tok2) return spFetchJson(pathOrUrl, Object.assign({}, opts, { _retried: true }));
+  }
+  if (r.status === 204 || r.status === 202) return null;
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const err = new Error((j.error && j.error.message) || ("SP_HTTP_" + r.status));
+    err.status = r.status;
+    throw err;
+  }
+  return j;
+}
+
+async function spFetchProfile() {
+  if (!spHasToken()) { spProfile = null; return null; }
+  try {
+    const meData = await spFetchJson("/me");
+    spProfile = {
+      id: meData.id || "",
+      name: meData.display_name || meData.id || "Spotify",
+      product: String(meData.product || "").toLowerCase()
     };
+    spAuthErr = "";
+    return spProfile;
   } catch (e) {
     return null;
-  } finally {
-    clearTimeout(tm);
   }
 }
 
-// ---------- Audius: tam süreli, bağımsız sanatçıların izin verdiği akış ----------
-let vnAudiusHostPromise = null;
-async function vnGetAudiusHost() {
-  if (vnAudiusHostPromise) return vnAudiusHostPromise;
-  vnAudiusHostPromise = (async () => {
-    try {
-      const ctrl = new AbortController();
-      const tm = setTimeout(() => ctrl.abort(), 8000);
-      try {
-        const r = await fetch("https://api.audius.co", { signal: ctrl.signal });
-        if (!r.ok) return null;
-        const j = await r.json();
-        const hosts = Array.isArray(j && j.data) ? j.data : [];
-        return hosts.length ? hosts[Math.floor(Math.random() * hosts.length)] : null;
-      } finally { clearTimeout(tm); }
-    } catch (e) { return null; }
-  })();
-  return vnAudiusHostPromise;
-}
-async function vnFetchAudius(term) {
-  if (!term) return [];
-  try {
-    const host = await vnGetAudiusHost();
-    if (!host) return [];
-    const ctrl = new AbortController();
-    const tm = setTimeout(() => ctrl.abort(), 10000);
-    try {
-      const base = host.replace(/\/$/, "");
-      const url = base + "/v1/tracks/search?query=" + encodeURIComponent(term) + "&app_name=AyseDunyam";
-      const r = await fetch(url, { signal: ctrl.signal });
-      if (!r.ok) return [];
-      const j = await r.json();
-      const list = Array.isArray(j && j.data) ? j.data : [];
-      return list.slice(0, 6).map(t => {
-        const art = t.artwork || {};
-        return {
-          uid: "aud-" + t.id,
-          title: t.title || "İsimsiz",
-          artist: (t.user && (t.user.name || t.user.handle)) || "",
-          album: "",
-          artwork: art["480x480"] || art["1000x1000"] || art["150x150"] || "",
-          durationMs: (Number(t.duration) || 0) * 1000,
-          streamUrl: base + "/v1/tracks/" + t.id + "/stream?app_name=AyseDunyam",
-          source: "audius"
-        };
-      });
-    } finally { clearTimeout(tm); }
-  } catch (e) { return []; }
-}
+async function spStartPkceLogin(inputClientId) {
+  if (me() !== "Burak") return;
+  const cid = String(inputClientId || spGetClientId()).trim();
+  if (!cid || cid.length < 16) {
+    say("Lütfen geçerli Spotify Client ID değerini girin.");
+    return;
+  }
+  if (!window.crypto || !crypto.subtle) {
+    say("Bu ortam PKCE şifrelemesini desteklemiyor.");
+    return;
+  }
+  spSetClientId(cid);
+  await spSaveCloudSettings({ spotifyClientId: cid });
 
-// ---------- Internet Archive: kamu malı / Creative Commons tam kayıtlar ----------
-async function vnFetchArchive(term) {
-  if (!term) return [];
+  const verifier = spRandomStr(64);
+  const stateToken = spRandomStr(24);
+  const challenge = await spSha256B64Url(verifier);
   try {
-    const ctrl = new AbortController();
-    const tm = setTimeout(() => ctrl.abort(), 10000);
-    let docs = [];
-    try {
-      const qWords = term.trim().split(/\s+/).slice(0, 5).map(w => '"' + w.replace(/["():]/g, "") + '"');
-      const q = "mediatype:(audio) AND (" + qWords.join(" OR ") + ")";
-      const url = "https://archive.org/advancedsearch.php?q=" + encodeURIComponent(q) +
-        "&fl[]=identifier&fl[]=title&fl[]=creator&rows=5&page=1&output=json";
-      const r = await fetch(url, { signal: ctrl.signal });
-      if (!r.ok) return [];
-      const j = await r.json();
-      docs = (j && j.response && j.response.docs) || [];
-    } finally { clearTimeout(tm); }
-    const out = [];
-    for (const doc of docs.slice(0, 4)) {
-      if (!doc.identifier) continue;
-      try {
-        const mCtrl = new AbortController();
-        const mTm = setTimeout(() => mCtrl.abort(), 8000);
-        let meta;
-        try {
-          const metaRes = await fetch("https://archive.org/metadata/" + encodeURIComponent(doc.identifier), { signal: mCtrl.signal });
-          if (!metaRes.ok) continue;
-          meta = await metaRes.json();
-        } finally { clearTimeout(mTm); }
-        const files = Array.isArray(meta && meta.files) ? meta.files : [];
-        const audioFile = files.find(f => /\.(mp3|ogg)$/i.test(f.name || ""));
-        if (!audioFile) continue; // gerçekten çalınabilir bir ses dosyası yoksa listeye hiç ekleme
-        out.push({
-          uid: "ia-" + doc.identifier,
-          title: doc.title || "İsimsiz",
-          artist: doc.creator ? (Array.isArray(doc.creator) ? doc.creator[0] : doc.creator) : "",
-          album: "",
-          artwork: "https://archive.org/services/img/" + doc.identifier,
-          durationMs: 0,
-          streamUrl: "https://archive.org/download/" + doc.identifier + "/" + encodeURIComponent(audioFile.name),
-          source: "archive"
-        });
-      } catch (e) {}
+    localStorage.setItem(SP_PKCE_VERIFIER_KEY, verifier);
+    localStorage.setItem(SP_PKCE_STATE_KEY, stateToken);
+  } catch (e) {}
+  try {
+    if (typeof session !== "undefined" && session) {
+      sessionStorage.setItem(SP_RETURN_CTX_KEY, JSON.stringify({
+        session: session,
+        openSection: "songs",
+        at: Date.now()
+      }));
     }
-    return out;
-  } catch (e) { return []; }
+  } catch (e) {}
+
+  const authParams = new URLSearchParams({
+    client_id: cid,
+    response_type: "code",
+    redirect_uri: spRedirectUri(),
+    code_challenge_method: "S256",
+    code_challenge: challenge,
+    state: stateToken,
+    scope: SP_SCOPES
+  });
+  window.location.assign(SP_AUTH_URL + "?" + authParams.toString());
 }
 
-function vnPickBestMatch(results, title, artist) {
-  if (!results || !results.length) return null;
-  const nt = vnNorm(title), na = vnNorm(artist);
-  const ntTight = nt.replace(/\s+/g, "");
-  let best = null, bestScore = -1;
-  for (const r of results) {
-    const rt = vnNorm(r.trackName), ra = vnNorm(r.artistName);
-    const rtTight = rt.replace(/\s+/g, "");
-    let sc = r.artworkUrl100 ? 12 : 0;
-    if (na && (ra === na || ra.includes(na) || na.includes(ra))) sc += 30;
-    if (nt && (rt === nt || rtTight === ntTight)) sc += 35;
-    else if (nt && (rt.includes(nt) || rtTight.includes(ntTight))) sc += 18;
-    if (/remix|karaoke|enstrümantal|instrumental/i.test(r.trackName || "") && !/remix|karaoke/i.test(title || "")) sc -= 8;
-    if (sc > bestScore) { bestScore = sc; best = r; }
+function spDisconnect() {
+  spPersistTokens(null);
+  spProfile = null;
+  spAuthErr = "";
+  spSdkError = "";
+  spSdkReady = false;
+  spSdkDeviceId = "";
+  spSdkPlaying = false;
+  if (spPlayer) {
+    try { spPlayer.disconnect(); } catch (e) {}
+    spPlayer = null;
   }
-  return best || results[0];
+  vnSyncAuthCard();
+  vnSyncVolumeUI();
+  say("Spotify oturumu kapatıldı.");
 }
 
-async function vnResolveMeta(track) {
-  const key = vnTrackKey(track);
-  const existing = vnMetaCache.get(key);
-  if (existing && existing.artwork && existing.durationMs) return existing;
-  if (track.artwork && track.album && track.durationMs) {
-    const fixed = { artwork: track.artwork, album: track.album, durationMs: track.durationMs, link: track.link || "" };
-    vnMetaCache.set(key, fixed);
-    return fixed;
+async function spHandleOAuthCallbackOnBoot() {
+  const qs = new URLSearchParams(window.location.search || "");
+  const code = qs.get("code");
+  const errParam = qs.get("error");
+  const returnedState = qs.get("state");
+  if (!code && !errParam) return;
+
+  try {
+    history.replaceState({}, document.title, window.location.pathname + (window.location.hash || ""));
+  } catch (e) {}
+
+  let restoredSession = false;
+  try {
+    const rawCtx = sessionStorage.getItem(SP_RETURN_CTX_KEY);
+    sessionStorage.removeItem(SP_RETURN_CTX_KEY);
+    if (rawCtx) {
+      const ctx = JSON.parse(rawCtx);
+      if (ctx && ctx.session && ctx.session.uid && MEMBERS[ctx.session.uid] && (Date.now() - (ctx.at || 0)) < 15 * 60 * 1000) {
+        session = ctx.session;
+        if (Date.now() > session.expiresAt - 60000) {
+          try { await refreshSession(); } catch (e) {}
+        }
+        $("calendar").classList.add("hidden");
+        $("world").classList.remove("hidden");
+        applyAuthUI();
+        renderHero();
+        tick();
+        await startSession();
+        showSection("songs");
+        restoredSession = true;
+      }
+    }
+  } catch (e) {}
+
+  const savedState = (() => { try { return localStorage.getItem(SP_PKCE_STATE_KEY) || ""; } catch (e) { return ""; } })();
+  const verifier = (() => { try { return localStorage.getItem(SP_PKCE_VERIFIER_KEY) || ""; } catch (e) { return ""; } })();
+  try {
+    localStorage.removeItem(SP_PKCE_STATE_KEY);
+    localStorage.removeItem(SP_PKCE_VERIFIER_KEY);
+  } catch (e) {}
+
+  if (errParam) {
+    spAuthErr = "Spotify girişi iptal edildi veya reddedildi (" + errParam + ").";
+    if (restoredSession) say(spAuthErr);
+    vnSyncAuthCard();
+    return;
   }
-  if (vnMetaInflight.has(key)) return vnMetaInflight.get(key);
+  if (!code || !verifier || !savedState || savedState !== returnedState) {
+    spAuthErr = "Spotify güvenlik doğrulaması (PKCE state) eşleşmedi. Tekrar deneyin.";
+    if (restoredSession) say(spAuthErr);
+    vnSyncAuthCard();
+    return;
+  }
+  const cid = spGetClientId();
+  if (!cid) {
+    spAuthErr = "Spotify Client ID bulunamadı.";
+    if (restoredSession) say(spAuthErr);
+    vnSyncAuthCard();
+    return;
+  }
+
+  try {
+    const j = await spExchangeToken({
+      client_id: cid,
+      grant_type: "authorization_code",
+      code: code,
+      redirect_uri: spRedirectUri(),
+      code_verifier: verifier
+    });
+    spPersistTokens({
+      accessToken: j.access_token,
+      refreshToken: j.refresh_token || "",
+      expiresAt: Date.now() + (Number(j.expires_in) || 3600) * 1000,
+      scope: j.scope || SP_SCOPES,
+      clientId: cid
+    });
+    spAuthErr = "";
+    await spFetchProfile();
+    if (me() === "Burak") {
+      await spSaveCloudSettings({ spotifyClientId: cid });
+      spInitSdk();
+      vnResolveAllCuratedViaSpotify(false);
+    }
+    vnSyncAuthCard();
+    if (restoredSession) say("Spotify hesabın başarıyla bağlandı ♥");
+  } catch (e) {
+    spAuthErr = "Spotify erişim anahtarı alınamadı: " + (e.message || "Hata");
+    if (restoredSession) say(spAuthErr);
+    vnSyncAuthCard();
+  }
+}
+
+/* --- Resmi Spotify Embed IFrame API --- */
+function spEnsureEmbedApi() {
+  if (spEmbedApiReady || spEmbedApiLoading) return;
+  spEmbedApiLoading = true;
+  const prevReady = window.onSpotifyIframeApiReady;
+  window.onSpotifyIframeApiReady = IFrameAPI => {
+    if (typeof prevReady === "function") {
+      try { prevReady(IFrameAPI); } catch (e) {}
+    }
+    spIframeApi = IFrameAPI;
+    spEmbedApiReady = true;
+    spEmbedApiLoading = false;
+    if (spEmbedPendingUri) {
+      const uri = spEmbedPendingUri;
+      const ap = spEmbedPendingAutoplay;
+      spEmbedPendingUri = "";
+      spEmbedPendingAutoplay = false;
+      spMountOrLoadEmbed(uri, ap);
+    }
+  };
+  if (!document.querySelector('script[data-sp-embed-api="1"]')) {
+    const s = document.createElement("script");
+    s.src = "https://open.spotify.com/embed/iframe-api/v1";
+    s.async = true;
+    s.dataset.spEmbedApi = "1";
+    s.onerror = () => { spEmbedApiLoading = false; };
+    document.head.appendChild(s);
+  }
+}
+
+function spMountOrLoadEmbed(uri, autoplay) {
+  if (!uri) return;
+  spEnsureEmbedApi();
+  const host = $("vnSpEmbedHost");
+  if (!host || !spEmbedApiReady || !spIframeApi) {
+    spEmbedPendingUri = uri;
+    spEmbedPendingAutoplay = !!autoplay;
+    return;
+  }
+  if (spEmbedCtrl && spEmbedReady) {
+    if (spEmbedCurrentUri !== uri) {
+      spEmbedCurrentUri = uri;
+      try { spEmbedCtrl.loadUri(uri); } catch (e) {}
+    }
+    if (autoplay) {
+      try { spEmbedCtrl.play(); } catch (e) {}
+    }
+    return;
+  }
+  if (spEmbedCreating) {
+    spEmbedPendingUri = uri;
+    spEmbedPendingAutoplay = !!autoplay;
+    return;
+  }
+  spEmbedCreating = true;
+  spEmbedCurrentUri = uri;
+  host.innerHTML = "";
+  const mountNode = document.createElement("div");
+  host.appendChild(mountNode);
+  try {
+    spIframeApi.createController(mountNode, {
+      uri: uri,
+      width: "100%",
+      height: "152"
+    }, controller => {
+      spEmbedCreating = false;
+      spEmbedCtrl = controller;
+      spEmbedReady = true;
+      controller.addListener("ready", () => {
+        if (spEmbedPendingUri && spEmbedPendingUri !== spEmbedCurrentUri) {
+          const nextUri = spEmbedPendingUri;
+          const nextAp = spEmbedPendingAutoplay;
+          spEmbedPendingUri = "";
+          spEmbedPendingAutoplay = false;
+          spMountOrLoadEmbed(nextUri, nextAp);
+        } else if (autoplay) {
+          try { controller.play(); } catch (e) {}
+        }
+      });
+      controller.addListener("playback_update", e => {
+        const d = (e && e.data) || {};
+        const paused = !!d.isPaused;
+        spEmbedPlaying = !paused;
+        if (spEmbedPlaying && spPlayer && spSdkPlaying) {
+          try { spPlayer.pause(); } catch (err) {}
+          spSdkPlaying = false;
+        }
+        if (spEmbedPlaying) {
+          vnState.engine = "embed";
+          vnState.playing = true;
+          vnState.loading = !!d.isBuffering;
+          vnState.err = "";
+        } else if (vnState.engine === "embed" || !spSdkPlaying) {
+          vnState.playing = false;
+          vnState.loading = false;
+        }
+        if (d.playingURI && typeof d.playingURI === "string") {
+          const playingId = spExtractTrackId(d.playingURI);
+          if (playingId && (!vnState.track || vnState.track.spotifyId !== playingId)) {
+            const match = vnBuildDefaultQueue().find(x => x.spotifyId === playingId);
+            if (match) {
+              vnState.track = Object.assign({}, match);
+              vnSyncStageHeader();
+            }
+          }
+        }
+        vnSyncPlaybackUI();
+        vnSyncVolumeUI();
+      });
+      if (autoplay) {
+        setTimeout(() => {
+          try { controller.play(); } catch (e) {}
+        }, 250);
+      }
+    });
+  } catch (e) {
+    spEmbedCreating = false;
+    spEmbedReady = false;
+    host.innerHTML = '<div class="vn-sp-embed-placeholder">Spotify oynatıcısı şu an yüklenemedi.</div>';
+  }
+}
+
+/* --- Spotify Web Playback SDK (Yalnızca Burak + Premium + DRM) --- */
+function spInitSdk() {
+  if (me() !== "Burak" || !spHasToken()) return;
+  if (spPlayer || spSdkLoading) return;
+  spSdkLoading = true;
+  const setupPlayer = () => {
+    spSdkLoading = false;
+    if (!window.Spotify || !window.Spotify.Player || spPlayer) return;
+    const player = new window.Spotify.Player({
+      name: "Ayşe & Burak Pikap",
+      getOAuthToken: cb => { spGetValidToken().then(t => cb(t || "")); },
+      volume: vnVolMuted ? 0 : vnVolLevel
+    });
+    spPlayer = player;
+    player.addListener("ready", ({ device_id }) => {
+      spSdkReady = true;
+      spSdkDeviceId = device_id;
+      spSdkError = "";
+      vnSyncVolumeUI();
+      vnSyncAuthCard();
+    });
+    player.addListener("not_ready", () => {
+      spSdkReady = false;
+      spSdkDeviceId = "";
+      vnSyncVolumeUI();
+    });
+    player.addListener("initialization_error", ({ message }) => {
+      spSdkReady = false;
+      spSdkDeviceId = "";
+      spSdkError = message || "DRM/Web Playback desteklenmedi; Spotify Embed aktif.";
+      vnSyncVolumeUI();
+      vnSyncAuthCard();
+    });
+    player.addListener("authentication_error", ({ message }) => {
+      spSdkReady = false;
+      spSdkDeviceId = "";
+      spSdkError = message || "Spotify kimlik doğrulama hatası.";
+      vnSyncVolumeUI();
+      vnSyncAuthCard();
+    });
+    player.addListener("account_error", ({ message }) => {
+      spSdkReady = false;
+      spSdkDeviceId = "";
+      spSdkError = message || "Web Playback için Spotify Premium gerekir.";
+      vnSyncVolumeUI();
+      vnSyncAuthCard();
+    });
+    player.addListener("playback_error", ({ message }) => {
+      spSdkPlaying = false;
+      vnState.loading = false;
+      vnState.playing = false;
+      vnState.err = message || "Spotify Premium oynatma hatası.";
+      vnSyncPlaybackUI();
+    });
+    player.addListener("player_state_changed", st => {
+      if (!st) return;
+      spSdkPlaying = !st.paused;
+      if (spSdkPlaying && spEmbedCtrl && spEmbedPlaying) {
+        try { spEmbedCtrl.pause(); } catch (e) {}
+        spEmbedPlaying = false;
+      }
+      if (spSdkPlaying || vnState.engine === "sdk") {
+        vnState.playing = !st.paused;
+        vnState.loading = !!st.loading;
+      }
+      const cur = st.track_window && st.track_window.current_track;
+      if (cur && cur.id && vnState.track) {
+        const art = (cur.album && cur.album.images && cur.album.images[0] && cur.album.images[0].url) || "";
+        if (cur.id === vnState.track.spotifyId && art && !vnState.track.artwork) {
+          vnState.track.artwork = art;
+          vnSyncStageHeader();
+        }
+      }
+      vnSyncPlaybackUI();
+    });
+    player.connect().catch(() => {
+      spSdkReady = false;
+      spSdkDeviceId = "";
+    });
+  };
+  if (window.Spotify && window.Spotify.Player) {
+    setupPlayer();
+    return;
+  }
+  const prevSdkReady = window.onSpotifyWebPlaybackSDKReady;
+  window.onSpotifyWebPlaybackSDKReady = () => {
+    if (typeof prevSdkReady === "function") {
+      try { prevSdkReady(); } catch (e) {}
+    }
+    setupPlayer();
+  };
+  if (!document.querySelector('script[data-sp-sdk="1"]')) {
+    const s = document.createElement("script");
+    s.src = "https://sdk.scdn.co/spotify-player.js";
+    s.async = true;
+    s.dataset.spSdk = "1";
+    s.onerror = () => { spSdkLoading = false; };
+    document.head.appendChild(s);
+  }
+}
+
+/* --- Spotify Parça Arama & oEmbed Doğrulama --- */
+function spTrackArtwork(t) {
+  const imgs = (t && t.album && Array.isArray(t.album.images)) ? t.album.images : [];
+  return (imgs[0] && imgs[0].url) || (imgs[1] && imgs[1].url) || "";
+}
+function spTrackArtist(t) {
+  const arr = (t && Array.isArray(t.artists)) ? t.artists : [];
+  return arr.map(a => a && a.name).filter(Boolean).join(", ");
+}
+function spMapTrack(t, overrideMeta) {
+  const sid = String(t.id || "");
+  const artwork = spTrackArtwork(t);
+  const durationMs = Number(t.duration_ms) || 0;
+  const artist = (overrideMeta && overrideMeta.artist) || spTrackArtist(t) || "Spotify";
+  const mapped = {
+    uid: (overrideMeta && overrideMeta.uid) || ("sp-" + sid),
+    spotifyId: sid,
+    uri: "spotify:track:" + sid,
+    title: (overrideMeta && overrideMeta.title) || t.name || "İsimsiz Şarkı",
+    artist: artist,
+    album: (t.album && t.album.name) || "",
+    artwork: artwork,
+    durationMs: durationMs,
+    source: (overrideMeta && overrideMeta.source) || "spotify",
+    status: "found"
+  };
+  if (sid && (artwork || durationMs)) {
+    vnArtCache.set(sid, { spotifyId: sid, artwork: artwork, durationMs: durationMs });
+    vnSaveStore(VN_ART_STORE_KEY, vnArtCache, 140);
+  }
+  return mapped;
+}
+
+function spScoreCurated(t, item) {
+  if (!t || !t.id) return -1;
+  const rawTitle = String(t.name || "");
+  const rawArtist = spTrackArtist(t);
+  const rt = vnNorm(rawTitle);
+  const ra = vnNorm(rawArtist);
+  const titleOpts = [item.title].concat(item.altTitles || []).map(vnNorm).filter(Boolean);
+  const artistOpts = [item.artist].concat(item.altArtists || []).map(vnNorm).filter(Boolean);
+
+  const titleHit = titleOpts.some(nt => vnWordMatch(rt, nt));
+  if (!titleHit) return -1;
+  const artistHit = !artistOpts.length || artistOpts.some(na => vnWordMatch(ra, na) || vnWordMatch(rt, na));
+  if (!artistHit) return -1;
+
+  let score = 50;
+  if (artistOpts.some(na => vnWordMatch(ra, na))) score += 35;
+  if (titleOpts.some(nt => rt === nt)) score += 20;
+  if (spTrackArtwork(t)) score += 12;
+  if (Number(t.popularity) > 0) score += Math.min(18, Math.round(Number(t.popularity) / 6));
+  if (/remix|slowed|reverb|karaoke|8d|cover|live|konser/i.test(rawTitle) && !/remix|karaoke/i.test(item.title)) score -= 25;
+  return score;
+}
+
+async function spResolveByOembed(spotifyUrlOrId) {
+  const sid = spExtractTrackId(spotifyUrlOrId);
+  if (!sid) return null;
+  const canonicalUrl = "https://open.spotify.com/track/" + sid;
+  if (spHasToken() && me() === "Burak") {
+    try {
+      const tr = await spFetchJson("/tracks/" + encodeURIComponent(sid) + "?market=TR");
+      if (tr && tr.id) return spMapTrack(tr);
+    } catch (e) {}
+  }
+  const r = await withTimeout("https://open.spotify.com/oembed?url=" + encodeURIComponent(canonicalUrl), {}, 10000);
+  if (!r.ok) throw new Error("OEMBED_HTTP_" + r.status);
+  const j = await r.json();
+  return {
+    uid: "sp-" + sid,
+    spotifyId: sid,
+    uri: "spotify:track:" + sid,
+    title: String(j.title || "Spotify Şarkısı"),
+    artist: "Spotify",
+    album: "",
+    artwork: String(j.thumbnail_url || ""),
+    durationMs: 0,
+    source: "spotify",
+    status: "found"
+  };
+}
+
+async function spSearchCatalog(rawQuery) {
+  const q = String(rawQuery || "").trim();
+  if (!q) return [];
+  const linkId = spExtractTrackId(q);
+  if (linkId) {
+    const one = await spResolveByOembed(linkId);
+    return one ? [one] : [];
+  }
+  if (!spHasToken()) {
+    const nq = vnNorm(q);
+    const localPool = vnBuildDefaultQueue();
+    return localPool.filter(item =>
+      vnWordMatch(vnNorm(item.title), nq) ||
+      vnWordMatch(vnNorm(item.artist), nq) ||
+      vnNorm(item.title + " " + item.artist).includes(nq)
+    );
+  }
+  const j = await spFetchJson("/search?q=" + encodeURIComponent(q) + "&type=track&market=TR&limit=15");
+  const items = (j && j.tracks && Array.isArray(j.tracks.items)) ? j.tracks.items : [];
+  const seen = new Set();
+  const out = [];
+  items.forEach(t => {
+    if (!t || !t.id || seen.has(t.id)) return;
+    seen.add(t.id);
+    out.push(spMapTrack(t));
+  });
+  return out;
+}
+
+async function spResolveCuratedTrack(item) {
+  if (!spHasToken()) return null;
+  const queries = [];
+  const artists = [item.artist].concat(item.altArtists || []).filter(Boolean);
+  artists.forEach(a => {
+    queries.push('track:"' + item.title + '" artist:"' + a + '"');
+    queries.push(a + " " + item.title);
+  });
+  queries.push(item.title);
+
+  const pool = new Map();
+  for (const q of queries) {
+    try {
+      const j = await spFetchJson("/search?q=" + encodeURIComponent(q) + "&type=track&market=TR&limit=10");
+      const list = (j && j.tracks && Array.isArray(j.tracks.items)) ? j.tracks.items : [];
+      list.forEach(t => { if (t && t.id && !pool.has(t.id)) pool.set(t.id, t); });
+      const hasStrong = Array.from(pool.values()).some(t => spScoreCurated(t, item) >= 60);
+      if (hasStrong) break;
+    } catch (e) {}
+  }
+
+  let best = null, bestSc = -1;
+  for (const t of pool.values()) {
+    const sc = spScoreCurated(t, item);
+    if (sc > bestSc) { bestSc = sc; best = t; }
+  }
+  if (!best) return null;
+  return spMapTrack(best, { uid: item.uid, title: item.title, artist: item.artist, source: "curated" });
+}
+
+async function vnResolveCuratedItem(item, forceRetry) {
+  const existing = vnCuratedCache.get(item.uid);
+  if (!forceRetry && existing && existing.status === "found" && existing.spotifyId) {
+    return existing;
+  }
+  if (!spHasToken()) return existing || null;
+  if (vnCuratedInflight.has(item.uid)) return vnCuratedInflight.get(item.uid);
 
   const p = (async () => {
     try {
-      const q = [track.title, track.artist].filter(Boolean).join(" ").trim();
-      if (!q) return existing || null;
-      let res = await vnFetchItunes(q, 6, "TR").catch(() => []);
-      if (!res.length) res = await vnFetchItunes(q, 6, null).catch(() => []);
-      const hit = vnPickBestMatch(res, track.title, track.artist);
-      let meta = hit ? {
-        artwork: vnUpgradeArt(hit.artworkUrl100 || ""),
-        album: hit.collectionName || "",
-        durationMs: hit.trackTimeMillis || 0,
-        link: hit.trackViewUrl || ""
-      } : null;
-
-      if (!meta || !meta.artwork) {
-        const mb = await vnFetchCoverArtArchive(track.title, track.artist);
-        if (mb && (mb.artwork || mb.album || mb.durationMs)) {
-          meta = {
-            artwork: (meta && meta.artwork) || mb.artwork || "",
-            album: (meta && meta.album) || mb.album || "",
-            durationMs: (meta && meta.durationMs) || mb.durationMs || 0,
-            link: (meta && meta.link) || ""
-          };
-        }
-      }
-
-      if (meta) {
-        vnMetaCache.set(key, meta);
-        vnSaveStore("vn_meta_v2", vnMetaCache, 120);
-        vnPatchTrackRow(track.uid, meta);
-      }
-      return meta;
+      const hit = await spResolveCuratedTrack(item);
+      const rec = hit ? {
+        uid: item.uid,
+        spotifyId: hit.spotifyId,
+        uri: hit.uri,
+        title: item.title,
+        artist: item.artist,
+        album: hit.album || "",
+        artwork: hit.artwork || "",
+        durationMs: hit.durationMs || 0,
+        status: "found",
+        checkedAt: Date.now()
+      } : {
+        uid: item.uid,
+        spotifyId: "",
+        uri: "",
+        title: item.title,
+        artist: item.artist,
+        album: "",
+        artwork: "",
+        durationMs: 0,
+        status: "not_found",
+        checkedAt: Date.now()
+      };
+      vnCuratedCache.set(item.uid, rec);
+      vnSaveStore(VN_CURATED_STORE_KEY, vnCuratedCache, 40);
+      vnPatchCuratedRow(item.uid, rec);
+      return rec;
     } catch (e) {
       return existing || null;
     } finally {
-      vnMetaInflight.delete(key);
+      vnCuratedInflight.delete(item.uid);
     }
   })();
-  vnMetaInflight.set(key, p);
+  vnCuratedInflight.set(item.uid, p);
   return p;
 }
 
-async function vnResolveYtCandidates(track) {
-  const directId = vnExtractYtId(track.link);
-  if (directId) {
-    return [{ id: directId, title: track.title || "", owner: track.artist || "", artwork: "https://i.ytimg.com/vi/" + directId + "/hqdefault.jpg" }];
+async function vnResolveAllCuratedViaSpotify(forceAll) {
+  if (me() !== "Burak" || !spHasToken() || vnCuratedResolveBusy) return;
+  vnCuratedResolveBusy = true;
+  let updatedAny = false;
+  try {
+    for (const item of CURATED_SONGS) {
+      const prev = vnCuratedCache.get(item.uid);
+      if (!forceAll && prev && prev.status === "found" && prev.spotifyId) continue;
+      const rec = await vnResolveCuratedItem(item, !!forceAll);
+      if (rec && rec.status === "found") updatedAny = true;
+    }
+    const cloudJson = spSerializeCuratedForCloud();
+    if (updatedAny || (cloudJson !== "{}" && cloudJson !== spLastCloudCuratedSig)) {
+      spLastCloudCuratedSig = cloudJson;
+      await spSaveCloudSettings({ spotifyCuratedJson: cloudJson });
+    }
+    if (openSectionKey === "songs") {
+      renderCuratedSongs();
+      vnSyncStageHeader();
+    }
+  } finally {
+    vnCuratedResolveBusy = false;
   }
-  const key = vnTrackKey(track);
-  if (vnYtCache.has(key)) return vnYtCache.get(key);
-  if (vnYtInflight.has(key)) return vnYtInflight.get(key);
-  const p = (async () => {
-    try {
-      const cands = await vnResolveAndroidYt(track.title, track.artist);
-      if (cands && cands.length) {
-        vnYtCache.set(key, cands);
-        vnSaveStore("vn_yt_v1", vnYtCache, 80);
-        const existingMeta = vnMetaCache.get(key);
-        if (!existingMeta || !existingMeta.artwork) {
-          const fallbackArt = cands[0].artwork || "";
-          if (fallbackArt) {
-            const merged = Object.assign({ album: "", durationMs: 0, link: "" }, existingMeta || {}, { artwork: fallbackArt });
-            vnMetaCache.set(key, merged);
-            vnSaveStore("vn_meta_v2", vnMetaCache, 120);
-            vnPatchTrackRow(track.uid, merged);
-          }
-        }
-      }
-      return cands || [];
-    } catch (e) {
-      return [];
-    } finally {
-      vnYtInflight.delete(key);
+}
+
+async function vnRetryCuratedSong(item) {
+  if (!item) return;
+  if (!spHasToken()) {
+    say(me() === "Burak" ? "Önce Spotify Premium bağlantısını tamamlayın." : "Burak Spotify bağlantısını tamamladığında şarkılar otomatik eşleşir.");
+    return;
+  }
+  const row = document.querySelector('.vn-track[data-vn-uid="' + CSS.escape(item.uid) + '"]');
+  const sub = row && row.querySelector(".vn-track-artist");
+  if (sub) sub.textContent = (item.artist ? item.artist + " · " : "") + "Spotify'da aranıyor...";
+  const rec = await vnResolveCuratedItem(item, true);
+  if (rec && rec.status === "found") {
+    const cloudJson = spSerializeCuratedForCloud();
+    spLastCloudCuratedSig = cloudJson;
+    await spSaveCloudSettings({ spotifyCuratedJson: cloudJson });
+    renderCuratedSongs();
+    say("Şarkı Spotify'da bulundu ♫");
+  } else {
+    renderCuratedSongs();
+    say("Bu şarkı Spotify'da eşleştirilemedi.");
+  }
+}
+
+function vnAllSavedTracks() {
+  const out = [];
+  const seenIds = new Set();
+  const seenPairs = new Set();
+  const addItem = item => {
+    const sid = item.spotifyId ? String(item.spotifyId) : "";
+    const pair = vnNorm(item.title) + "|" + vnNorm(item.artist);
+    if (sid && seenIds.has(sid)) return;
+    if (!sid && pair !== "|" && seenPairs.has(pair)) return;
+    if (sid) seenIds.add(sid);
+    if (pair !== "|") seenPairs.add(pair);
+    out.push(item);
+  };
+  vnSavedSongs.forEach(item => addItem(Object.assign({}, item)));
+  (state.songs || []).slice().reverse().forEach(o => {
+    const sid = o.spotifyId ? String(o.spotifyId) : spExtractTrackId(o.uri || "");
+    const existingIdx = out.findIndex(x =>
+      (sid && x.spotifyId && String(x.spotifyId) === sid) ||
+      (vnNorm(x.title) === vnNorm(o.title) && (!o.artist || vnNorm(x.artist) === vnNorm(o.artist)))
+    );
+    if (existingIdx >= 0) {
+      if (o.id && !out[existingIdx].docId) out[existingIdx].docId = o.id;
+      return;
     }
-  })();
-  vnYtInflight.set(key, p);
-  return p;
+    addItem({
+      uid: "sh-" + o.id,
+      docId: o.id,
+      spotifyId: sid,
+      uri: o.uri || (sid ? "spotify:track:" + sid : ""),
+      title: o.title || "İsimsiz Şarkı",
+      artist: o.artist || "",
+      album: o.album || "",
+      artwork: o.artwork || "",
+      durationMs: Number(o.durationMs) || 0,
+      source: "spotify",
+      addedAt: Number(o.at) || 0
+    });
+  });
+  return out;
 }
 
-function vnTrackSubText(item, extra) {
-  const meta = vnMetaCache.get(vnTrackKey(item));
-  const artist = item.artist || (item.source === "local" ? "Cihazdaki Müzik" : "");
-  const album = item.album || (meta && meta.album) || "";
-  const durMs = item.durationMs || (meta && meta.durationMs) || (item.durationSec ? item.durationSec * 1000 : 0);
+function vnSongExists(title, artist, spotifyId) {
+  const sid = spotifyId ? String(spotifyId) : "";
+  const nt = vnNorm(title), na = vnNorm(artist);
+  return vnAllSavedTracks().some(o => {
+    if (sid && o.spotifyId && String(o.spotifyId) === sid) return true;
+    if (!nt) return false;
+    return vnNorm(o.title) === nt && (!na || !o.artist || vnNorm(o.artist) === na);
+  });
+}
+
+function vnEnrichCuratedItem(item) {
+  const c = vnCuratedCache.get(item.uid);
+  if (!c) return Object.assign({}, item);
+  return Object.assign({}, item, {
+    spotifyId: c.spotifyId || item.spotifyId || "",
+    uri: c.uri || (c.spotifyId ? "spotify:track:" + c.spotifyId : item.uri || ""),
+    album: c.album || item.album || "",
+    artwork: c.artwork || item.artwork || "",
+    durationMs: c.durationMs || item.durationMs || 0,
+    status: c.status || item.status || ""
+  });
+}
+
+function vnTrackSubText(item, opts) {
+  opts = opts || {};
+  if (opts.isSearchResult) {
+    const durStr = item.durationMs > 0 ? vnFmtSec(item.durationMs / 1000) : "";
+    return [item.artist || "Spotify", item.album || "", durStr].filter(Boolean).join(" · ");
+  }
+  if (item.source === "curated") {
+    const c = vnCuratedCache.get(item.uid);
+    if (c && c.status === "not_found") return [item.artist, "Spotify'da bulunamadı"].filter(Boolean).join(" · ");
+    if (!c || !c.spotifyId) return [item.artist, "Spotify eşleşmesi bekleniyor"].filter(Boolean).join(" · ");
+    const durStr = c.durationMs > 0 ? vnFmtSec(c.durationMs / 1000) : "";
+    return [item.artist, durStr].filter(Boolean).join(" · ") || "Spotify";
+  }
+  const cachedArt = item.spotifyId ? vnArtCache.get(String(item.spotifyId)) : null;
+  const durMs = item.durationMs || (cachedArt && cachedArt.durationMs) || 0;
   const durStr = durMs > 0 ? vnFmtSec(durMs / 1000) : "";
-  return [artist, album, durStr, extra].filter(Boolean).join(" · ") || "Müzik";
+  if (!item.spotifyId) return [item.artist, "Spotify kimliği eksik"].filter(Boolean).join(" · ");
+  return [item.artist, durStr].filter(Boolean).join(" · ") || "Spotify";
 }
 
-function vnPatchTrackRow(uid, meta) {
-  if (!uid || !meta) return;
+function vnPatchCuratedRow(uid, rec) {
+  if (!uid || !rec) return;
   document.querySelectorAll('.vn-track[data-vn-uid="' + CSS.escape(uid) + '"]').forEach(row => {
+    row.classList.toggle("not-found", rec.status === "not_found");
     const box = row.querySelector(".vn-thumb");
-    if (box && meta.artwork && !box.querySelector("img")) {
+    if (box && rec.artwork && !box.querySelector("img")) {
       box.innerHTML = "";
-      const img = el("img", { src: meta.artwork, alt: "", loading: "lazy" });
+      const img = el("img", { src: rec.artwork, alt: "", loading: "lazy" });
       img.onerror = () => { box.innerHTML = '<span class="vn-thumb-fb">♪</span>'; };
       box.appendChild(img);
     }
     const sub = row.querySelector(".vn-track-artist");
-    if (sub && row.dataset.vnArtist != null) {
-      const durStr = meta.durationMs ? vnFmtSec(meta.durationMs / 1000) : "";
-      const txt = [row.dataset.vnArtist, meta.album, durStr].filter(Boolean).join(" · ");
-      if (txt) sub.textContent = txt;
+    if (sub) {
+      const artist = row.dataset.vnArtist || "";
+      if (rec.status === "not_found") sub.textContent = [artist, "Spotify'da bulunamadı"].filter(Boolean).join(" · ");
+      else if (rec.spotifyId) {
+        const durStr = rec.durationMs ? vnFmtSec(rec.durationMs / 1000) : "";
+        sub.textContent = [artist, durStr].filter(Boolean).join(" · ") || "Spotify";
+      }
     }
   });
-  if (vnState.track && vnState.track.uid === uid) {
-    let changed = false;
-    if (meta.artwork && !vnState.track.artwork) { vnState.track.artwork = meta.artwork; changed = true; }
-    if (meta.album && !vnState.track.album) { vnState.track.album = meta.album; changed = true; }
-    if (meta.durationMs && !vnState.track.durationMs) { vnState.track.durationMs = meta.durationMs; changed = true; }
-    if (changed) vnSyncStageHeader();
+  if (vnState.track && vnState.track.uid === uid && rec.status === "found") {
+    vnState.track = Object.assign({}, vnState.track, {
+      spotifyId: rec.spotifyId || vnState.track.spotifyId,
+      uri: rec.uri || vnState.track.uri,
+      artwork: rec.artwork || vnState.track.artwork,
+      durationMs: rec.durationMs || vnState.track.durationMs
+    });
+    vnSyncStageHeader();
   }
-}
-
-function vnPrewarmCurated() {
-  if (vnPrewarmStarted) return;
-  vnPrewarmStarted = true;
-  let idx = 0;
-  async function worker() {
-    while (idx < CURATED_SONGS.length) {
-      const item = CURATED_SONGS[idx++];
-      await vnResolveMeta(item);
-    }
-  }
-  for (let i = 0; i < 3; i++) worker();
-}
-
-function vnSharedTracks() {
-  return (state.songs || []).slice().reverse().map(o => ({
-    uid: "sh-" + o.id,
-    docId: o.id,
-    title: o.title || "İsimsiz Şarkı",
-    artist: o.artist || "",
-    album: o.album || "",
-    durationMs: Number(o.durationMs) || 0,
-    link: o.link || "",
-    artwork: o.artwork || "",
-    streamUrl: o.streamUrl || "",
-    source: (o.source === "audius" || o.source === "archive") ? o.source
-      : (o.link && embedUrl(o.link) && o.link.includes("spotify") ? "spotify" : "shared")
-  }));
 }
 
 function vnBuildDefaultQueue() {
-  return [...CURATED_SONGS, ...vnSharedTracks(), ...vnLocalTracks];
+  const curatedQ = CURATED_SONGS.map(vnEnrichCuratedItem).filter(x => x.spotifyId);
+  const savedQ = vnAllSavedTracks().filter(x => x.spotifyId);
+  return [...curatedQ, ...savedQ];
 }
 
-function vnModeLabel(track) {
-  if (!track) return "Pikap Hazır";
-  if (track.source === "local") return "Yerel Ses Dosyası • Tam Sürüm";
-  if (track.source === "audius") return "Audius • Tam Sürüm";
-  if (track.source === "archive") return "Internet Archive • Tam Sürüm";
-  if (vnState.engine === "spotify") return "Spotify Bağlantısı";
-  return "Tam Sürüm Çalma";
-}
-
-function vnDestroyYtPlayer() {
-  vnStopYtTicker();
-  if (vnYtPlayer) {
-    try { vnYtPlayer.destroy(); } catch (e) {}
-    vnYtPlayer = null;
-  }
-}
-
-function vnStartYtTicker() {
-  vnStopYtTicker();
-  vnYtTickTimer = setInterval(() => {
-    if (openSectionKey === "songs" && vnState.engine === "yt" && vnYtPlayer && !vnState.seeking) {
-      vnSyncProgress();
-    }
-  }, 400);
-}
-function vnStopYtTicker() {
-  if (vnYtTickTimer) {
-    clearInterval(vnYtTickTimer);
-    vnYtTickTimer = null;
-  }
-}
-
-async function vnLoadYtVideo(videoId, token) {
-  const slot = $("vnEmbedSlot");
-  if (!slot) return;
-  slot.classList.remove("hidden");
-  let host = $("vnYtHost");
-  if (!host) {
-    slot.innerHTML = "";
-    const wrap = el("div", { class: "vn-yt-frame" });
-    host = el("div", { id: "vnYtHost" });
-    wrap.appendChild(host);
-    slot.appendChild(wrap);
-  }
-
-  try {
-    const YT = await vnEnsureYtApi();
-    if (token !== vnState.playToken) return;
-    if (vnYtPlayer && $("vnYtHost")) {
-      const iframe = vnYtPlayer.getIframe && vnYtPlayer.getIframe();
-      if (iframe && iframe.isConnected && typeof vnYtPlayer.loadVideoById === "function") {
-        vnState.ytVideoId = videoId;
-        vnYtPlayer.loadVideoById(videoId);
-        return;
-      }
-    }
-    vnDestroyYtPlayer();
-    slot.innerHTML = "";
-    const wrap = el("div", { class: "vn-yt-frame" });
-    host = el("div", { id: "vnYtHost" });
-    wrap.appendChild(host);
-    slot.appendChild(wrap);
-    vnState.ytVideoId = videoId;
-    vnYtPlayer = new YT.Player("vnYtHost", {
-      width: "100%",
-      height: "190",
-      videoId: videoId,
-      host: "https://www.youtube.com",
-      playerVars: {
-        autoplay: 1,
-        controls: 1,
-        rel: 0,
-        modestbranding: 1,
-        playsinline: 1,
-        enablejsapi: 1,
-        ...(/^https?:$/.test(window.location.protocol) ? { origin: window.location.origin } : {})
-      },
-      events: {
-        onReady: ev => {
-          if (token !== vnState.playToken) return;
-          try {
-            const iframe = ev.target.getIframe();
-            if (iframe) iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-            if (vnAudio.muted) ev.target.mute();
-            else ev.target.setVolume(Math.round((vnAudio.volume || 0.85) * 100));
-            ev.target.playVideo();
-          } catch (e) {}
-        },
-        onStateChange: ev => {
-          if (token !== vnState.playToken) return;
-          const st = ev.data;
-          if (st === YT.PlayerState.PLAYING) {
-            vnState.playing = true;
-            vnState.loading = false;
-            vnState.err = "";
-            vnStartYtTicker();
-            vnSyncProgress();
-            vnSyncPlaybackUI();
-          } else if (st === YT.PlayerState.PAUSED) {
-            vnState.playing = false;
-            vnStopYtTicker();
-            vnSyncPlaybackUI();
-          } else if (st === YT.PlayerState.BUFFERING) {
-            vnState.loading = true;
-            vnSyncPlaybackUI();
-          } else if (st === YT.PlayerState.ENDED) {
-            vnState.playing = false;
-            vnStopYtTicker();
-            vnStepTrack(1, true);
-          }
-        },
-        onError: () => {
-          if (token !== vnState.playToken) return;
-          vnState.ytCandIdx++;
-          if (vnState.ytCandIdx < vnState.ytCandidates.length) {
-            vnLoadYtVideo(vnState.ytCandidates[vnState.ytCandIdx].id, token);
-          } else {
-            vnState.playing = false;
-            vnState.loading = false;
-            vnStopYtTicker();
-            vnState.err = "Bu parça şu an oynatılamadı. İnternet bağlantınızı kontrol edin.";
-            vnSyncPlaybackUI();
-          }
-        }
-      }
-    });
-  } catch (e) {
-    if (token !== vnState.playToken) return;
-    vnState.playing = false;
-    vnState.loading = false;
-    vnState.err = "Oynatıcı yüklenemedi. İnternet bağlantınızı kontrol edin.";
-    vnSyncPlaybackUI();
-  }
+function vnModeLabel() {
+  if (!vnState.track) return "Spotify Pikap Hazır";
+  if (vnState.engine === "sdk" && spSdkReady) return "Spotify Premium • Tam Sürüm";
+  return "Spotify Resmi Oynatıcı";
 }
 
 function vnCleanLrc(txt) {
@@ -5605,10 +6125,7 @@ async function vnLoadLyrics(track) {
 function vnSyncLyricsUI() {
   const wrap = $("vnLyricsWrap"), toggle = $("vnLyricsToggle"), body = $("vnLyricsBody");
   if (!wrap || !toggle || !body) return;
-  if (!vnState.track) {
-    wrap.classList.add("hidden");
-    return;
-  }
+  if (!vnState.track) { wrap.classList.add("hidden"); return; }
   wrap.classList.remove("hidden");
   toggle.querySelector(".vn-lyr-ico").textContent = vnLyricsOpen ? "▴" : "▾";
   body.classList.toggle("hidden", !vnLyricsOpen);
@@ -5618,43 +6135,86 @@ function vnSyncLyricsUI() {
   else body.textContent = vnState.lyricsErr || "Bu şarkı için söz bulunamadı.";
 }
 
+function vnSyncSpotifyPanelUI() {
+  const panel = $("vnSpPanel"), body = $("vnSpPanelBody"), btn = $("vnSpToggle");
+  if (!panel || !body || !btn) return;
+  panel.classList.toggle("is-collapsed", vnSpPanelCollapsed);
+  body.classList.toggle("collapsed", vnSpPanelCollapsed);
+  btn.textContent = vnSpPanelCollapsed ? "▾" : "▴";
+  btn.setAttribute("aria-expanded", vnSpPanelCollapsed ? "false" : "true");
+  btn.setAttribute("aria-label", vnSpPanelCollapsed ? "Spotify oynatıcıyı aç" : "Spotify oynatıcıyı küçült");
+}
+
+function vnSyncAuthCard() {
+  const pill = $("vnSpStatusPill"), txt = $("vnSpStatusText"), sub = $("vnSpStatusSub");
+  const disBtn = $("vnSpDisconnectBtn"), refBtn = $("vnSpResyncBtn");
+  if (!pill || !txt) return;
+  const connected = spHasToken();
+  pill.classList.toggle("ok", connected && !spAuthErr);
+  if (spAuthErr) {
+    txt.textContent = "Bağlantı Uyarısı";
+    if (sub) sub.textContent = spAuthErr;
+  } else if (connected) {
+    const badgeName = spProfile ? spProfile.name : "Spotify";
+    const sdkTxt = spSdkReady ? "Web Playback SDK + Embed Hazır" : (spProfile && spProfile.product === "premium" ? "Spotify Premium Bağlı (Embed Aktif)" : "Spotify Bağlı (Embed Aktif)");
+    txt.textContent = badgeName + " · Bağlı";
+    if (sub) sub.textContent = spSdkError ? (sdkTxt + " · " + spSdkError) : sdkTxt;
+  } else {
+    txt.textContent = "Spotify Bağlı Değil";
+    if (sub) sub.textContent = "Spotify Developer Dashboard'dan Client ID girip tek sefer bağlanın; Ayşe'de ayrıca giriş istenmez.";
+  }
+  if (disBtn) disBtn.classList.toggle("hidden", !connected);
+  if (refBtn) refBtn.classList.toggle("hidden", !connected);
+}
+
 function vnSyncPlaybackUI() {
-  const isSpotify = vnState.engine === "spotify";
-  const active = !!(vnState.playing && !vnState.loading && !isSpotify);
+  const active = !!(vnState.playing && !vnState.loading);
   const spinAllowed = active && !document.hidden;
   const stage = $("vnStage");
   if (stage) stage.classList.toggle("playing", active);
   const disc = $("vnDisc"), arm = $("vnArm");
   if (disc) disc.classList.toggle("spinning", spinAllowed);
   if (arm) arm.classList.toggle("on", active);
-  const playBtn = $("vnPlayBtn");
-  if (playBtn) {
-    playBtn.innerHTML = vnState.loading ? "···" : (vnState.playing ? VN_SVG.pause : VN_SVG.play);
-    playBtn.setAttribute("aria-label", vnState.playing ? "Duraklat" : "Oynat");
-    playBtn.disabled = isSpotify;
-  }
+  const badge = $("vnModeText");
+  if (badge) badge.textContent = vnModeLabel();
   const errEl = $("vnAudioErr");
   if (errEl) {
     errEl.textContent = vnState.err || "";
     errEl.classList.toggle("hidden", !vnState.err);
   }
   const uid = vnState.track ? vnState.track.uid : "";
+  const sid = vnState.track ? vnState.track.spotifyId : "";
   document.querySelectorAll(".vn-track[data-vn-uid]").forEach(row => {
-    const isThis = !!(uid && row.dataset.vnUid === uid);
-    const isRowPlaying = isThis && vnState.playing && !isSpotify;
+    const isThis = !!(uid && row.dataset.vnUid === uid) || !!(sid && row.dataset.vnSid === sid);
+    const isRowPlaying = isThis && active;
     row.classList.toggle("active", isThis);
     row.classList.toggle("playing", isRowPlaying);
     const btn = row.querySelector(".vn-mini-btn.play");
-    if (btn) {
-      if (isRowPlaying) {
-        if (!btn.querySelector(".vn-eq")) {
-          btn.innerHTML = '<span class="vn-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
-        }
-      } else {
-        if (btn.querySelector(".vn-eq") || btn.textContent !== "▶") btn.textContent = "▶";
-      }
-    }
+    if (btn) btn.textContent = isRowPlaying ? "♫" : "▶";
   });
+}
+
+function vnSyncVolumeUI() {
+  const sl = $("vnVol"), btn = $("vnMuteBtn"), pctEl = $("vnVolPct"), hintEl = $("vnVolHint");
+  const sdkCanVol = !!(spSdkReady && spPlayer);
+  const muted = vnVolMuted || vnVolLevel === 0;
+  const v = vnVolMuted ? 0 : Math.round((vnVolLevel || 0) * 100);
+  if (sl) {
+    sl.value = String(v);
+    sl.style.setProperty("--vn-pct", v + "%");
+    sl.disabled = !sdkCanVol;
+  }
+  if (btn) {
+    btn.innerHTML = muted ? VN_SVG.volOff : VN_SVG.volOn;
+    btn.setAttribute("aria-label", muted ? "Sesi aç" : "Sesi kapat");
+    btn.disabled = !sdkCanVol;
+  }
+  if (pctEl) pctEl.textContent = sdkCanVol ? ("%" + v) : "Cihaz";
+  if (hintEl) {
+    hintEl.textContent = sdkCanVol
+      ? "Spotify Premium Web Playback ses düzeyi"
+      : "Spotify Embed ses düzeyi cihazınızın ses tuşlarıyla kontrol edilir.";
+  }
 }
 
 function vnSyncStageHeader() {
@@ -5666,21 +6226,21 @@ function vnSyncStageHeader() {
   }
   stage.classList.remove("hidden");
   const t = vnState.track;
-  const meta = vnMetaCache.get(vnTrackKey(t));
+  const cachedArt = t.spotifyId ? vnArtCache.get(String(t.spotifyId)) : null;
   const badge = $("vnModeText");
-  if (badge) badge.textContent = vnModeLabel(t);
+  if (badge) badge.textContent = vnModeLabel();
   const titleEl = $("vnNowTitle"), artistEl = $("vnNowArtist"), noteEl = $("vnNowNote");
   if (titleEl) titleEl.textContent = t.title || "Şarkı";
-  if (artistEl) artistEl.textContent = vnTrackSubText(t);
+  if (artistEl) artistEl.textContent = t.artist || "Spotify";
   if (noteEl) {
-    if (t.source === "local") noteEl.textContent = "Cihazından seçilen dosya tam uzunlukta çalıyor.";
-    else if (vnState.engine === "spotify") noteEl.textContent = "Spotify oynatıcı üzerinden açıldı.";
-    else noteEl.textContent = "Şarkının tamamı plağa bağlı olarak oynatılıyor.";
+    noteEl.textContent = (vnState.engine === "sdk" && spSdkReady)
+      ? "Spotify Premium hesabınızla tam uzunlukta plağa bağlı çalıyor."
+      : "Resmi Spotify oynatıcısı üzerinden plağa bağlı çalıyor.";
   }
 
   const label = $("vnCoverBox");
   if (label) {
-    const art = t.artwork || (meta && meta.artwork) || "";
+    const art = t.artwork || (cachedArt && cachedArt.artwork) || "";
     if (art) {
       let img = label.querySelector("img");
       if (!img || img.src !== art) {
@@ -5694,234 +6254,117 @@ function vnSyncStageHeader() {
     }
   }
 
-  const deck = $("vnDeckBox"), progWrap = $("vnProgWrap"), transWrap = $("vnTransRow"), volWrap = $("vnVolRow"), embSlot = $("vnEmbedSlot");
-  const isSpotify = vnState.engine === "spotify";
-  const isYt = vnState.engine === "yt";
-  if (deck) deck.classList.toggle("hidden", isSpotify);
-  if (progWrap) progWrap.classList.toggle("hidden", isSpotify);
-  if (volWrap) volWrap.classList.toggle("hidden", isSpotify);
-
-  if (embSlot) {
-    if (isSpotify) {
-      embSlot.innerHTML = "";
-      embSlot.classList.remove("hidden");
-      embSlot.appendChild(songPlayer(t.link));
-    } else if (isYt) {
-      embSlot.classList.remove("hidden");
-    } else {
-      embSlot.innerHTML = "";
-      embSlot.classList.add("hidden");
-    }
-  }
-
-  const prevBtn = $("vnPrevBtn"), nextBtn = $("vnNextBtn");
-  if (prevBtn) prevBtn.disabled = vnState.queue.length < 2;
-  if (nextBtn) nextBtn.disabled = vnState.queue.length < 2;
-  if (transWrap) transWrap.classList.remove("hidden");
-
-  vnSyncProgress();
   vnSyncVolumeUI();
+  vnSyncSpotifyPanelUI();
   vnSyncPlaybackUI();
   vnSyncLyricsUI();
 }
 
-function vnCurrentTiming() {
-  if (vnState.engine === "yt" && vnYtPlayer && typeof vnYtPlayer.getDuration === "function") {
-    const dYt = Number(vnYtPlayer.getDuration()) || 0;
-    const cYt = Number(vnYtPlayer.getCurrentTime()) || 0;
-    const meta = vnState.track ? vnMetaCache.get(vnTrackKey(vnState.track)) : null;
-    const fallbackD = (vnState.track && vnState.track.durationMs) || (meta && meta.durationMs) || 0;
-    return { dur: dYt > 0 ? dYt : (fallbackD / 1000), cur: cYt };
-  }
-  const d = Number.isFinite(vnAudio.duration) && vnAudio.duration > 0 ? vnAudio.duration : 0;
-  const c = Number.isFinite(vnAudio.currentTime) && vnAudio.currentTime >= 0 ? vnAudio.currentTime : 0;
-  return { dur: d, cur: c };
-}
-
-function vnSyncProgress() {
-  const seek = $("vnSeek"), curEl = $("vnCurTime"), durEl = $("vnDurTime");
-  if (!seek || !curEl || !durEl) return;
-  if (vnState.seeking) return;
-  const { dur, cur } = vnCurrentTiming();
-  const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
-  seek.value = Math.round(pct * 10);
-  seek.style.setProperty("--vn-pct", pct.toFixed(1) + "%");
-  curEl.textContent = vnFmtSec(cur);
-  durEl.textContent = dur > 0 ? vnFmtSec(dur) : "0:00";
-}
-
-function vnSyncVolumeUI() {
-  const sl = $("vnVol"), btn = $("vnMuteBtn"), pctEl = $("vnVolPct");
-  const muted = vnAudio.muted || vnAudio.volume === 0;
-  const v = vnAudio.muted ? 0 : Math.round((vnAudio.volume || 0) * 100);
-  if (sl) {
-    sl.value = String(v);
-    sl.style.setProperty("--vn-pct", v + "%");
-  }
-  if (btn) {
-    btn.innerHTML = muted ? VN_SVG.volOff : VN_SVG.volOn;
-    btn.setAttribute("aria-label", muted ? "Sesi aç" : "Sesi kapat");
-  }
-  if (pctEl) pctEl.textContent = "%" + v;
-}
-
 async function vnPlayTrack(track, customQueue) {
   if (!track) return;
-  if (vnState.track && vnState.track.uid === track.uid && !vnState.err && !vnState.loading && vnState.engine !== "spotify") {
-    const hasSrc = (vnState.engine === "local" && vnAudio.src) || (vnState.engine === "yt" && vnYtPlayer);
-    if (hasSrc) {
-      if (!vnState.stageOpen) {
-        vnState.stageOpen = true;
-        vnSyncStageHeader();
-        if (!vnState.playing) vnTogglePlay();
-      } else {
-        vnTogglePlay();
+  const token = ++vnState.playToken;
+  let working = Object.assign({}, track);
+
+  if (!working.spotifyId) {
+    if (spHasToken() && me() === "Burak") {
+      say("Spotify'da eşleştiriliyor...");
+      const resolved = working.source === "curated"
+        ? await vnResolveCuratedItem(working, true)
+        : await spResolveCuratedTrack(working).catch(() => null);
+      if (token !== vnState.playToken) return;
+      if (resolved && resolved.spotifyId) {
+        working = Object.assign({}, working, {
+          spotifyId: resolved.spotifyId,
+          uri: resolved.uri || ("spotify:track:" + resolved.spotifyId),
+          artwork: resolved.artwork || working.artwork,
+          album: resolved.album || working.album,
+          durationMs: resolved.durationMs || working.durationMs
+        });
       }
+    }
+    if (!working.spotifyId) {
+      say(me() === "Burak"
+        ? "Bu şarkı için önce yukarıdan Spotify bağlantısını tamamlayın."
+        : "Bu şarkı henüz Spotify kimliğiyle eşleşmedi. Burak bağlandığında otomatik açılır.");
       return;
     }
   }
 
-  const token = ++vnState.playToken;
+  const uri = working.uri || ("spotify:track:" + working.spotifyId);
   const q = Array.isArray(customQueue) && customQueue.length ? customQueue : vnBuildDefaultQueue();
-  let idx = q.findIndex(x => x.uid === track.uid);
-  if (idx < 0) { q.unshift(track); idx = 0; }
+  let idx = q.findIndex(x => x.uid === working.uid || x.spotifyId === working.spotifyId);
+  if (idx < 0) { q.unshift(working); idx = 0; }
 
   vnState.queue = q;
   vnState.idx = idx;
-  vnState.track = Object.assign({}, track);
+  vnState.track = Object.assign({}, working, { uri: uri });
   vnState.stageOpen = true;
   vnState.err = "";
-  vnState.embedSrc = null;
-  vnState.ytCandidates = [];
-  vnState.ytCandIdx = 0;
+  vnState.loading = true;
   vnState.lyricsText = "";
   vnState.lyricsErr = "";
-  vnAudio.pause();
-  vnStopYtTicker();
 
-  if (track.source === "local" || track.streamUrl) {
-    // Hem cihazdan seçilen yerel dosyalar hem de Audius/Internet Archive gibi
-    // gerçekten tam-süreli akış URL'si olan kaynaklar aynı HTML5 <audio> motoruyla çalınır.
-    vnDestroyYtPlayer();
-    vnState.engine = "local";
-    vnState.loading = false;
-    vnSyncStageHeader();
+  vnSyncStageHeader();
+  vnLoadLyrics(vnState.track);
+
+  if (me() === "Burak" && spSdkReady && spSdkDeviceId && spHasToken()) {
+    vnState.engine = "sdk";
+    if (spEmbedCtrl && spEmbedPlaying) {
+      try { spEmbedCtrl.pause(); } catch (e) {}
+      spEmbedPlaying = false;
+    }
+    spMountOrLoadEmbed(uri, false);
     try {
-      vnAudio.src = track.streamUrl || track.previewUrl || track.objectUrl;
-      vnAudio.currentTime = 0;
-      await vnAudio.play();
+      await spFetchJson("/me/player/play?device_id=" + encodeURIComponent(spSdkDeviceId), {
+        method: "PUT",
+        body: { uris: [uri] }
+      });
+      if (token !== vnState.playToken) return;
+      vnState.loading = false;
+      vnState.playing = true;
+      vnSyncPlaybackUI();
+      return;
     } catch (e) {
       if (token !== vnState.playToken) return;
-      vnState.playing = false;
-      vnState.err = track.streamUrl ? "Bu parça şu an akış olarak oynatılamadı. İnternet bağlantınızı kontrol edin." : "Bu yerel ses dosyası çalınamadı.";
-      vnSyncPlaybackUI();
     }
-    return;
   }
 
-  if (track.link && embedUrl(track.link) && track.link.includes("spotify")) {
-    vnDestroyYtPlayer();
-    vnState.engine = "spotify";
-    vnState.loading = false;
-    vnState.playing = false;
-    vnState.embedSrc = embedUrl(track.link);
-    vnSyncStageHeader();
-    vnLoadLyrics(track);
-    return;
+  vnState.engine = "embed";
+  if (spPlayer && spSdkPlaying) {
+    try { await spPlayer.pause(); } catch (e) {}
+    spSdkPlaying = false;
   }
-
-  // Full-length automatic cover, metadata & YouTube official audio/video resolution
-  vnState.engine = "yt";
-  vnState.loading = true;
-  vnState.playing = false;
+  spMountOrLoadEmbed(uri, true);
+  vnState.loading = false;
   vnSyncStageHeader();
-  vnLoadLyrics(track);
-
-  const [meta, ytCands] = await Promise.all([
-    vnResolveMeta(track),
-    vnResolveYtCandidates(track)
-  ]);
-  if (token !== vnState.playToken) return;
-
-  if (meta) {
-    vnState.track = Object.assign({}, vnState.track, {
-      artwork: meta.artwork || vnState.track.artwork,
-      album: meta.album || vnState.track.album,
-      durationMs: meta.durationMs || vnState.track.durationMs
-    });
-  }
-
-  if (ytCands && ytCands.length) {
-    vnState.ytCandidates = ytCands;
-    vnState.ytCandIdx = 0;
-    vnSyncStageHeader();
-    vnLoadYtVideo(ytCands[0].id, token);
-  } else {
-    vnDestroyYtPlayer();
-    vnState.engine = "none";
-    vnState.loading = false;
-    vnState.playing = false;
-    const hasResolver = (window.AndroidBridge && typeof window.AndroidBridge.resolveTrackSources === "function")
-      || (YT_DATA_API_KEY && YT_DATA_API_KEY.indexOf("BURAYA_") !== 0);
-    vnState.err = hasResolver
-      ? "Bu parça için tam süreli kaynak bulunamadı. İnternet bağlantınızı kontrol edin."
-      : "Tam süreli müzik kaynağı için ayarlardan bir YouTube API anahtarı tanımlanmalı veya bir YouTube bağlantısı eklenmeli.";
-    vnSyncStageHeader();
-  }
-}
-
-function vnTogglePlay() {
-  if (!vnState.track || vnState.engine === "spotify") return;
-  if (vnState.engine === "yt") {
-    if (!vnYtPlayer) { vnPlayTrack(vnState.track, vnState.queue); return; }
-    try {
-      const YT = window.YT;
-      const st = typeof vnYtPlayer.getPlayerState === "function" ? vnYtPlayer.getPlayerState() : -1;
-      if (YT && st === YT.PlayerState.PLAYING) vnYtPlayer.pauseVideo();
-      else vnYtPlayer.playVideo();
-    } catch (e) {}
-    return;
-  }
-  if (vnState.engine === "local") {
-    if (vnAudio.paused) {
-      if (!vnAudio.src) { vnPlayTrack(vnState.track, vnState.queue); return; }
-      vnState.err = "";
-      vnAudio.play().catch(() => {
-        vnState.playing = false;
-        vnState.err = "Ses devam ettirilemedi.";
-        vnSyncPlaybackUI();
-      });
-    } else {
-      vnAudio.pause();
-    }
-  }
-}
-
-function vnStepTrack(delta, fromAutoEnd) {
-  const q = vnState.queue && vnState.queue.length ? vnState.queue : vnBuildDefaultQueue();
-  if (!q.length) return;
-  if (fromAutoEnd && vnState.idx >= q.length - 1) {
-    vnState.playing = false;
-    vnSyncPlaybackUI();
-    return;
-  }
-  const nextIdx = (vnState.idx + delta + q.length) % q.length;
-  vnPlayTrack(q[nextIdx], q);
 }
 
 function vnOnLeaveSongs() {
-  if (vnState.engine === "yt") {
-    vnDestroyYtPlayer();
+  if (spEmbedCtrl && spEmbedPlaying) {
+    try { spEmbedCtrl.pause(); } catch (e) {}
+  }
+  spEmbedCtrl = null;
+  spEmbedReady = false;
+  spEmbedCreating = false;
+  spEmbedPlaying = false;
+  spEmbedCurrentUri = "";
+  spEmbedPendingUri = "";
+  if (vnState.engine === "embed") {
     vnState.playing = false;
     vnState.loading = false;
   }
 }
 
 function vnResetOnLogout() {
-  vnDestroyYtPlayer();
-  vnAudio.pause();
-  vnAudio.removeAttribute("src");
-  vnAudio.load();
+  vnState.playToken++;
+  vnOnLeaveSongs();
+  if (spPlayer) {
+    try { spPlayer.disconnect(); } catch (e) {}
+    spPlayer = null;
+  }
+  spSdkReady = false;
+  spSdkDeviceId = "";
+  spSdkPlaying = false;
   vnState.track = null;
   vnState.queue = [];
   vnState.idx = -1;
@@ -5929,43 +6372,90 @@ function vnResetOnLogout() {
   vnState.loading = false;
   vnState.stageOpen = false;
   vnState.engine = "none";
-  vnState.embedSrc = null;
   vnState.err = "";
   vnSearchResults = [];
   vnSearchQuery = "";
   vnSearchErr = "";
+  vnSearchInfo = "";
 }
 
-vnAudio.addEventListener("play", () => { if (vnState.engine === "local") { vnState.playing = true; vnState.loading = false; vnState.err = ""; vnSyncPlaybackUI(); } });
-vnAudio.addEventListener("playing", () => { if (vnState.engine === "local") { vnState.playing = true; vnState.loading = false; vnState.err = ""; vnSyncPlaybackUI(); } });
-vnAudio.addEventListener("pause", () => { if (vnState.engine === "local") { vnState.playing = false; vnSyncPlaybackUI(); } });
-vnAudio.addEventListener("ended", () => { if (vnState.engine === "local") { vnState.playing = false; vnStepTrack(1, true); } });
-vnAudio.addEventListener("timeupdate", () => { if (openSectionKey === "songs" && vnState.engine === "local") vnSyncProgress(); });
-vnAudio.addEventListener("loadedmetadata", () => {
-  if (vnState.track && vnState.track.source === "local" && Number.isFinite(vnAudio.duration)) {
-    const lt = vnLocalTracks.find(x => x.uid === vnState.track.uid);
-    if (lt) { lt.durationSec = vnAudio.duration; renderLocalTracks(); }
-  }
-  if (openSectionKey === "songs" && vnState.engine === "local") vnSyncProgress();
-});
-vnAudio.addEventListener("durationchange", () => { if (openSectionKey === "songs" && vnState.engine === "local") vnSyncProgress(); });
-vnAudio.addEventListener("error", () => {
-  if (vnState.engine === "local") {
-    vnState.playing = false;
-    vnState.loading = false;
-    vnState.err = "Yerel ses dosyası yüklenemedi.";
-    vnSyncPlaybackUI();
-  }
-});
 document.addEventListener("visibilitychange", () => {
   if (openSectionKey === "songs") vnSyncPlaybackUI();
 });
 
+async function vnSaveTrackToList(item) {
+  if (!item || !item.spotifyId) throw new Error("MISSING_SPOTIFY_FIELDS");
+  if (vnSongExists(item.title, item.artist, item.spotifyId)) {
+    return { duplicate: true };
+  }
+  const entry = {
+    uid: "sp-sv-" + item.spotifyId,
+    docId: "",
+    spotifyId: String(item.spotifyId),
+    uri: String(item.uri || ("spotify:track:" + item.spotifyId)),
+    title: String(item.title || "İsimsiz Şarkı"),
+    artist: String(item.artist || "Spotify"),
+    album: String(item.album || ""),
+    artwork: String(item.artwork || ""),
+    durationMs: Number(item.durationMs) || 0,
+    source: "spotify",
+    addedAt: Date.now()
+  };
+  vnSavedSongs.unshift(entry);
+  vnPersistSavedSongs();
+
+  if (typeof session !== "undefined" && session) {
+    try {
+      const savedDoc = await add("songs", {
+        spotifyId: entry.spotifyId,
+        uri: entry.uri,
+        title: entry.title,
+        artist: entry.artist,
+        album: entry.album,
+        artwork: entry.artwork,
+        durationMs: entry.durationMs,
+        source: "spotify"
+      });
+      if (savedDoc && savedDoc.id) {
+        entry.docId = savedDoc.id;
+        vnPersistSavedSongs();
+      }
+    } catch (e) {}
+  }
+
+  lastListSigs.songs = "";
+  renderSongs();
+  return { duplicate: false, entry: entry };
+}
+
+async function vnDeleteSavedTrack(item) {
+  if (!item) return;
+  vnSavedSongs = vnSavedSongs.filter(x => {
+    if (item.docId && x.docId && x.docId === item.docId) return false;
+    if (item.spotifyId && x.spotifyId && String(x.spotifyId) === String(item.spotifyId)) return false;
+    if (x.uid === item.uid) return false;
+    return !(vnNorm(x.title) === vnNorm(item.title) && vnNorm(x.artist) === vnNorm(item.artist));
+  });
+  vnPersistSavedSongs();
+
+  if (item.docId && typeof session !== "undefined" && session) {
+    await removeDoc("songs", item.docId);
+  } else {
+    lastListSigs.songs = "";
+    renderSongs();
+  }
+  if (vnSearchResults.length) renderSearchResults();
+}
+
 function vnCreateTrackRow(item, queueRef, opts) {
   opts = opts || {};
-  const meta = vnMetaCache.get(vnTrackKey(item));
-  const art = item.artwork || (meta && meta.artwork) || "";
-  const isThis = vnState.track && vnState.track.uid === item.uid;
+  const isNotFound = item.source === "curated" && item.status === "not_found";
+  const needsSync = !item.spotifyId && !isNotFound;
+  const cachedArt = item.spotifyId ? vnArtCache.get(String(item.spotifyId)) : null;
+  const art = item.artwork || (cachedArt && cachedArt.artwork) || "";
+  const isThis = !!(vnState.track && (vnState.track.uid === item.uid || (item.spotifyId && vnState.track.spotifyId === item.spotifyId)));
+  const isPlaying = isThis && vnState.playing && !vnState.loading;
+
   const thumb = el("div", { class: "vn-thumb" });
   if (art) {
     const img = el("img", { src: art, alt: "", loading: "lazy" });
@@ -5974,60 +6464,82 @@ function vnCreateTrackRow(item, queueRef, opts) {
   } else {
     thumb.innerHTML = '<span class="vn-thumb-fb">♪</span>';
   }
-  const main = el("div", { class: "vn-track-main", on: { click: () => vnPlayTrack(item, queueRef) } },
+  const main = el("div", {
+    class: "vn-track-main",
+    on: { click: () => { if (!isNotFound) vnPlayTrack(item, queueRef); } }
+  },
     el("div", { class: "vn-track-title", text: item.title }),
-    el("div", { class: "vn-track-artist", text: vnTrackSubText(item, opts.subtitleExtra) })
+    el("div", { class: "vn-track-artist", text: vnTrackSubText(item, opts) })
   );
   const acts = el("div", { class: "vn-track-acts" });
-  if (opts.canSave) {
-    const saveBtn = el("button", { type: "button", class: "vn-mini-btn", title: "Listeye Ekle", text: "+ Ekle",
+
+  if (opts.canSave && item.spotifyId) {
+    const alreadySaved = vnSongExists(item.title, item.artist, item.spotifyId);
+    const saveBtn = el("button", {
+      type: "button",
+      class: "vn-mini-btn" + (alreadySaved ? " added" : ""),
+      title: "Şarkılarımıza Ekle",
+      text: alreadySaved ? "✓ Listede" : "Şarkılarımıza Ekle",
+      disabled: alreadySaved,
       on: { click: async e => {
         e.stopPropagation();
-        if (vnSongExists(item.title, item.artist)) {
+        if (vnSongExists(item.title, item.artist, item.spotifyId)) {
           saveBtn.disabled = true;
-          saveBtn.textContent = "✓ Zaten Ekli";
-          say("Bu şarkı zaten ortak listenizde var ♡");
+          saveBtn.classList.add("added");
+          saveBtn.textContent = "✓ Listede";
+          say("Bu şarkı zaten listenizde var ♡");
           return;
         }
         saveBtn.disabled = true;
         saveBtn.textContent = "···";
         try {
-          await add("songs", {
-            title: item.title,
-            artist: item.artist || "",
-            album: item.album || "",
-            durationMs: Number(item.durationMs) || 0,
-            link: item.link || "",
-            artwork: item.artwork || "",
-            streamUrl: item.streamUrl || "",
-            source: item.source || "catalog"
-          });
-          saveBtn.textContent = "✓ Eklendi";
-          say("Şarkı listemize eklendi ♡");
+          const res = await vnSaveTrackToList(item);
+          saveBtn.classList.add("added");
+          saveBtn.textContent = "✓ Listede";
+          say(res.duplicate ? "Bu şarkı zaten listenizde var ♡" : "Şarkılarımıza eklendi ♡");
         } catch (err) {
           saveBtn.disabled = false;
-          saveBtn.textContent = "+ Ekle";
-          say("Eklenemedi. İnternet bağlantınızı kontrol edin.");
+          saveBtn.textContent = "Şarkılarımıza Ekle";
+          say("Şarkı eklenemedi. Tekrar deneyin.");
         }
       } }
     });
     acts.appendChild(saveBtn);
   }
-  const eq = el("span", { class: "vn-eq", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
-  const playBtn = el("button", { type: "button", class: "vn-mini-btn play", "aria-label": item.title + " çal",
-    on: { click: e => { e.stopPropagation(); vnPlayTrack(item, queueRef); } }
-  }, isThis && vnState.playing ? eq : "▶");
-  acts.appendChild(playBtn);
+
+  if (isNotFound || (needsSync && item.source === "curated" && me() === "Burak" && spHasToken())) {
+    acts.appendChild(el("button", {
+      type: "button",
+      class: "vn-mini-btn retry",
+      title: "Spotify'da Eşle",
+      text: isNotFound ? "🔄 Tekrar Ara" : "🔗 Eşle",
+      on: { click: e => { e.stopPropagation(); vnRetryCuratedSong(item); } }
+    }));
+  } else if (!opts.hidePlayBtn) {
+    const playBtn = el("button", {
+      type: "button",
+      class: "vn-mini-btn play",
+      "aria-label": item.title + " çal",
+      text: isPlaying ? "♫" : "▶",
+      on: { click: e => { e.stopPropagation(); vnPlayTrack(item, queueRef); } }
+    });
+    acts.appendChild(playBtn);
+  }
 
   if (opts.onDelete) {
-    acts.appendChild(el("button", { type: "button", class: "vn-mini-btn del", "aria-label": "Sil", text: "Sil",
+    acts.appendChild(el("button", {
+      type: "button",
+      class: "vn-mini-btn del",
+      "aria-label": "Sil",
+      text: "Sil",
       on: { click: e => { e.stopPropagation(); opts.onDelete(); } }
     }));
   }
 
   return el("div", {
-    class: "vn-track" + (isThis ? " active" : "") + (isThis && vnState.playing ? " playing" : ""),
+    class: "vn-track" + (isThis ? " active" : "") + (isPlaying ? " playing" : "") + (isNotFound ? " not-found" : ""),
     "data-vn-uid": item.uid,
+    "data-vn-sid": item.spotifyId || "",
     "data-vn-artist": item.artist || ""
   }, thumb, main, acts);
 }
@@ -6035,6 +6547,7 @@ function vnCreateTrackRow(item, queueRef, opts) {
 async function vnRunSearch(rawQ) {
   const q = String(rawQ || "").trim();
   vnSearchQuery = q;
+  vnSearchInfo = "";
   if (!q) {
     vnSearchResults = [];
     vnSearchErr = "";
@@ -6046,67 +6559,19 @@ async function vnRunSearch(rawQ) {
   vnSearchErr = "";
   renderSearchResults();
   try {
-    let list = await vnFetchItunes(q, 15, "TR").catch(() => []);
-    if (!list.length) list = await vnFetchItunes(q, 15, null).catch(() => []);
-    if (vnSearchQuery !== q) return;
-    const seen = new Set();
-    vnSearchResults = [];
-    for (const r of list) {
-      if (!r.trackId || seen.has(r.trackId)) continue;
-      seen.add(r.trackId);
-      const item = {
-        uid: "cat-" + r.trackId,
-        trackId: r.trackId,
-        title: r.trackName || "İsimsiz",
-        artist: r.artistName || "",
-        album: r.collectionName || "",
-        artwork: vnUpgradeArt(r.artworkUrl100 || ""),
-        link: r.trackViewUrl || "",
-        durationMs: r.trackTimeMillis || 0,
-        source: "catalog"
-      };
-      vnMetaCache.set(vnTrackKey(item), { artwork: item.artwork, album: item.album, durationMs: item.durationMs, link: item.link });
-      vnSearchResults.push(item);
+    const isLink = !!spExtractTrackId(q);
+    if (!isLink && !spHasToken()) {
+      vnSearchInfo = me() === "Burak"
+        ? "Tam Spotify kataloğunda aramak için yukarıdan Spotify bağlantısını tamamlayın ya da bir open.spotify.com/track/... bağlantısı yapıştırın. Şimdilik kayıtlı şarkılarınızda arandı:"
+        : "Tam Spotify katalog araması Burak'ın tek seferlik Spotify bağlantısı veya herhangi bir open.spotify.com/track/... şarkı bağlantısı yapıştırılarak çalışır. Kayıtlı listelerinizden eşleşenler:";
     }
-    // Alternatif kaynaklar: Audius (tam süreli, izinli akış) ve Internet Archive
-    // (kamu malı / Creative Commons) katalogdan bulunamayan ya da ek tam-süreli
-    // seçenek sunabilecek sonuçlar için paralel olarak kontrol edilir.
-    const [audiusItems, archiveItems] = await Promise.all([
-      vnFetchAudius(q).catch(() => []),
-      vnFetchArchive(q).catch(() => [])
-    ]);
+    const results = await spSearchCatalog(q);
     if (vnSearchQuery !== q) return;
-    const seenKey = new Set(vnSearchResults.map(it => vnNorm(it.title) + "|" + vnNorm(it.artist)));
-    [...audiusItems, ...archiveItems].forEach(it => {
-      const k = vnNorm(it.title) + "|" + vnNorm(it.artist);
-      if (seenKey.has(k)) return; // aynı şarkı farklı kaynaktan tekrar gösterilmesin
-      seenKey.add(k);
-      vnMetaCache.set(vnTrackKey(it), { artwork: it.artwork, album: it.album, durationMs: it.durationMs, link: "" });
-      vnSearchResults.push(it);
-    });
-
-    if (!vnSearchResults.length) {
-      const ytList = await vnResolveAndroidYt(q, "");
-      if (vnSearchQuery !== q) return;
-      ytList.forEach(c => {
-        vnSearchResults.push({
-          uid: "yt-" + c.id,
-          title: c.title,
-          artist: (c.owner || "").replace(/\s*-\s*Topic$/i, ""),
-          album: "",
-          artwork: c.artwork || "",
-          link: "https://www.youtube.com/watch?v=" + c.id,
-          durationMs: 0,
-          source: "catalog"
-        });
-      });
-    } else {
-      vnSaveStore("vn_meta_v2", vnMetaCache, 120);
-    }
+    vnSearchResults = results;
   } catch (e) {
     if (vnSearchQuery !== q) return;
     vnSearchResults = [];
-    vnSearchErr = "Arama şu an yapılamıyor. İnternet bağlantınızı kontrol edin.";
+    vnSearchErr = "Spotify araması şu an yapılamadı. Bağlantıyı ve oturumu kontrol edin.";
   } finally {
     if (vnSearchQuery === q) {
       vnSearchLoading = false;
@@ -6126,17 +6591,18 @@ function renderSearchResults() {
   box.classList.remove("hidden");
   box.innerHTML = "";
   const head = el("div", { class: "vn-res-head" },
-    el("span", { text: vnSearchLoading ? "Katalogda aranıyor..." : ("Arama Sonuçları (" + vnSearchResults.length + ")") }),
+    el("span", { text: vnSearchLoading ? "Spotify'da aranıyor..." : ("Spotify Sonuçları (" + vnSearchResults.length + ")") }),
     el("button", { type: "button", class: "vn-res-close", text: "Kapat", on: { click: () => {
-      vnSearchQuery = ""; vnSearchResults = []; vnSearchErr = ""; vnSearchLoading = false;
+      vnSearchQuery = ""; vnSearchResults = []; vnSearchErr = ""; vnSearchInfo = ""; vnSearchLoading = false;
       const inp = $("vnSearchInput"); if (inp) inp.value = "";
       const clr = $("vnSearchClear"); if (clr) clr.classList.add("hidden");
       renderSearchResults();
     } } })
   );
   box.appendChild(head);
+  if (vnSearchInfo) box.appendChild(el("div", { class: "small", text: vnSearchInfo }));
   if (vnSearchLoading) {
-    box.appendChild(el("div", { class: "small", text: "Birden fazla müzik kaynağında aranıyor..." }));
+    box.appendChild(el("div", { class: "small", text: "Spotify kataloğunda aranıyor..." }));
     return;
   }
   if (vnSearchErr) {
@@ -6144,15 +6610,12 @@ function renderSearchResults() {
     return;
   }
   if (!vnSearchResults.length) {
-    box.appendChild(el("div", { class: "small", text: "Eşleşen şarkı veya sanatçı bulunamadı." }));
+    box.appendChild(el("div", { class: "small", text: "Eşleşen Spotify şarkısı bulunamadı." }));
     return;
   }
   const qCopy = vnSearchResults.slice();
   qCopy.forEach(item => {
-    const label = item.source === "audius" ? "Audius • Tam Sürüm"
-      : item.source === "archive" ? "Internet Archive • Tam Sürüm"
-      : "Tam Sürüm (YouTube)";
-    box.appendChild(vnCreateTrackRow(item, qCopy, { canSave: true, subtitleExtra: label }));
+    box.appendChild(vnCreateTrackRow(item, qCopy, { canSave: true, isSearchResult: true }));
   });
 }
 
@@ -6160,86 +6623,96 @@ function renderCuratedSongs() {
   const box = $("vnCuratedList");
   if (!box) return;
   box.innerHTML = "";
-  const fullQ = vnBuildDefaultQueue();
-  CURATED_SONGS.forEach(item => {
-    box.appendChild(vnCreateTrackRow(item, fullQ));
+  const enriched = CURATED_SONGS.map(vnEnrichCuratedItem);
+  const playableQ = vnBuildDefaultQueue();
+  enriched.forEach(item => {
+    box.appendChild(vnCreateTrackRow(item, playableQ));
   });
-}
-
-function renderLocalTracks() {
-  const wrap = $("vnLocalWrap"), box = $("vnLocalList");
-  if (!wrap || !box) return;
-  if (!vnLocalTracks.length) {
-    wrap.classList.add("hidden");
-    box.innerHTML = "";
-    return;
-  }
-  wrap.classList.remove("hidden");
-  box.innerHTML = "";
-  const fullQ = vnBuildDefaultQueue();
-  vnLocalTracks.forEach((item, i) => {
-    box.appendChild(vnCreateTrackRow(item, fullQ, {
-      onDelete: () => {
-        if (vnState.track && vnState.track.uid === item.uid) {
-          vnAudio.pause();
-          vnState.playing = false;
-        }
-        try { URL.revokeObjectURL(item.objectUrl); } catch (e) {}
-        vnLocalTracks.splice(i, 1);
-        renderLocalTracks();
-        vnSyncPlaybackUI();
-      }
-    }));
-  });
-}
-
-function handleLocalAudioFiles(fileList) {
-  if (!fileList || !fileList.length) return;
-  let firstAdded = null;
-  Array.from(fileList).forEach(file => {
-    const isAudio = (file.type && file.type.startsWith("audio/")) ||
-      /\.(mp3|m4a|wav|ogg|aac|flac|opus|webm)$/i.test(file.name || "");
-    if (!isAudio) return;
-    const rawName = (file.name || "Ses Dosyası").replace(/\.[^/.]+$/, "");
-    let title = rawName, artist = "Cihazdaki Müzik";
-    if (rawName.includes(" - ")) {
-      const parts = rawName.split(" - ");
-      if (parts.length >= 2 && parts[0].trim() && parts[1].trim()) {
-        artist = parts[0].trim();
-        title = parts.slice(1).join(" - ").trim();
-      }
-    }
-    const objUrl = URL.createObjectURL(file);
-    const track = {
-      uid: "loc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-      title: title,
-      artist: artist,
-      objectUrl: objUrl,
-      previewUrl: objUrl,
-      durationSec: 0,
-      source: "local"
-    };
-    vnLocalTracks.unshift(track);
-    if (!firstAdded) firstAdded = track;
-  });
-  if (!firstAdded) {
-    say("Lütfen geçerli bir ses dosyası (MP3, M4A, WAV, OGG) seçin.");
-    return;
-  }
-  renderLocalTracks();
-  say("Cihazından " + fileList.length + " ses dosyası eklendi ♫");
-  vnPlayTrack(firstAdded, vnBuildDefaultQueue());
 }
 
 sections.songs = c => {
   const wrap = el("div", { class: "vn-wrap" });
+  const isBurak = me() === "Burak";
 
-  // 1. Header
+  // 1. Başlık
   wrap.appendChild(el("h2", { text: "🎵 Şarkılarımız" }));
-  wrap.appendChild(el("div", { class: "vn-subnote", text: "Şarkı ara, tam süreli plak oynatıcıda dinle veya cihazından MP3 seç." }));
+  wrap.appendChild(el("div", {
+    class: "vn-subnote",
+    text: isBurak
+      ? "Spotify hesabını bağla, ortak şarkılarını ara ve pembe plak sahnesinde dinle."
+      : "Ortak şarkılarını pembe plak sahnesinde ve resmi Spotify oynatıcıda dinle veya Spotify bağlantısı yapıştır."
+  }));
 
-  // 2. Real Music Catalog Search
-  const sClear = el("button", { type: "button", id: "vnSearchClear", class: "vn-clear-btn" + (vnSearchQuery ? "" : " hidden"), "aria-label": "Aramayı temizle", text: "✕",
+  // 2. Yalnızca Burak İçin Tek Seferlik Spotify PKCE Bağlantı Kartı
+  if (isBurak) {
+    const authBox = el("div", { id: "vnSpAuthBox", class: "vn-sp-auth" });
+    const statusPill = el("span", { id: "vnSpStatusPill", class: "vn-sp-pill" },
+      el("span", { class: "vn-sp-pill-dot", "aria-hidden": "true" }),
+      el("span", { id: "vnSpStatusText", text: "Spotify Bağlı Değil" })
+    );
+    const resyncBtn = el("button", {
+      type: "button",
+      id: "vnSpResyncBtn",
+      class: "vn-sp-mini hidden",
+      text: "🔄 8 Şarkıyı Eşle",
+      on: { click: () => vnResolveAllCuratedViaSpotify(true) }
+    });
+    authBox.appendChild(el("div", { class: "vn-sp-auth-head" }, statusPill, resyncBtn));
+    authBox.appendChild(el("div", { id: "vnSpStatusSub", class: "small", text: "" }));
+
+    const cidInput = el("input", {
+      id: "vnSpClientInput",
+      type: "text",
+      value: spGetClientId(),
+      placeholder: "Spotify Client ID (Örn. 32 haneli kimlik)",
+      "aria-label": "Spotify Client ID"
+    });
+    authBox.appendChild(cidInput);
+
+    const redirUri = spRedirectUri();
+    authBox.appendChild(
+      el("div", { class: "vn-sp-uri-row" },
+        el("span", { class: "vn-sp-uri-text", text: "Redirect: " + redirUri, title: redirUri }),
+        el("button", {
+          type: "button",
+          class: "vn-sp-mini",
+          text: "Kopyala",
+          on: { click: () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(redirUri).then(() => say("Redirect URI kopyalandı.")).catch(() => say(redirUri));
+            } else {
+              say(redirUri);
+            }
+          } }
+        })
+      )
+    );
+
+    const connectBtn = el("button", {
+      type: "button",
+      id: "vnSpConnectBtn",
+      class: "vn-sp-auth-btn",
+      text: spHasToken() ? "Spotify Hesabını Yenile" : "Spotify Premium ile Bağlan",
+      on: { click: () => spStartPkceLogin(cidInput.value) }
+    });
+    const disconnectBtn = el("button", {
+      type: "button",
+      id: "vnSpDisconnectBtn",
+      class: "vn-sp-auth-btn soft hidden",
+      text: "Bağlantıyı Kes",
+      on: { click: spDisconnect }
+    });
+    authBox.appendChild(el("div", { class: "vn-sp-auth-acts" }, connectBtn, disconnectBtn));
+    wrap.appendChild(authBox);
+  }
+
+  // 3. Spotify Arama / Bağlantı Çubuğu
+  const sClear = el("button", {
+    type: "button",
+    id: "vnSearchClear",
+    class: "vn-clear-btn" + (vnSearchQuery ? "" : " hidden"),
+    "aria-label": "Aramayı temizle",
+    text: "✕",
     on: { click: () => {
       const inp = $("vnSearchInput");
       if (inp) { inp.value = ""; inp.focus(); }
@@ -6251,14 +6724,20 @@ sections.songs = c => {
     id: "vnSearchInput",
     type: "search",
     value: vnSearchQuery,
-    placeholder: "Şarkı veya sanatçı ara...",
-    "aria-label": "Şarkı veya sanatçı ara",
+    placeholder: (isBurak && spHasToken())
+      ? "Spotify'da şarkı, sanatçı veya link ara..."
+      : "Spotify şarkı bağlantısı yapıştır veya listede ara...",
+    "aria-label": "Spotify'da şarkı veya bağlantı ara",
     on: {
       input: e => sClear.classList.toggle("hidden", !e.target.value.trim()),
       keydown: e => { if (e.key === "Enter") { e.preventDefault(); vnRunSearch(sInput.value); } }
     }
   });
-  const sBtn = el("button", { type: "button", id: "vnSearchBtn", class: "vn-search-btn", text: "Ara",
+  const sBtn = el("button", {
+    type: "button",
+    id: "vnSearchBtn",
+    class: "vn-search-btn",
+    text: "Ara",
     on: { click: () => vnRunSearch(sInput.value) }
   });
   wrap.appendChild(
@@ -6269,13 +6748,17 @@ sections.songs = c => {
   );
   wrap.appendChild(el("div", { id: "vnSearchRes", class: "vn-search-res hidden" }));
 
-  // 3. Inline Animated Vinyl Turntable Stage
+  // 4. Pastel Pembe Plak Sahnesi (Yalnızca Plak + Ses Düzeyi + Açılır/Kapanır Resmi Spotify Oynatıcı)
   const stage = el("div", { id: "vnStage", class: "vn-stage hidden" });
   const modeBadge = el("span", { class: "vn-mode-badge" },
     el("span", { class: "vn-mode-dot", "aria-hidden": "true" }),
-    el("span", { id: "vnModeText", text: "Pikap Hazır" })
+    el("span", { id: "vnModeText", text: "Spotify Resmi Oynatıcı" })
   );
-  const minBtn = el("button", { type: "button", class: "vn-min-btn", "aria-label": "Oynatıcıyı gizle", text: "⌄",
+  const minBtn = el("button", {
+    type: "button",
+    class: "vn-min-btn",
+    "aria-label": "Plak sahnesini gizle",
+    text: "⌄",
     on: { click: () => { vnState.stageOpen = false; vnSyncStageHeader(); } }
   });
   stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, minBtn));
@@ -6297,63 +6780,16 @@ sections.songs = c => {
 
   stage.appendChild(el("div", { id: "vnAudioErr", class: "vn-audio-err hidden" }));
 
-  const seek = el("input", {
-    id: "vnSeek",
-    type: "range",
-    class: "vn-range",
-    min: "0",
-    max: "1000",
-    value: "0",
-    "aria-label": "Şarkı ilerleme çubuğu",
-    on: {
-      pointerdown: () => { vnState.seeking = true; },
-      pointerup: () => { vnState.seeking = false; },
-      change: () => { vnState.seeking = false; },
-      input: e => {
-        const { dur } = vnCurrentTiming();
-        const pct = Number(e.target.value) / 10;
-        e.target.style.setProperty("--vn-pct", pct.toFixed(1) + "%");
-        if (dur > 0) {
-          const targetTime = (pct / 100) * dur;
-          if (vnState.engine === "yt" && vnYtPlayer && typeof vnYtPlayer.seekTo === "function") {
-            vnYtPlayer.seekTo(targetTime, true);
-          } else if (vnState.engine === "local") {
-            vnAudio.currentTime = targetTime;
-          }
-          const cur = $("vnCurTime");
-          if (cur) cur.textContent = vnFmtSec(targetTime);
-        }
-      }
-    }
-  });
-  const progWrap = el("div", { id: "vnProgWrap", class: "vn-progress-wrap" },
-    seek,
-    el("div", { class: "vn-times" },
-      el("span", { id: "vnCurTime", text: "0:00" }),
-      el("span", { id: "vnDurTime", text: "0:00" })
-    )
-  );
-
-  const prevBtn = el("button", { type: "button", id: "vnPrevBtn", class: "vn-ctl-btn", "aria-label": "Önceki şarkı",
-    on: { click: () => vnStepTrack(-1, false) }
-  });
-  prevBtn.innerHTML = VN_SVG.prev;
-  const playBtn = el("button", { type: "button", id: "vnPlayBtn", class: "vn-ctl-main", "aria-label": "Oynat",
-    on: { click: vnTogglePlay }
-  });
-  playBtn.innerHTML = VN_SVG.play;
-  const nextBtn = el("button", { type: "button", id: "vnNextBtn", class: "vn-ctl-btn", "aria-label": "Sonraki şarkı",
-    on: { click: () => vnStepTrack(1, false) }
-  });
-  nextBtn.innerHTML = VN_SVG.next;
-  const transRow = el("div", { id: "vnTransRow", class: "vn-transport" }, prevBtn, playBtn, nextBtn);
-
-  const muteBtn = el("button", { type: "button", id: "vnMuteBtn", class: "vn-vol-btn", "aria-label": "Sesi kapat",
+  // Yalnızca Ses Kontrolü (Plak Alanının Hemen Altında)
+  const muteBtn = el("button", {
+    type: "button",
+    id: "vnMuteBtn",
+    class: "vn-vol-btn",
+    "aria-label": "Sesi kapat",
     on: { click: () => {
-      vnAudio.muted = !vnAudio.muted;
-      if (vnState.engine === "yt" && vnYtPlayer) {
-        try { if (vnAudio.muted) vnYtPlayer.mute(); else vnYtPlayer.unMute(); } catch (e) {}
-      }
+      if (!spSdkReady || !spPlayer) return;
+      vnVolMuted = !vnVolMuted;
+      spPlayer.setVolume(vnVolMuted ? 0 : vnVolLevel).catch(() => {});
       vnSyncVolumeUI();
     } }
   });
@@ -6363,36 +6799,61 @@ sections.songs = c => {
     class: "vn-range vn-vol-slider",
     min: "0",
     max: "100",
-    value: String(Math.round((vnAudio.volume || 0) * 100)),
+    value: String(Math.round((vnVolLevel || 0) * 100)),
     "aria-label": "Ses düzeyi",
     on: {
       input: e => {
+        if (!spSdkReady || !spPlayer) return;
         const pct = Math.min(100, Math.max(0, Number(e.target.value) || 0));
         const v = pct / 100;
-        vnAudio.muted = v === 0;
-        vnAudio.volume = v;
-        if (vnState.engine === "yt" && vnYtPlayer) {
-          try {
-            if (v === 0) vnYtPlayer.mute();
-            else { vnYtPlayer.unMute(); vnYtPlayer.setVolume(pct); }
-          } catch (err) {}
-        }
+        vnVolMuted = v === 0;
+        vnVolLevel = v;
         try { localStorage.setItem("vn_vol", String(v)); } catch (err) {}
+        spPlayer.setVolume(v).catch(() => {});
         vnSyncVolumeUI();
       }
     }
   });
-  const volRow = el("div", { id: "vnVolRow", class: "vn-vol-row" },
-    muteBtn,
-    volSlider,
-    el("span", { id: "vnVolPct", class: "vn-vol-pct", text: "%" + Math.round((vnAudio.volume || 0) * 100) })
+  const volBox = el("div", { class: "vn-vol-box" },
+    el("div", { id: "vnVolRow", class: "vn-vol-row" },
+      muteBtn,
+      volSlider,
+      el("span", { id: "vnVolPct", class: "vn-vol-pct", text: "%" + Math.round((vnVolLevel || 0) * 100) })
+    ),
+    el("div", { id: "vnVolHint", class: "vn-vol-hint", text: "" })
   );
+  stage.appendChild(volBox);
 
-  stage.appendChild(el("div", { class: "vn-controls" }, progWrap, transRow, volRow));
-  stage.appendChild(el("div", { id: "vnEmbedSlot", class: "vn-embed-slot hidden" }));
+  // Açılır / Kapanır Resmi Spotify Oynatıcı Paneli (DOM'da kalır; küçültülünce müzik kesilmez)
+  const spHeadLeft = el("div", { class: "vn-sp-head-left" });
+  spHeadLeft.innerHTML = VN_SVG.spotify + "<span>Spotify Resmi Oynatıcı</span>";
+  const spToggleBtn = el("button", {
+    type: "button",
+    id: "vnSpToggle",
+    class: "vn-sp-toggle",
+    "aria-label": "Spotify oynatıcıyı küçült",
+    "aria-expanded": "true",
+    text: "▴",
+    on: { click: () => {
+      vnSpPanelCollapsed = !vnSpPanelCollapsed;
+      vnSyncSpotifyPanelUI();
+    } }
+  });
+  const spEmbedHost = el("div", { id: "vnSpEmbedHost", class: "vn-sp-embed-host" },
+    el("div", { class: "vn-sp-embed-placeholder", text: "Listeden bir şarkıya dokunduğunuzda Spotify resmi oynatıcısı burada açılır." })
+  );
+  const spPanelBody = el("div", { id: "vnSpPanelBody", class: "vn-sp-panel-body" }, spEmbedHost);
+  const spPanel = el("div", { id: "vnSpPanel", class: "vn-sp-panel" },
+    el("div", { class: "vn-sp-panel-head" }, spHeadLeft, spToggleBtn),
+    spPanelBody
+  );
+  stage.appendChild(spPanel);
 
-  // Collapsible Lyrics Drawer
-  const lyrToggle = el("button", { type: "button", id: "vnLyricsToggle", class: "vn-lyrics-toggle",
+  // Şarkı Sözleri
+  const lyrToggle = el("button", {
+    type: "button",
+    id: "vnLyricsToggle",
+    class: "vn-lyrics-toggle",
     on: { click: () => { vnLyricsOpen = !vnLyricsOpen; vnSyncLyricsUI(); } }
   }, el("span", { text: "📜 Şarkı Sözleri" }), el("span", { class: "vn-lyr-ico", text: "▾" }));
   const lyrBody = el("div", { id: "vnLyricsBody", class: "vn-lyrics-body hidden" });
@@ -6400,108 +6861,122 @@ sections.songs = c => {
 
   wrap.appendChild(stage);
 
-  // 4. Local Device Audio Picker + Add Song Form Toggle
-  const localInput = el("input", {
-    id: "vnLocalInput",
-    type: "file",
-    accept: "audio/*",
-    multiple: true,
-    class: "hidden",
-    on: { change: e => { handleLocalAudioFiles(e.target.files); e.target.value = ""; } }
-  });
-  const localBtn = el("button", { type: "button", id: "vnLocalBtn", class: "vn-act-btn primary", text: "📱 Cihazdan Müzik Seç",
-    on: { click: () => localInput.click() }
-  });
+  // 5. Ortak Listeye Şarkı / Link Ekleme Çekmecesi
   const addBox = el("div", { id: "vnAddBox", class: "vn-add-box" + (vnAddOpen ? "" : " hidden") },
-    el("div", { class: "small", text: "Şarkı adı ve sanatçı yazın (kapak ve kaynak otomatik bulunur, bağlantı isteğe bağlıdır):" }),
-    el("input", { id: "songtitle", placeholder: "Şarkının adı (Örn. Baytar)" }),
-    el("input", { id: "songartist", placeholder: "Sanatçı (Örn. Sagopa Kajmer)" }),
-    el("input", { id: "songlink", placeholder: "YouTube veya Spotify bağlantısı (isteğe bağlı)" }),
-    el("button", { type: "button", text: "Şarkıyı ekle", on: { click: saveSong } })
+    el("div", { class: "small", text: "Spotify şarkı bağlantısı (open.spotify.com/track/...) veya şarkı adı yazıp ortak listeye ekleyin:" }),
+    el("input", { id: "songtitle", placeholder: "Spotify linki veya şarkı adı (Örn. Uzaktan)" }),
+    el("input", { id: "songartist", placeholder: "Sanatçı (isteğe bağlı, örn. Göksel)" }),
+    el("button", { type: "button", class: "vn-sp-auth-btn", text: "Spotify ile Bul ve Ekle", on: { click: saveSong } })
   );
-  const addToggle = el("button", { type: "button", id: "vnAddToggle", class: "vn-act-btn", text: "➕ Şarkı Ekle",
+  const addToggle = el("button", {
+    type: "button",
+    id: "vnAddToggle",
+    class: "vn-act-btn primary",
+    text: "➕ Şarkı / Link Ekle",
     on: { click: () => { vnAddOpen = !vnAddOpen; addBox.classList.toggle("hidden", !vnAddOpen); } }
   });
-  wrap.appendChild(localInput);
-  wrap.appendChild(el("div", { class: "vn-actions" }, localBtn, addToggle));
+  wrap.appendChild(el("div", { class: "vn-actions" }, addToggle));
   wrap.appendChild(addBox);
   wrap.appendChild(el("div", { class: "status" }));
 
-  // 5. Local Tracks Section (when any chosen)
-  wrap.appendChild(
-    el("div", { id: "vnLocalWrap", class: "hidden" },
-      el("div", { class: "vn-group-title" }, el("span", { text: "📱 Cihazımdan Seçtiklerim" })),
-      el("div", { id: "vnLocalList", class: "vn-list" })
-    )
-  );
-
-  // 6. Curated 8-Song Playlist
+  // 6. Bizim Seçtiklerimiz (8 Şarkı)
   wrap.appendChild(el("div", { class: "vn-group-title" }, el("span", { text: "✨ Bizim Seçtiklerimiz (8)" })));
   wrap.appendChild(el("div", { id: "vnCuratedList", class: "vn-list" }));
 
-  // 7. Shared Firestore Playlist
+  // 7. Ortak Listemiz
   wrap.appendChild(el("div", { class: "vn-group-title" }, el("span", { text: "💞 Ortak Listemiz" })));
   wrap.appendChild(el("div", { id: "songlist", class: "vn-list" }));
 
   c.appendChild(wrap);
+  spEnsureEmbedApi();
+  if (isBurak && spHasToken()) {
+    spFetchProfile().then(() => { vnSyncAuthCard(); });
+    spInitSdk();
+    vnResolveAllCuratedViaSpotify(false);
+  }
+  vnSyncAuthCard();
   renderSearchResults();
-  renderLocalTracks();
   renderCuratedSongs();
   lastListSigs.songs = "";
   renderSongs();
   vnSyncStageHeader();
-  vnPrewarmCurated();
 };
 
 function renderSongs() {
   const box = $("songlist");
   if (!box) return;
-  const arr = state.songs || [];
-  const sig = arr.map(o => o.id + ":" + (o.at || 0)).join("|");
+  const saved = vnAllSavedTracks();
+  const sig = saved.map(o => o.uid + ":" + (o.docId || "") + ":" + (o.spotifyId || "")).join("|");
   if (lastListSigs.songs === sig && box.childElementCount > 0) return;
   lastListSigs.songs = sig;
   box.innerHTML = "";
-  if (!arr.length) {
-    box.appendChild(el("p", { class: "small", text: "Aramadan + Ekle veya Şarkı Ekle ile ortak listeye şarkı ekleyebilirsin." }));
+  if (!saved.length) {
+    box.appendChild(el("p", { class: "small", text: "Aramadan 'Şarkılarımıza Ekle' ile listeye Spotify şarkısı ekleyebilirsin." }));
     return;
   }
-  const shared = vnSharedTracks();
   const fullQ = vnBuildDefaultQueue();
-  shared.forEach(item => {
+  saved.forEach(item => {
     box.appendChild(vnCreateTrackRow(item, fullQ, {
-      onDelete: () => removeDoc("songs", item.docId)
+      onDelete: () => vnDeleteSavedTrack(item)
     }));
-    if (!item.artwork || !item.durationMs) vnResolveMeta(item);
   });
 }
 
 async function saveSong() {
-  const titleEl = $("songtitle"), artistEl = $("songartist"), linkEl = $("songlink");
-  if (!titleEl || !artistEl || !linkEl) return;
-  const title = titleEl.value.trim(), artist = artistEl.value.trim(), link = linkEl.value.trim();
-  if (!title) { say("Şarkının adını yazın."); return; }
-  if (link && !embedUrl(link)) { say("Bağlantı tanınmadı. Geçerli bir YouTube/Spotify bağlantısı yazın veya boş bırakın."); return; }
-  if (vnSongExists(title, artist)) { say("Bu şarkı zaten ortak listenizde var ♡"); return; }
-  say("Şarkı bilgileri ve kapak fotoğrafı aranıyor...");
-  let meta = null;
+  const titleEl = $("songtitle"), artistEl = $("songartist");
+  if (!titleEl || !artistEl) return;
+  const rawTitle = titleEl.value.trim(), artist = artistEl.value.trim();
+  if (!rawTitle) { say("Spotify linki veya şarkı adını yazın."); return; }
+
+  const linkId = spExtractTrackId(rawTitle);
+  say("Spotify'da aranıyor...");
   try {
-    meta = await vnResolveMeta({ title: title, artist: artist, link: link });
-  } catch (e) {}
-  try {
-    await add("songs", {
-      title: title,
-      artist: artist,
-      album: (meta && meta.album) || "",
-      durationMs: Number(meta && meta.durationMs) || 0,
-      artwork: (meta && meta.artwork) || "",
-      link: link || (meta && meta.link) || "",
-      source: link ? "embed" : "auto"
+    let found = null;
+    if (linkId) {
+      found = await spResolveByOembed(linkId);
+    } else if (spHasToken()) {
+      found = await spResolveCuratedTrack({ title: rawTitle, artist: artist });
+      if (!found) {
+        const list = await spSearchCatalog(artist ? (rawTitle + " " + artist) : rawTitle);
+        found = list[0] || null;
+      }
+    } else {
+      say(me() === "Burak"
+        ? "Metinle eklemek için Spotify bağlantısını tamamlayın veya open.spotify.com/track/... linki yapıştırın."
+        : "Burak Spotify'a bağlandığında isimle ekleme açılır; şimdilik open.spotify.com/track/... bağlantısı yapıştırabilirsin.");
+      return;
+    }
+
+    if (!found || !found.spotifyId) {
+      say("Bu şarkı Spotify'da bulunamadı.");
+      return;
+    }
+    const finalTitle = linkId ? found.title : (found.title || rawTitle);
+    const finalArtist = artist || found.artist || "Spotify";
+    if (vnSongExists(finalTitle, finalArtist, found.spotifyId)) {
+      say("Bu şarkı zaten listenizde var ♡");
+      return;
+    }
+    const res = await vnSaveTrackToList({
+      spotifyId: found.spotifyId,
+      uri: found.uri || ("spotify:track:" + found.spotifyId),
+      title: finalTitle,
+      artist: finalArtist,
+      album: found.album || "",
+      artwork: found.artwork || "",
+      durationMs: found.durationMs || 0
     });
-    titleEl.value = ""; artistEl.value = ""; linkEl.value = "";
+    if (res.duplicate) {
+      say("Bu şarkı zaten listenizde var ♡");
+      return;
+    }
+    titleEl.value = ""; artistEl.value = "";
     vnAddOpen = false;
     const addBox = $("vnAddBox"); if (addBox) addBox.classList.add("hidden");
-    say("Şarkı ve kapağı eklendi ♡");
-  } catch (e) { say("Kaydedilemedi. İnternet bağlantınızı kontrol edin."); }
+    say("Şarkı Spotify üzerinden ortak listeye eklendi ♡");
+  } catch (e) {
+    say("Spotify'a bağlanılamadı. İnternet bağlantınızı kontrol edin.");
+  }
 }
 
 const THEMES = [
@@ -6654,7 +7129,7 @@ const ICON = {
   dog: '<svg viewBox="0 0 60 60"><ellipse cx="13" cy="26" rx="8" ry="15" fill="#8a5a3b"/><ellipse cx="47" cy="26" rx="8" ry="15" fill="#8a5a3b"/><circle cx="30" cy="30" r="19" fill="#f6d7b0"/><circle cx="23" cy="26" r="3.2" fill="#2b1d14"/><circle cx="37" cy="26" r="3.2" fill="#2b1d14"/><circle cx="24" cy="25" r="1.1" fill="#fff"/><circle cx="38" cy="25" r="1.1" fill="#fff"/><ellipse cx="30" cy="35" rx="4.5" ry="3.2" fill="#2b1d14"/><path d="M30 38 Q30 43 25 43 M30 38 Q30 43 35 43" stroke="#2b1d14" stroke-width="1.6" fill="none"/><path d="M26 45 Q30 52 34 45 Z" fill="#ff8fb8"/></svg>',
   cat: '<svg viewBox="0 0 60 60"><polygon points="11,22 17,4 26,18" fill="#f5cfae"/><polygon points="49,22 43,4 34,18" fill="#f5cfae"/><circle cx="30" cy="33" r="19" fill="#f5cfae"/><ellipse cx="23" cy="31" rx="3" ry="4" fill="#2b1d14"/><ellipse cx="37" cy="31" rx="3" ry="4" fill="#2b1d14"/><circle cx="24" cy="29.5" r="1" fill="#fff"/><circle cx="38" cy="29.5" r="1" fill="#fff"/><path d="M30 37 L27 40 L33 40 Z" fill="#ff8fb8"/><path d="M30 40 Q28 43 25 42 M30 40 Q32 43 35 42" stroke="#2b1d14" stroke-width="1.2" fill="none"/><path d="M15 38 L5 36 M15 41 L5 42 M45 38 L55 36 M45 41 L55 42" stroke="#2b1d14" stroke-width=".9"/><circle cx="18" cy="39" r="2.6" fill="#ffb3c7" opacity=".7"/><circle cx="42" cy="39" r="2.6" fill="#ffb3c7" opacity=".7"/></svg>'
 };
-const ASST_HELP = "Şunları yapabilirim:\n• mesaj gönder: metin\n• anı kaydet: başlık\n• günlüğe yaz: metin\n• hatırlatıcı ekle: metin\n• şarkı ekle: başlık | bağlantı\n• son sesli mesajı ona ilet\n• hava durumu\n• günü özetle\n• saat kaç, bugün hangi gün\n• hatırlatıcılar\nYazabilir ya da mikrofona basıp konuşabilirsin.";
+const ASST_HELP = "Şunları yapabilirim:\n• mesaj gönder: metin\n• anı kaydet: başlık\n• günlüğe yaz: metin\n• hatırlatıcı ekle: metin\n• şarkı ekle: başlık | sanatçı\n• son sesli mesajı ona ilet\n• hava durumu\n• günü özetle\n• saat kaç, bugün hangi gün\n• hatırlatıcılar\nYazabilir ya da mikrofona basıp konuşabilirsin.";
 let asstListening = false, asstRec = null;
 let asstPhase = "idle"; // idle | listening | processing | thinking | speaking
 
@@ -7248,11 +7723,41 @@ async function asstHandle(raw) {
   }
   m = t.match(/^(?:şarkı ekle|şarkı)\s*[:\-]?\s*(.+)$/i);
   if (m) {
-    const link = (m[1].match(/https?:\/\/\S+/) || [])[0];
-    if (!link || !embedUrl(link)) return "Geçerli bir Spotify veya YouTube bağlantısı yazın. Örnek: şarkı ekle: Başlık | https://open.spotify.com/track/...";
-    const title = m[1].includes("|") ? m[1].split("|")[0].trim() : "Şarkı";
-    await add("songs", { title: title || "Şarkı", artist: "", link: link });
-    return "Şarkıyı Şarkılarımız'a ekledim.";
+    const parts = m[1].split("|");
+    const songTitle = (parts[0] || "").trim();
+    const songArtist = (parts[1] || "").trim();
+    if (!songTitle) return "Şarkı adını veya Spotify linkini yazın. Örnek: şarkı ekle: Uzaktan | Göksel";
+    if (vnSongExists(songTitle, songArtist)) return "Bu şarkı zaten listenizde var.";
+    try {
+      const linkId = spExtractTrackId(songTitle);
+      let found = null;
+      if (linkId) {
+        found = await spResolveByOembed(linkId);
+      } else if (spHasToken()) {
+        found = await spResolveCuratedTrack({ title: songTitle, artist: songArtist });
+        if (!found) {
+          const list = await spSearchCatalog(songArtist ? (songTitle + " " + songArtist) : songTitle);
+          found = list[0] || null;
+        }
+      } else {
+        return "Metinle şarkı eklemek için Burak'ın Spotify hesabının bağlı olması ya da Spotify şarkı bağlantısı vermeniz gerekir.";
+      }
+      if (!found || !found.spotifyId) {
+        return "Bu şarkı Spotify'da bulunamadı.";
+      }
+      await vnSaveTrackToList({
+        spotifyId: found.spotifyId,
+        uri: found.uri || ("spotify:track:" + found.spotifyId),
+        title: linkId ? found.title : (found.title || songTitle),
+        artist: songArtist || found.artist || "Spotify",
+        album: found.album || "",
+        artwork: found.artwork || "",
+        durationMs: found.durationMs || 0
+      });
+      return "Şarkıyı Spotify üzerinden Şarkılarımız'a ekledim.";
+    } catch (e) {
+      return "Şu an Spotify'a bağlanılamadı.";
+    }
   }
   if (/^saat kaç/.test(low)) return "Şu an saat " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) + ".";
   if (/^(?:bugün )?(?:hangi gün|bugün ne gün|tarih ne)/.test(low)) return "Bugün " + new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long", year: "numeric" }) + ".";
@@ -7608,6 +8113,7 @@ startRemTimer();
   if (!th) { const old = localStorage.getItem("accent"); if (old) th = { a: JSON.parse(old), b: "#9f6bff" }; }
   if (th) applyTheme(th.a, th.b, false);
 })();
+spHandleOAuthCallbackOnBoot();
 </script>
 </body>
 </html>
