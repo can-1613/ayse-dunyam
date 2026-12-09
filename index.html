@@ -5537,6 +5537,23 @@ function spStartPkceLogin(inputClientId, inputRedirectUri) {
   return true;
 }
 
+/* Giriş, uygulamanın kendi sayfasını değiştirmeden tarayıcıda açılır.
+   Spotify dönüş adresi (appassets...) uygulama içinde yüklenemediği için
+   kullanıcı dönen ?code=... linkini adres çubuğundan kopyalayıp uygulamaya yapıştırır. */
+function spStartLoginViaBrowser(inputClientId) {
+  const prep = spPreparePkceAuth(inputClientId);
+  if (!prep) return false;
+  const opened = spOpenExternalUrl(prep.authUrl);
+  const box = $("vnSpManualBox");
+  if (box) box.classList.remove("hidden");
+  if (opened) {
+    spSetAuthMsg("Spotify giriş sayfası tarayıcıda açıldı. Giriş yapıp onayladıktan sonra tarayıcının adres çubuğundaki ?code=... linkini kopyalayıp aşağıdaki kutuya yapıştırın.", "ok");
+  } else {
+    spSetAuthMsg("Tarayıcı otomatik açılamadı. Aşağıdaki '🌐 Tarayıcıda Giriş Aç' butonunu deneyin.", "err");
+  }
+  return true;
+}
+
 function spOpenExternalUrl(url) {
   try {
     const w = window.open(url, "_blank", "noopener");
@@ -7064,7 +7081,7 @@ sections.songs = c => {
       class: "vn-sp-auth-btn",
       text: spHasToken() ? "Spotify Hesabını Yenile" : "Spotify Premium ile Bağlan",
       on: { click: () => {
-        spStartPkceLogin(cidInput.value);
+        spStartLoginViaBrowser(cidInput.value);
       } }
     });
     const disconnectBtn = el("button", {
