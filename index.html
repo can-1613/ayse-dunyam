@@ -2894,7 +2894,7 @@ const ANKARA_LNG_LAT = [32.8597, 39.9334];
 const MAP_FIT_BOUNDS = [[26.0, 37.2], [35.8, 41.4]];
 const MAP_FIT_PADDING = { top: 42, bottom: 38, left: 26, right: 26 };
 const DEFAULT_OPENFREEMAP_TILES = ["https://tiles.openfreemap.org/planet/20261122_124456_pt/{z}/{x}/{y}.pbf"];
-const FEATURED_TR_CITIES = ["Ankara", "İzmir"];
+const FEATURED_TR_CITIES = ["İstanbul", "Ankara", "İzmir", "Konya", "Antalya", "Eskişehir", "Samsun", "Adana"];
 
 let homeMap = null, canvasMap = null, homeMapReady = false, homeMapInitLock = false, mapToastTm = null;
 let routeCarMarker = null, routeUsingOsrm = false, lastOsrmKm = 0;
@@ -3796,8 +3796,10 @@ function initCanvasVectorMap(box, fallbackCoords, vectorTiles) {
       labelItems.push({ kind: "country", text: "TÜRKİYE", x: tx, y: ty, rank: 0 });
     }
     const coreCities = [
+      { text: "İstanbul", lng: 28.9784, lat: 41.0082 },
       { text: "Ankara", lng: 32.8597, lat: 39.9334 },
       { text: "İzmir", lng: 27.1428, lat: 38.4237 },
+      { text: "Konya", lng: 32.4846, lat: 37.8667 }
     ];
     for (const c of coreCities) {
       if (!labelItems.some(x => x.text === c.text)) {
@@ -4187,8 +4189,8 @@ function renderHome() {
     ));
     frag.appendChild(makeNotifCard(
       PIN_PLANE_SVG,
-      "Eppek almaya gidiyorum aşkım ♡",
-      "Buraktan bildirildi",
+      "Apek almaya gidiyorum aşkım ♡",
+      "Ankara'dan bildirildi",
       "22:40",
       () => { ensureWorldScreen(); setNavActive("nav-heart"); toggleSection("messages"); }
     ));
@@ -4199,7 +4201,7 @@ function renderHome() {
   const qm = $("quickMsg");
   if (qm) {
     qm.innerHTML = "";
-    const quick = me() === "Ayşe" ? "Eppek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
+    const quick = me() === "Ayşe" ? "Apek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
     qm.append(el("button", { class: "chip", text: "♡ " + quick, on: { click: () => sendQuick(quick) } }));
     if (lastMsg) {
       const previewTxt = lastMsg.kind === "voice" ? "🎙️ Sesli mesaj" : (lastMsg.text || "");
@@ -6790,8 +6792,17 @@ function vnSyncVolumeUI() {
   if (hintEl) {
     hintEl.textContent = sdkCanVol
       ? "Spotify Premium Web Playback ses düzeyi"
-      : "Spotify Embed ses düzeyi cihazınızın ses tuşlarıyla kontrol edilir.";
+      : vnSdkHintText();
   }
+}
+
+function vnSdkHintText() {
+  if (me() === "Burak") {
+    if (!spHasToken()) return "Tam parça için bu uygulamada Spotify'a yeniden bağlanın (Spotify bağlantı kartı). Şimdi 30 saniyelik önizleme çalıyor.";
+    if (spSdkError) return "Tam parça başlamadı, 30 saniyelik önizleme çalıyor. Neden: " + spSdkError;
+    return "Tam parça için Spotify Web Playback bekleniyor. Açılmazsa uygulamayı kapatıp açın.";
+  }
+  return "Spotify Embed ses düzeyi cihazınızın ses tuşlarıyla kontrol edilir.";
 }
 
 function vnSyncStageHeader() {
@@ -7446,7 +7457,7 @@ sections.songs = c => {
     text: "⌄",
     on: { click: () => { vnState.stageOpen = false; vnSyncStageHeader(); } }
   });
-  stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, el("span", { class: "vn-build-tag", text: "sürüm 7" }), minBtn));
+  stage.appendChild(el("div", { class: "vn-stage-top" }, modeBadge, el("span", { class: "vn-build-tag", text: "sürüm 8" }), minBtn));
 
   const labelBox = el("div", { id: "vnCoverBox", class: "vn-label" }, el("span", { class: "vn-label-fb", text: "♫" }));
   const disc = el("div", { id: "vnDisc", class: "vn-disc" }, labelBox, el("div", { class: "vn-spindle", "aria-hidden": "true" }));
