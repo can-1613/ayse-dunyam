@@ -2894,7 +2894,7 @@ const ANKARA_LNG_LAT = [32.8597, 39.9334];
 const MAP_FIT_BOUNDS = [[26.0, 37.2], [35.8, 41.4]];
 const MAP_FIT_PADDING = { top: 42, bottom: 38, left: 26, right: 26 };
 const DEFAULT_OPENFREEMAP_TILES = ["https://tiles.openfreemap.org/planet/20261122_124456_pt/{z}/{x}/{y}.pbf"];
-const FEATURED_TR_CITIES = ["İstanbul", "Ankara", "İzmir", "Konya", "Antalya", "Eskişehir", "Samsun", "Adana"];
+const FEATURED_TR_CITIES = ["Ankara", "İzmir"];
 
 let homeMap = null, canvasMap = null, homeMapReady = false, homeMapInitLock = false, mapToastTm = null;
 let routeCarMarker = null, routeUsingOsrm = false, lastOsrmKm = 0;
@@ -3799,7 +3799,6 @@ function initCanvasVectorMap(box, fallbackCoords, vectorTiles) {
       { text: "İstanbul", lng: 28.9784, lat: 41.0082 },
       { text: "Ankara", lng: 32.8597, lat: 39.9334 },
       { text: "İzmir", lng: 27.1428, lat: 38.4237 },
-      { text: "Konya", lng: 32.4846, lat: 37.8667 }
     ];
     for (const c of coreCities) {
       if (!labelItems.some(x => x.text === c.text)) {
@@ -4189,8 +4188,8 @@ function renderHome() {
     ));
     frag.appendChild(makeNotifCard(
       PIN_PLANE_SVG,
-      "Apek almaya gidiyorum aşkım ♡",
-      "Ankara'dan bildirildi",
+      "Eppek almaya gidiyorum aşkım ♡",
+      "Bursadan Bildirildi",
       "22:40",
       () => { ensureWorldScreen(); setNavActive("nav-heart"); toggleSection("messages"); }
     ));
@@ -4201,7 +4200,7 @@ function renderHome() {
   const qm = $("quickMsg");
   if (qm) {
     qm.innerHTML = "";
-    const quick = me() === "Ayşe" ? "Apek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
+    const quick = me() === "Ayşe" ? "Eppek almaya gidiyorum aşkım ♡" : "Eve geldim aşkım ♡";
     qm.append(el("button", { class: "chip", text: "♡ " + quick, on: { click: () => sendQuick(quick) } }));
     if (lastMsg) {
       const previewTxt = lastMsg.kind === "voice" ? "🎙️ Sesli mesaj" : (lastMsg.text || "");
